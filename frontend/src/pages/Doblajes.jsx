@@ -46,6 +46,8 @@ function Doblajes({ language, category, isLanding }) {
     });
   }, [language, category, isLanding]);
 
+  // Counter animation. It depends only on the category (not on the sorted list),
+  // so switching between "Destacados" and "Año" doesn't restart it.
   useEffect(() => {
     // Function to extract base title (removing season/part indicators)
     const getBaseTitle = (title) => {
@@ -55,16 +57,15 @@ function Doblajes({ language, category, isLanding }) {
 
     // Count unique base titles
     const uniqueTitles = new Set();
-    doblajes.forEach(item => {
-      const baseTitle = getBaseTitle(item.title);
-      uniqueTitles.add(baseTitle);
-    });
+    doblajesData
+      .filter(item => item.category === activeCategory)
+      .forEach(item => uniqueTitles.add(getBaseTitle(item.title)));
 
     let count = 0;
     let length = uniqueTitles.size;
 
-    // Calculate interval to make animation last exactly 2 seconds
-    const animationDuration = 1500; // 2 seconds
+    // Calculate interval to make the animation last 1.5 seconds
+    const animationDuration = 1500;
     const intervalTime = length > 0 ? animationDuration / length : 50;
 
     const interval = setInterval(() => {
@@ -77,7 +78,7 @@ function Doblajes({ language, category, isLanding }) {
     }, intervalTime);
 
     return () => clearInterval(interval);
-  }, [doblajes]);
+  }, [activeCategory]);
 
   // "Destacados": priority first, then date. "Año": date only (year > month > id).
   useEffect(() => {

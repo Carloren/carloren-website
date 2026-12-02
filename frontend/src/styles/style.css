@@ -351,6 +351,86 @@ body {
     border: none;
 }
 
+/* Video facade (VideoEmbed): thumbnail + play button until clicked */
+.video-facade {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    border: 0;
+    background: #000;
+    cursor: pointer;
+    overflow: hidden;
+}
+
+.video-facade img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+/* Brand logo as thumbnail: whole logo with margin, like .card-img-top-brand */
+.video-facade-logo {
+    background: var(--border-color);
+}
+
+.video-facade-logo img {
+    padding: 10%;
+    object-fit: scale-down;
+}
+
+.video-facade:hover img,
+.video-facade:focus-visible img {
+    transform: scale(1.03);
+    opacity: 0.85;
+}
+
+.video-facade:focus-visible {
+    outline: 3px solid #0dcaf0;
+    outline-offset: -3px;
+}
+
+.video-facade-play {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: rgba(13, 202, 240, 0.9);
+    color: #fff;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+    transition: transform 0.3s ease;
+}
+
+.video-facade-play svg {
+    display: block;
+}
+
+.video-facade:hover .video-facade-play,
+.video-facade:focus-visible .video-facade-play {
+    transform: translate(-50%, -50%) scale(1.1);
+}
+
+.hero-video {
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+}
+
+.hero-video iframe {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: none;
+}
+
 /* Instagram's /embed has no "chrome-free" mode: it always renders its own
    header (avatar, follow button) and footer (like/comment/share icons)
    around the media. Rendering the iframe at its natural content height and

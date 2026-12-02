@@ -3,7 +3,7 @@
   command = "cd frontend && npm ci && npm run build"
 
 [build.environment]
-  NODE_VERSION = "18"
+  NODE_VERSION = "22"
 
 [[headers]]
   for = "/*"
@@ -40,7 +40,49 @@
     Content-Type = "application/javascript; charset=utf-8"
     Cache-Control = "public, max-age=31536000, immutable"
 
+# SPA routes: each real route is served with 200; any other URL gets the
+# app's 404 page with a real 404 status. Add new routes here too.
+[[redirects]]
+  from = "/doblajes"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/doblajes/series"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/doblajes/peliculas"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/doblajes/documentales"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/doblajes/locuciones"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/doblajes/audiolibros"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/doblajes/videojuegos"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/contacto"
+  to = "/index.html"
+  status = 200
+
 [[redirects]]
   from = "/*"
   to = "/index.html"
-  status = 200
+  status = 404

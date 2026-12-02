@@ -6,14 +6,15 @@ function Footer({ language, theme }) {
       <footer className="py-4 text-center">
         <div className="container">
           <p className="mb-0">&copy; 2026 Carloren - Carlos Lorenzo. {t(language, 'footer.copyright')}
-            <a
-              className='link-info'
-              style={{ cursor: 'pointer' }}
+            <button
+              type="button"
+              className='btn btn-link link-info p-0 border-0 align-baseline'
+              style={{ fontSize: 'inherit', lineHeight: 'inherit' }}
               data-bs-toggle="modal"
               data-bs-target="#pasaveModal"
             >
               {t(language, 'footer.PASAVELink')}
-            </a>
+            </button>
           </p>
         </div>
       </footer>

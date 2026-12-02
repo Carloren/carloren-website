@@ -5,6 +5,7 @@ import Footer from './components/Footer.jsx';
 import Inicio from './pages/Inicio.jsx';
 import Doblajes from './pages/Doblajes.jsx';
 import Contacto from './pages/Contacto.jsx';
+import NotFound from './pages/NotFound.jsx';
 import ScrollToTop from './components/ScrollToTop.jsx';
 
 function App() {
@@ -45,8 +46,9 @@ function App() {
         />
         <Routes>
           <Route path="/" element={<Inicio language={language} theme={theme} />} />
-          <Route path="/doblajes" element={<Doblajes language={language} />} />
+          <Route path="/doblajes/:categoria?" element={<Doblajes language={language} />} />
           <Route path="/contacto" element={<Contacto language={language} />} />
+          <Route path="*" element={<NotFound language={language} />} />
         </Routes>
         <Footer language={language} theme={theme} />
         <ScrollToTop language={language} />

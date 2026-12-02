@@ -4,42 +4,12 @@ import { useNavigate } from 'react-router-dom';
 import DubCard from '../components/DubCard.jsx';
 import { t } from '../utils/translations.js';
 import { updateMetaTags } from '../utils/seo.js';
+import { sortWorks, homePriority } from '../utils/sortWorks.js';
 import CarlorenLogo from '../assets/images/CarlorenLogo.svg';
 import doblajesData from '../data/doblajes.json';
 
-// Sort by media priority (video > image > none), then by year DESC
-const sortImportantDoblajes = (data) => {
-  return [...data].sort((a, b) => {
-    // Define priority: video=3, image=2, none=1
-    const getPriority = (item) => {
-      if (item.video && item.video.trim() !== '') return 3;
-      if (item.image && item.image.trim() !== '') return 2;
-      return 1;
-    };
-
-    const priorityA = getPriority(a);
-    const priorityB = getPriority(b);
-
-    // Sort by priority first (descending)
-    if (priorityA !== priorityB) {
-      return priorityB - priorityA;
-    }
-
-    // If same priority, sort by year (descending)
-    // If same year, sort by main character or not
-    if (a.year === b.year) {
-      const aHasChar = a.mainCharacter && a.mainCharacter.trim() !== '';
-      const bHasChar = b.mainCharacter && b.mainCharacter.trim() !== '';
-      if (aHasChar !== bHasChar) {
-        return bHasChar ? 1 : -1;
-      }
-      return aHasChar ? a.mainCharacter.localeCompare(b.mainCharacter) : 0;
-    }
-    return b.year - a.year;
-  });
-};
-
-const importantDoblajesData = sortImportantDoblajes(doblajesData.filter(item => item.important === 1));
+// Featured works: media priority (video > image > none), then date (year > month > id)
+const importantDoblajesData = sortWorks(doblajesData.filter(item => item.important === 1), homePriority);
 
 function Inicio({ language, theme }) {
   const [importantDoblajes] = useState(importantDoblajesData);

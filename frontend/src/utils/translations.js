@@ -5,7 +5,8 @@ export const translations = {
     pageTitle: {
       home: "Carloren - Carlos Lorenzo",
       doblajes: "Carloren - Doblajes",
-      contacto: "Carloren - Contacto"
+      contacto: "Carloren - Contacto",
+      notFound: "Carloren - Página no encontrada"
     },
 
     // Per-page meta descriptions (SEO)
@@ -18,6 +19,14 @@ export const translations = {
       },
       contacto: {
         description: "Contacta con Carlos Lorenzo (Carloren) para proyectos de doblaje, locución y voz en off. Actor de voz profesional en Madrid, España."
+      },
+      doblajesCategory: {
+        "Series": "Series dobladas por Carlos Lorenzo (Carloren), actor de doblaje en Madrid: anime, animación y ficción. Personajes y temporadas en las que ha puesto voz.",
+        "Películas": "Películas en las que ha participado Carlos Lorenzo (Carloren) como actor de doblaje: personajes principales y voces adicionales.",
+        "Documentales": "Documentales y realities doblados por Carlos Lorenzo (Carloren): voces en off, narración y voces adicionales.",
+        "Locuciones": "Locuciones publicitarias y corporativas de Carlos Lorenzo (Carloren): cuñas de radio, spots y vídeos de empresa para marcas como BBVA, Repsol o Estrella Damm.",
+        "Audiolibros": "Audiolibros narrados por Carlos Lorenzo (Carloren). Escucha las muestras de narración de cada título.",
+        "Videojuegos": "Videojuegos en los que Carlos Lorenzo (Carloren) ha puesto voz como actor de doblaje."
       }
     },
 
@@ -49,7 +58,7 @@ export const translations = {
         "Audiolibros": "Audiolibros",
         "Videojuegos": "Videojuegos"
       },
-      count: "He participado en",
+      count: "He participado en al menos",
       countSuffix: {
         "Series": "series",
         "Películas": "películas",
@@ -72,6 +81,14 @@ export const translations = {
       cardTitle: "¿Interesado en trabajar conmigo?",
       description: "Estoy disponible para proyectos de doblaje, locución, audiolibros y más. No dudes en contactarme para discutir tu próximo proyecto.",
       location: "Madrid, España"
+    },
+
+    // 404 page
+    notFound: {
+      title: "Página no encontrada",
+      description: "Esta página no existe o se ha movido. Puedes volver al inicio o ver todos mis trabajos.",
+      home: "Ir al inicio",
+      works: "Ver mis trabajos"
     },
 
     // Card component
@@ -106,7 +123,8 @@ export const translations = {
     pageTitle: {
       home: "Carloren - Carlos Lorenzo",
       doblajes: "Carloren - Voice Works",
-      contacto: "Carloren - Contact"
+      contacto: "Carloren - Contact",
+      notFound: "Carloren - Page not found"
     },
 
     // Per-page meta descriptions (SEO)
@@ -119,6 +137,14 @@ export const translations = {
       },
       contacto: {
         description: "Get in touch with Carlos Lorenzo (Carloren) for dubbing, voice-over and narration projects. Professional voice actor based in Madrid, Spain."
+      },
+      doblajesCategory: {
+        "Series": "Series dubbed into Spanish by Carlos Lorenzo (Carloren), voice actor based in Madrid: anime, animation and live action. Characters and seasons he has voiced.",
+        "Películas": "Movies Carlos Lorenzo (Carloren) has dubbed into Spanish as a voice actor: lead characters and additional voices.",
+        "Documentales": "Documentaries and reality shows dubbed by Carlos Lorenzo (Carloren): voice-overs, narration and additional voices.",
+        "Locuciones": "Commercial and corporate voice-overs by Carlos Lorenzo (Carloren): radio ads, spots and corporate videos for brands such as BBVA, Repsol and Estrella Damm.",
+        "Audiolibros": "Audiobooks narrated in Spanish by Carlos Lorenzo (Carloren). Listen to a narration sample of each title.",
+        "Videojuegos": "Video games Carlos Lorenzo (Carloren) has voiced in Spanish as a voice actor."
       }
     },
 
@@ -150,7 +176,7 @@ export const translations = {
         "Audiolibros": "Audiobooks",
         "Videojuegos": "Video Games"
       },
-      count: "I have participated in",
+      count: "I have participated in at least",
       countSuffix: {
         "Series": "series",
         "Películas": "movies",
@@ -173,6 +199,14 @@ export const translations = {
       cardTitle: "Interested in working with me?",
       description: "I'm available for dubbing, voice over, audiobook and other projects. Don't hesitate to contact me to discuss your next project.",
       location: "Madrid, Spain"
+    },
+
+    // 404 page
+    notFound: {
+      title: "Page not found",
+      description: "This page doesn't exist or has been moved. You can go back home or browse all my works.",
+      home: "Go home",
+      works: "See my works"
     },
 
     // Card component

@@ -1,22 +1,28 @@
 import { useCallback, useEffect, useId, useRef, useState } from 'react';
+import MediaPlayer from './MediaPlayer.jsx';
+import PlayIcon from './PlayIcon.jsx';
 import { t } from '../utils/translations.js';
 import { registerPlayer, pauseOtherPlayers } from '../utils/videoPlayers.js';
+import { isMediaFile } from '../utils/media.js';
 
-// Video "facade": shows a thumbnail with a play button and only loads the real
-// player (YouTube, Cloudinary or Instagram iframe) after a click. Each player
-// iframe costs hundreds of KB of scripts, so the page no longer loads them all
-// up front. On click the player starts playing straight away where possible.
+// Picks the player for a work's video:
+// - audio and video files on Cloudinary → MediaPlayer, our own player;
+// - YouTube (or any other embed) → a "facade": a thumbnail with a play button
+//   that only loads the real player iframe after a click (each YouTube iframe
+//   costs ~3 MB of scripts), which then starts playing straight away.
 //
 // Only one video plays at a time, and a video pauses when it scrolls out of
-// view. YouTube is paused through its postMessage API (keeps the position);
-// Cloudinary and Instagram embeds have no such API, so they are unloaded back
-// to the thumbnail instead.
+// view (utils/videoPlayers.js). YouTube is paused through its postMessage API
+// and keeps its position; any other embed is unloaded back to the thumbnail.
+function VideoEmbed(props) {
+  return isMediaFile(props.src) ? <MediaPlayer {...props} /> : <EmbedFacade {...props} />;
+}
 
 const YOUTUBE_ORIGIN = 'https://www.youtube-nocookie.com';
 
 const appendParam = (src, param) => `${src}${src.includes('?') ? '&' : '?'}${param}`;
 
-function getVideoInfo(src, fallbackPoster) {
+function getEmbedInfo(src, fallbackPoster) {
   const youtubeId = src.match(/youtube(?:-nocookie)?\.com\/embed\/([\w-]{11})/)?.[1];
   if (youtubeId) {
     return {
@@ -26,14 +32,6 @@ function getVideoInfo(src, fallbackPoster) {
       hdPoster: `https://i.ytimg.com/vi/${youtubeId}/maxresdefault.jpg`,
     };
   }
-  if (src.includes('player.cloudinary.com')) {
-    let poster = fallbackPoster;
-    try { poster = new URL(src).searchParams.get('poster') || fallbackPoster; } catch { /* keep fallback */ }
-    return { provider: 'cloudinary', playSrc: appendParam(src, 'autoplay=true'), poster };
-  }
-  if (src.includes('instagram.com')) {
-    return { provider: 'instagram', playSrc: src, poster: fallbackPoster };
-  }
   return { provider: 'other', playSrc: src, poster: fallbackPoster };
 }
 
@@ -42,11 +40,10 @@ const sendYouTube = (iframe, message) =>
 
 // poster: the work's own image, used when the provider has no thumbnail.
 // logoPoster: that image is a brand logo, so show it whole instead of cropped.
-function VideoEmbed({ src, title, poster, language, hd = false, eager = false, logoPoster = false }) {
+function EmbedFacade({ src, title, poster, language, hd = false, eager = false, logoPoster = false }) {
   const id = useId();
-  const info = getVideoInfo(src, poster);
+  const info = getEmbedInfo(src, poster);
   const isYouTube = info.provider === 'youtube';
-  const isInstagram = info.provider === 'instagram';
   const [playing, setPlaying] = useState(false);
   const [posterSrc, setPosterSrc] = useState(hd && info.hdPoster ? info.hdPoster : info.poster);
   const iframeRef = useRef(null);
@@ -105,8 +102,6 @@ function VideoEmbed({ src, title, poster, language, hd = false, eager = false, l
         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
         allowFullScreen
         referrerPolicy="strict-origin-when-cross-origin"
-        className={isInstagram ? 'instagram-embed' : undefined}
-        scrolling={isInstagram ? 'no' : undefined}
       ></iframe>
     );
   }
@@ -131,12 +126,7 @@ function VideoEmbed({ src, title, poster, language, hd = false, eager = false, l
         onLoad={handlePosterLoad}
         onError={() => posterSrc !== info.poster && setPosterSrc(info.poster)}
       />
-      <span className="video-facade-play" aria-hidden="true">
-        {/* Triangle centred on its centroid, so it looks centred in the circle */}
-        <svg viewBox="0 0 24 24" width="30" height="30" fill="currentColor" focusable="false">
-          <path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l10.98-6.86a1 1 0 0 0 0-1.7L9.52 4.29A1 1 0 0 0 8 5.14z" />
-        </svg>
-      </span>
+      <PlayIcon />
     </button>
   );
 }

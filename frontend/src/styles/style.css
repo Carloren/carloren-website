@@ -281,6 +281,11 @@ body {
     --carousel-logo-filter: invert(1);
 }
 
+/* Coloured logo with a dark wordmark: invert the lightness but keep the hues */
+[data-theme="dark"] .invertible-hue {
+    filter: invert(1) hue-rotate(180deg);
+}
+
 /* Doblajes Section */
 #doblajes {
     background-color: var(--bg-color);
@@ -428,6 +433,281 @@ body {
     transform: translate(-50%, -50%) scale(1.1);
 }
 
+/* Own audio/video player (MediaPlayer), styled after Cloudinary's dark skin.
+   The whole frame (vertical videos too) over a blurred copy of the poster. */
+.media-player {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    background: #000;
+    color: #fff;
+    overflow: hidden;
+    user-select: none;
+}
+
+.media-player.is-idle {
+    cursor: none;
+}
+
+.media-player-backdrop {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: blur(16px) brightness(0.6);
+    transform: scale(1.15);
+}
+
+.media-player-poster,
+.media-player video {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+/* Brand logo as poster: whole logo with margin, like .card-img-top-brand */
+.media-player-logo {
+    background: var(--border-color);
+}
+
+.media-player-logo .media-player-poster {
+    padding: 10%;
+    object-fit: scale-down;
+}
+
+/* Click to play/pause once started; shows the play button while paused */
+.media-player-surface {
+    position: absolute;
+    inset: 0;
+    cursor: pointer;
+}
+
+.media-player-surface:hover .video-facade-play {
+    transform: translate(-50%, -50%) scale(1.1);
+}
+
+/* Bottom bar */
+.media-controls {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    height: 44px;
+    padding: 0 6px;
+    background: rgba(0, 0, 0, 0.6);
+    transition: opacity 0.3s ease;
+}
+
+.media-controls.is-hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.media-player:has(:focus-visible) .media-controls {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.media-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    border: 0;
+    border-radius: 4px;
+    background: transparent;
+    color: #fff;
+    font-size: 22px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.media-btn:hover {
+    color: #0dcaf0;
+}
+
+.media-btn:focus-visible,
+.media-volume-slider:focus-visible {
+    outline: 2px solid #0dcaf0;
+    outline-offset: -2px;
+}
+
+/* ±10 s: circular arrow with the number inside */
+.media-skip {
+    position: relative;
+    font-size: 24px;
+}
+
+.media-skip span {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -42%);
+    font-family: 'Orbitron', sans-serif;
+    font-size: 7px;
+    font-weight: 700;
+}
+
+.media-volume {
+    display: flex;
+    align-items: center;
+}
+
+/* Flat 4px bar, square ends, no visible thumb; the fill comes from --volume
+   (set by MediaPlayer). The input is taller than the bar so it's easy to hit. */
+.media-volume-slider {
+    width: 0;
+    height: 16px;
+    margin: 0;
+    opacity: 0;
+    appearance: none;
+    -webkit-appearance: none;
+    background:
+        linear-gradient(#0dcaf0, #0dcaf0) left center / var(--volume, 100%) 4px no-repeat,
+        linear-gradient(rgba(115, 133, 159, 0.5), rgba(115, 133, 159, 0.5)) center / 100% 4px no-repeat;
+    cursor: pointer;
+    transition: width 0.2s ease, opacity 0.2s ease;
+}
+
+.media-volume-slider::-webkit-slider-thumb {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 0;
+    height: 16px;
+    border: 0;
+    background: transparent;
+}
+
+.media-volume-slider::-moz-range-thumb {
+    width: 0;
+    height: 16px;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+}
+
+.media-volume-slider::-moz-range-track {
+    background: transparent;
+}
+
+.media-volume:hover .media-volume-slider,
+.media-volume:focus-within .media-volume-slider {
+    width: 60px;
+    margin-right: 6px;
+    opacity: 1;
+}
+
+.media-time {
+    margin-left: 6px;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.media-spacer {
+    flex: 1;
+}
+
+/* Thin progress line along the top edge of the bar (taller hit area) */
+.media-progress {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: -6px;
+    height: 9px;
+    display: flex;
+    align-items: flex-end;
+    cursor: pointer;
+    touch-action: none;
+}
+
+.media-progress:focus-visible {
+    outline: 2px solid #0dcaf0;
+    outline-offset: 2px;
+}
+
+.media-progress-track {
+    position: relative;
+    width: 100%;
+    height: 3px;
+    background: rgba(115, 133, 159, 0.5);
+    transition: height 0.15s ease;
+}
+
+.media-progress:hover .media-progress-track,
+.media-progress.is-seeking .media-progress-track,
+.media-progress:focus-visible .media-progress-track {
+    height: 6px;
+}
+
+.media-progress-buffered,
+.media-progress-played {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+}
+
+.media-progress-buffered {
+    background: rgba(255, 255, 255, 0.3);
+}
+
+.media-progress-played {
+    background: #0dcaf0;
+}
+
+.media-progress-played::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    right: -6px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #0dcaf0;
+    transform: translateY(-50%) scale(0);
+    transition: transform 0.15s ease;
+}
+
+.media-progress:hover .media-progress-played::after,
+.media-progress.is-seeking .media-progress-played::after,
+.media-progress:focus-visible .media-progress-played::after {
+    transform: translateY(-50%) scale(1);
+}
+
+/* Play button over MediaPlayer until it starts */
+.video-facade-overlay {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+}
+
+.video-facade-overlay:focus-visible {
+    outline: 3px solid #0dcaf0;
+    outline-offset: -3px;
+}
+
+.video-facade-overlay:hover .video-facade-play,
+.video-facade-overlay:focus-visible .video-facade-play {
+    transform: translate(-50%, -50%) scale(1.1);
+}
+
 .hero-video {
     aspect-ratio: 16 / 9;
     overflow: hidden;
@@ -438,19 +718,6 @@ body {
     width: 100%;
     height: 100%;
     border: none;
-}
-
-/* Instagram's /embed has no "chrome-free" mode: it always renders its own
-   header (avatar, follow button) and footer (like/comment/share icons)
-   around the media. Rendering the iframe at its natural content height and
-   shifting it up crops that chrome away, landing the visible 200px window
-   on the video itself instead of on the follow bar. */
-.card-video-top iframe.instagram-embed {
-    position: absolute;
-    top: -192px;
-    left: 0;
-    width: 100%;
-    height: 683px;
 }
 
 .card-title {

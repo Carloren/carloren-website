@@ -153,6 +153,8 @@ There is no database or API to update. Edit [`frontend/src/data/doblajes.json`](
 - `month` (optional, 1–12): not displayed; only used to order works within the same year. Order is year → month → `id` (newest first), and works without a month go after those that have one.
 - `category`: must exactly match one of `Series`, `Películas`, `Documentales`, `Locuciones`, `Audiolibros`, `Videojuegos`.
 - `image` / `video`: upload the asset to Cloudinary (or link a YouTube embed) and paste the resulting URL. `video` takes visual priority over `image` when both are present.
+- Own audio or video: if `video` is a Cloudinary file (`https://res.cloudinary.com/.../video/upload/....mp4` or `.mp3`), it plays in the site's own player (one click, real pause, ±10 s, vertical videos shown whole). Upload it with `node scripts/cloudinary.mjs upload <file|url> --type video` (audio is uploaded as `video` too). Audio is served loudness-normalised and in the best format for each browser.
+- `poster` (optional): the cover image of the video or audio; `image` is used when missing (for audiobooks, their banner). To use a frame of the Cloudinary video itself: `https://res.cloudinary.com/<cloud>/video/upload/so_10,h_480,c_limit,q_auto,f_auto/<public_id>.jpg` (`so_10` = second 10).
 - `important`: `1` to feature it on the homepage, `0` otherwise.
 
 Commit and push — Netlify rebuilds automatically.

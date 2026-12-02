@@ -119,7 +119,17 @@ export const translations = {
 
     // Video thumbnails
     video: {
-      play: "Reproducir"
+      play: "Reproducir",
+      pause: "Pausar",
+      back10: "Retroceder 10 segundos",
+      forward10: "Avanzar 10 segundos",
+      mute: "Silenciar",
+      unmute: "Activar sonido",
+      volume: "Volumen",
+      progress: "Progreso",
+      of: "de",
+      fullscreen: "Pantalla completa",
+      exitFullscreen: "Salir de pantalla completa"
     }
   },
 
@@ -242,7 +252,17 @@ export const translations = {
 
     // Video thumbnails
     video: {
-      play: "Play"
+      play: "Play",
+      pause: "Pause",
+      back10: "Back 10 seconds",
+      forward10: "Forward 10 seconds",
+      mute: "Mute",
+      unmute: "Unmute",
+      volume: "Volume",
+      progress: "Progress",
+      of: "of",
+      fullscreen: "Fullscreen",
+      exitFullscreen: "Exit fullscreen"
     }
   }
 };

@@ -4,7 +4,7 @@ Allow: /doblajes
 Allow: /contacto
 
 # Sitemap
-Sitemap: /sitemap.xml
+Sitemap: https://carlorenvoice.com/sitemap.xml
 
 # Disallow crawling of API endpoints if any
 Disallow: /api/

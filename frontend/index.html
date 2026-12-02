@@ -5,6 +5,23 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="google-site-verification" content="XXquhRnZWpPrlw-Me7CxTjHp0ay58mRVvf_gIKgUYvg" />
+
+    <!-- Apply the saved theme/language before the first paint (avoids a white flash) -->
+    <script>
+      (function () {
+        var root = document.documentElement;
+        try {
+          root.setAttribute('data-theme', localStorage.getItem('theme') || 'dark');
+          var lang = localStorage.getItem('language');
+          if (lang) root.setAttribute('lang', lang);
+        } catch (e) {
+          root.setAttribute('data-theme', 'dark');
+        }
+      })();
+    </script>
+    <style>
+      html[data-theme="dark"], html[data-theme="dark"] body { background-color: #212529; color: #f8f9fa; }
+    </style>
     
     <!-- Performance Optimizations -->
     <link rel="dns-prefetch" href="//cdnjs.cloudflare.com">
@@ -40,7 +57,10 @@
     <meta name="twitter:description" content="Actor de voz y locutor profesional. Presto mi voz y doy vida a personajes en series, películas, videojuegos y más.">
     <meta name="twitter:image" content="https://carlorenvoice.com/page_logo.jpg">
     
-    <link rel="icon" href="src/assets/images/page_logo.jpg" />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
     <title>Carloren - Actor de Voz</title>
     
     <!-- Structured Data (Schema.org) -->

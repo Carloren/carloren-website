@@ -5,7 +5,8 @@ export const translations = {
     pageTitle: {
       home: "Carloren - Carlos Lorenzo",
       doblajes: "Carloren - Doblajes",
-      contacto: "Carloren - Contacto"
+      contacto: "Carloren - Contacto",
+      notFound: "Carloren - Página no encontrada"
     },
 
     // Per-page meta descriptions (SEO)
@@ -74,6 +75,14 @@ export const translations = {
       location: "Madrid, España"
     },
 
+    // 404 page
+    notFound: {
+      title: "Página no encontrada",
+      description: "Esta página no existe o se ha movido. Puedes volver al inicio o ver todos mis trabajos.",
+      home: "Ir al inicio",
+      works: "Ver mis trabajos"
+    },
+
     // Card component
     card: {
       defaultCharacter: "Voces adicionales",
@@ -106,7 +115,8 @@ export const translations = {
     pageTitle: {
       home: "Carloren - Carlos Lorenzo",
       doblajes: "Carloren - Voice Works",
-      contacto: "Carloren - Contact"
+      contacto: "Carloren - Contact",
+      notFound: "Carloren - Page not found"
     },
 
     // Per-page meta descriptions (SEO)
@@ -173,6 +183,14 @@ export const translations = {
       cardTitle: "Interested in working with me?",
       description: "I'm available for dubbing, voice over, audiobook and other projects. Don't hesitate to contact me to discuss your next project.",
       location: "Madrid, Spain"
+    },
+
+    // 404 page
+    notFound: {
+      title: "Page not found",
+      description: "This page doesn't exist or has been moved. You can go back home or browse all my works.",
+      home: "Go home",
+      works: "See my works"
     },
 
     // Card component

@@ -5,7 +5,7 @@
 //
 //   node scripts/cloudinary.mjs usage
 //   node scripts/cloudinary.mjs list [image|video|raw] [prefix] [n]
-//   node scripts/cloudinary.mjs upload <file> [--folder f] [--id name] [--type image|video|raw|auto]
+//   node scripts/cloudinary.mjs upload <file|url> [--folder f] [--id name] [--type image|video|raw|auto]
 
 import { readFileSync, existsSync } from 'node:fs';
 import { createHash } from 'node:crypto';
@@ -80,8 +80,10 @@ async function list(type = 'image', prefix = '', n = '20') {
   console.log(`(${Math.min(resources.length, Number(n))} de ${resources.length} ${type})`);
 }
 
+// <file> can be a local path or an http(s) URL (Cloudinary fetches it itself).
 async function upload(file, opts) {
-  if (!file || !existsSync(file)) throw new Error(`No existe el archivo: ${file}`);
+  const isUrl = /^https?:\/\//i.test(file || '');
+  if (!isUrl && (!file || !existsSync(file))) throw new Error(`No existe el archivo: ${file}`);
   const resourceType = opts.type || 'auto';
   const params = {
     timestamp: Math.floor(Date.now() / 1000),
@@ -95,7 +97,8 @@ async function upload(file, opts) {
   for (const [k, v] of Object.entries(params)) if (v !== undefined && v !== '') form.set(k, String(v));
   form.set('api_key', apiKey);
   form.set('signature', sign(params));
-  form.set('file', new Blob([readFileSync(file)]), basename(file));
+  if (isUrl) form.set('file', file);
+  else form.set('file', new Blob([readFileSync(file)]), basename(file));
 
   const r = await call(`${API}/${resourceType}/upload`, { method: 'POST', body: form });
   console.log(`Subido: ${r.public_id} (${r.resource_type}/${r.format}, ${mb(r.bytes)})`);
@@ -120,7 +123,7 @@ try {
     const { opts, rest } = parseFlags(args);
     await upload(rest[0], opts);
   } else {
-    console.log('Uso: node scripts/cloudinary.mjs usage | list [image|video|raw] [prefijo] [n] | upload <archivo> [--folder f] [--id nombre] [--type image|video|raw|auto]');
+    console.log('Uso: node scripts/cloudinary.mjs usage | list [image|video|raw] [prefijo] [n] | upload <archivo|url> [--folder f] [--id nombre] [--type image|video|raw|auto]');
     process.exit(cmd ? 1 : 0);
   }
 } catch (e) {

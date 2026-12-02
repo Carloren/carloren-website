@@ -46,7 +46,7 @@ function App() {
         />
         <Routes>
           <Route path="/" element={<Inicio language={language} theme={theme} />} />
-          <Route path="/doblajes" element={<Doblajes language={language} />} />
+          <Route path="/doblajes/:categoria?" element={<Doblajes language={language} />} />
           <Route path="/contacto" element={<Contacto language={language} />} />
           <Route path="*" element={<NotFound language={language} />} />
         </Routes>

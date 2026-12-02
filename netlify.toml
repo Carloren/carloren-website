@@ -48,6 +48,36 @@
   status = 200
 
 [[redirects]]
+  from = "/doblajes/series"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/doblajes/peliculas"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/doblajes/documentales"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/doblajes/locuciones"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/doblajes/audiolibros"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/doblajes/videojuegos"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
   from = "/contacto"
   to = "/index.html"
   status = 200

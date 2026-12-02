@@ -19,6 +19,14 @@ export const translations = {
       },
       contacto: {
         description: "Contacta con Carlos Lorenzo (Carloren) para proyectos de doblaje, locución y voz en off. Actor de voz profesional en Madrid, España."
+      },
+      doblajesCategory: {
+        "Series": "Series dobladas por Carlos Lorenzo (Carloren), actor de doblaje en Madrid: anime, animación y ficción. Personajes y temporadas en las que ha puesto voz.",
+        "Películas": "Películas en las que ha participado Carlos Lorenzo (Carloren) como actor de doblaje: personajes principales y voces adicionales.",
+        "Documentales": "Documentales y realities doblados por Carlos Lorenzo (Carloren): voces en off, narración y voces adicionales.",
+        "Locuciones": "Locuciones publicitarias y corporativas de Carlos Lorenzo (Carloren): cuñas de radio, spots y vídeos de empresa para marcas como BBVA, Repsol o Estrella Damm.",
+        "Audiolibros": "Audiolibros narrados por Carlos Lorenzo (Carloren). Escucha las muestras de narración de cada título.",
+        "Videojuegos": "Videojuegos en los que Carlos Lorenzo (Carloren) ha puesto voz como actor de doblaje."
       }
     },
 
@@ -129,6 +137,14 @@ export const translations = {
       },
       contacto: {
         description: "Get in touch with Carlos Lorenzo (Carloren) for dubbing, voice-over and narration projects. Professional voice actor based in Madrid, Spain."
+      },
+      doblajesCategory: {
+        "Series": "Series dubbed into Spanish by Carlos Lorenzo (Carloren), voice actor based in Madrid: anime, animation and live action. Characters and seasons he has voiced.",
+        "Películas": "Movies Carlos Lorenzo (Carloren) has dubbed into Spanish as a voice actor: lead characters and additional voices.",
+        "Documentales": "Documentaries and reality shows dubbed by Carlos Lorenzo (Carloren): voice-overs, narration and additional voices.",
+        "Locuciones": "Commercial and corporate voice-overs by Carlos Lorenzo (Carloren): radio ads, spots and corporate videos for brands such as BBVA, Repsol and Estrella Damm.",
+        "Audiolibros": "Audiobooks narrated in Spanish by Carlos Lorenzo (Carloren). Listen to a narration sample of each title.",
+        "Videojuegos": "Video games Carlos Lorenzo (Carloren) has voiced in Spanish as a voice actor."
       }
     },
 

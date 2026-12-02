@@ -127,7 +127,8 @@ carloren-website/
 | Route | Component | Description |
 |-------|-----------|-------------|
 | `/` | `Inicio.jsx` | Home page with featured/important works |
-| `/doblajes` | `Doblajes.jsx` | Complete portfolio with filtering |
+| `/doblajes` | `Doblajes.jsx` | Complete portfolio (opens the Series tab) |
+| `/doblajes/:categoria` | `Doblajes.jsx` | One category tab: `series`, `peliculas`, `documentales`, `locuciones`, `audiolibros`, `videojuegos` |
 | `/contacto` | `Contacto.jsx` | Contact information and form |
 
 ## 📊 Adding a new work

@@ -1,25 +1,49 @@
 import { useState, useEffect } from 'react';
+import { Link, useParams } from 'react-router-dom';
 import DubCard from '../components/DubCard.jsx';
+import NotFound from './NotFound.jsx';
 import { t } from '../utils/translations.js';
 import { updateMetaTags } from '../utils/seo.js';
 import doblajesData from '../data/doblajes.json';
 
-function Doblajes({ language }) {
-  const [activeCategory, setActiveCategory] = useState('Series');
+// Each category tab has its own URL (/doblajes/<slug>); /doblajes shows the
+// first one. A new slug must also be added to netlify.toml and sitemap.xml.
+const CATEGORIES = [
+  { key: 'Series', slug: 'series' },
+  { key: 'Películas', slug: 'peliculas' },
+  { key: 'Documentales', slug: 'documentales' },
+  { key: 'Locuciones', slug: 'locuciones' },
+  { key: 'Audiolibros', slug: 'audiolibros' },
+  { key: 'Videojuegos', slug: 'videojuegos' },
+];
+
+function DoblajesPage({ language }) {
+  const { categoria } = useParams();
+  const isLanding = categoria === undefined;
+  const category = isLanding ? CATEGORIES[0] : CATEGORIES.find(c => c.slug === categoria);
+
+  if (!category) return <NotFound language={language} />;
+  return <Doblajes language={language} category={category} isLanding={isLanding} />;
+}
+
+function Doblajes({ language, category, isLanding }) {
+  const activeCategory = category.key;
   const [doblajes, setDoblajes] = useState([]);
   const [contador, setContador] = useState(0);
   const [sortByImportant, setSortByImportant] = useState(true);
 
-  const categories = ['Series', 'Películas', 'Documentales', 'Locuciones', 'Audiolibros', 'Videojuegos'];
-
-  // Set document title and per-page meta tags
+  // Set document title and per-page meta tags (/doblajes keeps the general ones)
   useEffect(() => {
-    updateMetaTags({
+    updateMetaTags(isLanding ? {
       title: t(language, 'pageTitle.doblajes'),
       description: t(language, 'meta.doblajes.description'),
       path: '/doblajes',
+    } : {
+      title: `Carloren - ${t(language, `doblajes.categories.${category.key}`)}`,
+      description: t(language, `meta.doblajesCategory.${category.key}`),
+      path: `/doblajes/${category.slug}`,
     });
-  }, [language]);
+  }, [language, category, isLanding]);
 
   useEffect(() => {
     // Function to extract base title (removing season/part indicators)
@@ -105,20 +129,23 @@ function Doblajes({ language }) {
           {/* Category Navigation */}
           <nav className="mb-4" aria-label="Categorías de trabajos">
             <ul className="nav nav-pills justify-content-center">
-              {categories.map(category => (
-                <li key={category} className="nav-item">
-                  <button
-                    className={`nav-link ${activeCategory === category ? 'active' : ''}`}
-                    onClick={() => setActiveCategory(category)}
-                    aria-pressed={activeCategory === category}
-                  >
-                    {t(language, `doblajes.categories.${category}`)}
-                  </button>
-                </li>
-              ))}
+              {CATEGORIES.map(({ key, slug }) => {
+                const isActive = key === activeCategory;
+                return (
+                  <li key={key} className="nav-item">
+                    <Link
+                      to={`/doblajes/${slug}`}
+                      className={`nav-link ${isActive ? 'active' : ''}`}
+                      aria-current={isActive ? 'page' : undefined}
+                    >
+                      {t(language, `doblajes.categories.${key}`)}
+                    </Link>
+                  </li>
+                );
+              })}
             </ul>
           </nav>
-          
+
           <p className="text-center mb-4">{t(language, 'doblajes.count')} <strong>{contador}</strong> {t(language, `doblajes.countSuffix.${activeCategory}`)}</p>
 
           {/* Sort Controls */}
@@ -181,4 +208,4 @@ function Doblajes({ language }) {
   );
 }
 
-export default Doblajes;
+export default DoblajesPage;

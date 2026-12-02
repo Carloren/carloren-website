@@ -82,7 +82,10 @@ function Navbar({ theme, toggleTheme, language, toggleLanguage }) {
     }
   }, []);
 
-  const isActive = (path) => location.pathname === path;
+  // Exact match for "/", prefix match otherwise (/doblajes/audiolibros → Doblajes)
+  const isActive = (path) => path === '/'
+    ? location.pathname === '/'
+    : location.pathname === path || location.pathname.startsWith(`${path}/`);
 
   const handleNavLinkClick = () => {
     const navbarCollapse = navbarCollapseRef.current;

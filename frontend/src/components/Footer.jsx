@@ -1,3 +1,5 @@
+// Bootstrap's modal plugin: makes data-bs-toggle="modal" open the PASAVE dialog
+import 'bootstrap/js/dist/modal';
 import { t } from '../utils/translations.js';
 
 function Footer({ language, theme }) {

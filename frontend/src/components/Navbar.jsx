@@ -1,7 +1,12 @@
 import { useEffect, useRef } from 'react';
 import { Link, useLocation } from 'react-router-dom';
+// Only Bootstrap's collapse plugin is needed here (mobile menu); importing it
+// also enables its data-bs-toggle="collapse" behaviour.
+import Collapse from 'bootstrap/js/dist/collapse';
 import { t } from '../utils/translations.js';
 import TitleLogo from '../assets/images/TitleLogo.svg';
+import flagEs from '../assets/flags/es.svg';
+import flagEn from '../assets/flags/en.svg';
 
 function Navbar({ theme, toggleTheme, language, toggleLanguage }) {
   const location = useLocation();
@@ -33,8 +38,7 @@ function Navbar({ theme, toggleTheme, language, toggleLanguage }) {
         !navbarCollapse.contains(event.target) &&
         !navbarToggler.contains(event.target)) {
         // Collapse the navbar
-        const bsCollapse = new window.bootstrap.Collapse(navbarCollapse, { toggle: false });
-        bsCollapse.hide();
+        Collapse.getOrCreateInstance(navbarCollapse, { toggle: false }).hide();
       }
 
       // Close dropdown when clicking outside
@@ -50,38 +54,6 @@ function Navbar({ theme, toggleTheme, language, toggleLanguage }) {
     return () => document.removeEventListener('click', handleClickOutside);
   }, []);
 
-  // Initialize Bootstrap components after mount
-  useEffect(() => {
-    // Ensure Bootstrap is loaded before initializing
-    const initializeBootstrap = () => {
-      if (window.bootstrap) {
-        // Initialize any dropdowns that aren't automatically initialized
-        const dropdowns = document.querySelectorAll('[data-bs-toggle="dropdown"]');
-        dropdowns.forEach(dropdown => {
-          if (!dropdown.getAttribute('data-bs-initialized')) {
-            new window.bootstrap.Dropdown(dropdown);
-            dropdown.setAttribute('data-bs-initialized', 'true');
-          }
-        });
-      }
-    };
-
-    // Try to initialize immediately, or wait for Bootstrap to load
-    if (window.bootstrap) {
-      initializeBootstrap();
-    } else {
-      const checkBootstrap = setInterval(() => {
-        if (window.bootstrap) {
-          clearInterval(checkBootstrap);
-          initializeBootstrap();
-        }
-      }, 100);
-
-      // Cleanup interval after 5 seconds
-      setTimeout(() => clearInterval(checkBootstrap), 5000);
-    }
-  }, []);
-
   // Exact match for "/", prefix match otherwise (/doblajes/audiolibros → Doblajes)
   const isActive = (path) => path === '/'
     ? location.pathname === '/'
@@ -90,8 +62,7 @@ function Navbar({ theme, toggleTheme, language, toggleLanguage }) {
   const handleNavLinkClick = () => {
     const navbarCollapse = navbarCollapseRef.current;
     if (navbarCollapse && navbarCollapse.classList.contains('show')) {
-      const bsCollapse = new window.bootstrap.Collapse(navbarCollapse, { toggle: false });
-      bsCollapse.hide();
+      Collapse.getOrCreateInstance(navbarCollapse, { toggle: false }).hide();
     }
   };
 
@@ -182,12 +153,12 @@ function Navbar({ theme, toggleTheme, language, toggleLanguage }) {
               >
                 {language === 'es' ? (
                   <>
-                    <img src="https://cdn-icons-png.flaticon.com/128/197/197593.png" alt="Spanish" style={{ width: '20px', height: '20px', marginRight: '8px' }} />
+                    <img src={flagEs} alt="" className="flag-icon" />
                     ES
                   </>
                 ) : (
                   <>
-                    <img src="https://cdn-icons-png.flaticon.com/128/197/197374.png" alt="English" style={{ width: '20px', height: '20px', marginRight: '8px' }} />
+                    <img src={flagEn} alt="" className="flag-icon" />
                     EN
                   </>
                 )}
@@ -201,7 +172,7 @@ function Navbar({ theme, toggleTheme, language, toggleLanguage }) {
                       handleNavLinkClick();
                     }}
                   >
-                    <img src="https://cdn-icons-png.flaticon.com/128/197/197593.png" alt="Spanish" style={{ width: '20px', height: '20px', marginRight: '8px' }} />
+                    <img src={flagEs} alt="" className="flag-icon" />
                     Español
                   </button>
                 </li>
@@ -213,7 +184,7 @@ function Navbar({ theme, toggleTheme, language, toggleLanguage }) {
                       handleNavLinkClick();
                     }}
                   >
-                    <img src="https://cdn-icons-png.flaticon.com/128/197/197374.png" alt="English" style={{ width: '20px', height: '20px', marginRight: '8px' }} />
+                    <img src={flagEn} alt="" className="flag-icon" />
                     English
                   </button>
                 </li>

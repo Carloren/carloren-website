@@ -15,8 +15,10 @@
 
 /assets/*.js
   Content-Type: application/javascript; charset=utf-8
-  Cache-Control: public, max-age=31536000, immutable
 
 /assets/*.mjs
   Content-Type: application/javascript; charset=utf-8
+
+# Hashed file names (Vite): cache for a year
+/assets/*
   Cache-Control: public, max-age=31536000, immutable

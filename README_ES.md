@@ -140,6 +140,7 @@ No hay base de datos ni API que actualizar. Edita [`frontend/src/data/doblajes.j
   "id": 163,
   "title": "Nombre del trabajo",
   "year": 2026,
+  "month": 3,
   "category": "Series",
   "image": "https://res.cloudinary.com/.../imagen.jpg",
   "video": "",
@@ -149,6 +150,7 @@ No hay base de datos ni API que actualizar. Edita [`frontend/src/data/doblajes.j
 ```
 
 - `id`: el siguiente número libre (el `id` más alto actual + 1).
+- `month` (opcional, 1–12): no se muestra; solo sirve para ordenar dentro del mismo año. El orden es año → mes → `id` (de más reciente a más antiguo), y los trabajos sin mes van detrás de los que lo tienen.
 - `category`: debe coincidir exactamente con una de `Series`, `Películas`, `Documentales`, `Locuciones`, `Audiolibros`, `Videojuegos`.
 - `image` / `video`: sube el archivo a Cloudinary (o enlaza un embed de YouTube) y pega aquí la URL resultante. `video` tiene prioridad visual sobre `image` cuando ambos están presentes.
 - `important`: `1` si quieres que aparezca en la home, `0` si no.

@@ -140,6 +140,7 @@ There is no database or API to update. Edit [`frontend/src/data/doblajes.json`](
   "id": 163,
   "title": "Project title",
   "year": 2026,
+  "month": 3,
   "category": "Series",
   "image": "https://res.cloudinary.com/.../image.jpg",
   "video": "",
@@ -149,6 +150,7 @@ There is no database or API to update. Edit [`frontend/src/data/doblajes.json`](
 ```
 
 - `id`: next free number (use the highest existing `id` + 1).
+- `month` (optional, 1–12): not displayed; only used to order works within the same year. Order is year → month → `id` (newest first), and works without a month go after those that have one.
 - `category`: must exactly match one of `Series`, `Películas`, `Documentales`, `Locuciones`, `Audiolibros`, `Videojuegos`.
 - `image` / `video`: upload the asset to Cloudinary (or link a YouTube embed) and paste the resulting URL. `video` takes visual priority over `image` when both are present.
 - `important`: `1` to feature it on the homepage, `0` otherwise.

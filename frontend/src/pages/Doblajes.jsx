@@ -4,6 +4,7 @@ import DubCard from '../components/DubCard.jsx';
 import NotFound from './NotFound.jsx';
 import { t } from '../utils/translations.js';
 import { updateMetaTags } from '../utils/seo.js';
+import { sortWorks, featuredPriority } from '../utils/sortWorks.js';
 import doblajesData from '../data/doblajes.json';
 
 // Each category tab has its own URL (/doblajes/<slug>); /doblajes shows the
@@ -78,44 +79,11 @@ function Doblajes({ language, category, isLanding }) {
     return () => clearInterval(interval);
   }, [doblajes]);
 
+  // "Destacados": priority first, then date. "Año": date only (year > month > id).
   useEffect(() => {
     const filtered = doblajesData.filter(item => item.category === activeCategory);
-    setDoblajes(sortDoblajes(filtered, sortByImportant));
+    setDoblajes(sortWorks(filtered, sortByImportant ? featuredPriority : undefined));
   }, [activeCategory, sortByImportant]);
-
-  // Sorting function extracted for reuse
-  const sortDoblajes = (data, importantFirst) => {
-    return [...data].sort((a, b) => {
-      // Define priority: video=5, important=4, image=3, named character=2, none=1
-      const getPriority = (item) => {
-        if (item.video && item.video.trim() !== '') return 5;
-        if (item.important == 1) return 4;
-        if (item.image && item.image.trim() !== '') return 3;
-        if (item.mainCharacter && item.mainCharacter.trim() !== '') return 2;
-        return 1;
-      };
-
-      const priorityA = getPriority(a);
-      const priorityB = getPriority(b);
-
-      // Sort by priority first (descending)
-      if (priorityA !== priorityB && importantFirst) {
-        return priorityB - priorityA;
-      }
-
-      // If same priority, sort by year (descending)
-      // If same year, sort by main character or not
-      if (a.year === b.year) {
-        const aHasChar = a.mainCharacter && a.mainCharacter.trim() !== '';
-        const bHasChar = b.mainCharacter && b.mainCharacter.trim() !== '';
-        if (aHasChar !== bHasChar) {
-          return bHasChar ? 1 : -1;
-        }
-        return aHasChar ? a.mainCharacter.localeCompare(b.mainCharacter) : 0;
-      }
-      return b.year - a.year;
-    });
-  };
 
   return (
     <main>

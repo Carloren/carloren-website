@@ -6,7 +6,8 @@
     "month": 10,
     "category": "Locuciones",
     "image": "/logos/alhambra.svg",
-    "video": "",
+    "video": "https://res.cloudinary.com/db3hkkeai/video/upload/v1796233515/Locucion_Cervezas_Alhambra_Hoy.mp4",
+    "poster": "https://res.cloudinary.com/db3hkkeai/video/upload/so_44,h_480,c_limit,q_auto,f_auto/v1796233515/Locucion_Cervezas_Alhambra_Hoy.jpg",
     "mainCharacter": "Spot RRSS",
     "important": 0
   },

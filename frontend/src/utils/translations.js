@@ -115,6 +115,11 @@ export const translations = {
     // Scroll to top
     scroll: {
       toTop: "Ir arriba"
+    },
+
+    // Video thumbnails
+    video: {
+      play: "Reproducir"
     }
   },
 
@@ -233,6 +238,11 @@ export const translations = {
     // Scroll to top
     scroll: {
       toTop: "Back to top"
+    },
+
+    // Video thumbnails
+    video: {
+      play: "Play"
     }
   }
 };

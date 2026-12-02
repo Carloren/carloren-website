@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import BrandCarousel from '../components/BrandCarousel.jsx';
 import { useNavigate } from 'react-router-dom';
 import DubCard from '../components/DubCard.jsx';
+import VideoEmbed from '../components/VideoEmbed.jsx';
 import { t } from '../utils/translations.js';
 import { updateMetaTags } from '../utils/seo.js';
 import { sortWorks, homePriority } from '../utils/sortWorks.js';
@@ -46,15 +47,15 @@ function Inicio({ language, theme }) {
             </div>
             <div className="col-lg-6  mt-4">
               <div className="hero-image">
-                <iframe
-                  className="rounded shadow-lg w-100"
-                  style={{ aspectRatio: '16/9' }}
-                  src="https://www.youtube.com/embed/yG1fxcG-2FM"
-                  title="Demo de doblaje - Carlos Lorenzo"
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                  referrerPolicy="strict-origin-when-cross-origin"
-                  allowFullScreen>
-                </iframe>
+                <div className="hero-video rounded shadow-lg w-100">
+                  <VideoEmbed
+                    src="https://www.youtube.com/embed/yG1fxcG-2FM"
+                    title="Demo de doblaje - Carlos Lorenzo"
+                    language={language}
+                    hd
+                    eager
+                  />
+                </div>
               </div>
             </div>
           </div>

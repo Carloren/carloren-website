@@ -58,7 +58,7 @@ export const translations = {
         "Audiolibros": "Audiolibros",
         "Videojuegos": "Videojuegos"
       },
-      count: "He participado en",
+      count: "He participado en al menos",
       countSuffix: {
         "Series": "series",
         "Películas": "películas",
@@ -176,7 +176,7 @@ export const translations = {
         "Audiolibros": "Audiobooks",
         "Videojuegos": "Video Games"
       },
-      count: "I have participated in",
+      count: "I have participated in at least",
       countSuffix: {
         "Series": "series",
         "Películas": "movies",

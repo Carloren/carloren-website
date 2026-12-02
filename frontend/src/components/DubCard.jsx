@@ -9,8 +9,8 @@ function DubCard({ item, language }) {
           <div className="card-video-top">
             <VideoEmbed
               src={item.video}
-              poster={item.image}
-              logoPoster={item.category === 'Locuciones'}
+              poster={item.poster || item.image}
+              logoPoster={!item.poster && item.category === 'Locuciones'}
               title={`${item.title} - ${item.mainCharacter || t(language, 'card.defaultCharacter')} - Carlos Lorenzo`}
               language={language}
             />

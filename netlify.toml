@@ -32,12 +32,17 @@
   for = "/assets/*.js"
   [headers.values]
     Content-Type = "application/javascript; charset=utf-8"
-    Cache-Control = "public, max-age=31536000, immutable"
 
 [[headers]]
   for = "/assets/*.mjs"
   [headers.values]
     Content-Type = "application/javascript; charset=utf-8"
+
+# Vite puts a content hash in every file name under /assets (JS, CSS, fonts,
+# images), so they can be cached for a year.
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
     Cache-Control = "public, max-age=31536000, immutable"
 
 # SPA routes: each real route is served with 200; any other URL gets the

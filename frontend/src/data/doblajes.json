@@ -1,11 +1,22 @@
 [
   {
+    "id": 175,
+    "title": "Cervezas Alhambra",
+    "year": 2026,
+    "month": 10,
+    "category": "Locuciones",
+    "image": "/logos/alhambra.svg",
+    "video": "",
+    "mainCharacter": "Spot RRSS",
+    "important": 0
+  },
+  {
     "id": 174,
     "title": "La ladrona de niebla",
     "year": 2026,
     "category": "Audiolibros",
     "image": "https://res.cloudinary.com/db3hkkeai/image/upload/v1795689506/La_ladrona_de_niebla_banner_kb8ji4.jpg",
-    "video": "https://player.cloudinary.com/embed/?cloud_name=db3hkkeai&public_id=Muestra_la_ladrona_de_niebla_qb7ceg&profile=Audiolibros&poster=https://res.cloudinary.com/db3hkkeai/image/upload/v1795689506/La_ladrona_de_niebla_banner_kb8ji4.jpg",
+    "video": "https://res.cloudinary.com/db3hkkeai/video/upload/v1795689507/Muestra_la_ladrona_de_niebla_qb7ceg.mp3",
     "mainCharacter": "Narrador",
     "important": 1
   },
@@ -15,7 +26,7 @@
     "year": 2026,
     "category": "Audiolibros",
     "image": "https://res.cloudinary.com/db3hkkeai/image/upload/v1794159435/Cuando_el_cuerpo_dice_-No-_fk7drh.jpg",
-    "video": "https://player.cloudinary.com/embed/?cloud_name=db3hkkeai&public_id=Muestra_Cuando_el_cuerpo_dice_-No-_v9edwp&profile=Audiolibros&poster=https://res.cloudinary.com/db3hkkeai/image/upload/v1794159435/Cuando_el_cuerpo_dice_-No-_fk7drh.jpg",
+    "video": "https://res.cloudinary.com/db3hkkeai/video/upload/v1794159435/Muestra_Cuando_el_cuerpo_dice_-No-_v9edwp.mp3",
     "mainCharacter": "Narrador",
     "important": 0
   },
@@ -25,7 +36,7 @@
     "year": 2026,
     "category": "Audiolibros",
     "image": "https://res.cloudinary.com/db3hkkeai/image/upload/v1794159435/Paloma_Ca%C3%ADda_saakqd.jpg",
-    "video": "https://player.cloudinary.com/embed/?cloud_name=db3hkkeai&public_id=Muestra_corta_Paloma_Ca%C3%ADda_strzcp&profile=Audiolibros&poster=https://res.cloudinary.com/db3hkkeai/image/upload/v1794159435/Paloma_Ca%C3%ADda_saakqd.jpg",
+    "video": "https://res.cloudinary.com/db3hkkeai/video/upload/v1794159435/Muestra_corta_Paloma_Ca%C3%ADda_strzcp.mp3",
     "mainCharacter": "Prólogo",
     "important": 1
   },
@@ -115,7 +126,8 @@
     "year": 2026,
     "category": "Locuciones",
     "image": "/logos/bliss.png",
-    "video": "https://www.instagram.com/p/DZA7NnbKlwk/embed",
+    "video": "https://res.cloudinary.com/db3hkkeai/video/upload/v1796230318/Locucion_BLISS_Farma_Leaders_Talento.mp4",
+    "poster": "https://res.cloudinary.com/db3hkkeai/video/upload/so_10,h_480,c_limit,q_auto,f_auto/v1796230318/Locucion_BLISS_Farma_Leaders_Talento.jpg",
     "mainCharacter": "Corporativo RRSS",
     "important": 0
   },
@@ -135,7 +147,7 @@
     "year": 2026,
     "category": "Audiolibros",
     "image": "https://res.cloudinary.com/db3hkkeai/image/upload/v1770370134/Maldicion_tallada.jpg",
-    "video": "https://player.cloudinary.com/embed/?cloud_name=db3hkkeai&public_id=Maldicion_tallada_muestra&profile=Audiolibros&poster=https://res.cloudinary.com/db3hkkeai/image/upload/v1770370134/Maldicion_tallada.jpg",
+    "video": "https://res.cloudinary.com/db3hkkeai/video/upload/v1770372079/Maldicion_tallada_muestra.mp3",
     "mainCharacter": "Bjorn (Narrador)",
     "important": 0
   },
@@ -155,7 +167,7 @@
     "year": 2026,
     "category": "Audiolibros",
     "image": "https://res.cloudinary.com/db3hkkeai/image/upload/v1762780428/Un_plan_catastrofico.jpg",
-    "video": "https://player.cloudinary.com/embed/?cloud_name=db3hkkeai&public_id=muestra_Un_plan_catastr%C3%B3fico&profile=Audiolibros&poster=https://res.cloudinary.com/db3hkkeai/image/upload/v1769187085/Un_plan_catastr%C3%B3fico.jpg",
+    "video": "https://res.cloudinary.com/db3hkkeai/video/upload/v1769187085/muestra_Un_plan_catastr%C3%B3fico.mp3",
     "mainCharacter": "Lucien (Narrador)",
     "important": 0
   },
@@ -205,7 +217,7 @@
     "year": 2025,
     "category": "Audiolibros",
     "image": "https://res.cloudinary.com/db3hkkeai/image/upload/v1762778439/Vivir_entre_cuervos.jpg",
-    "video": "https://player.cloudinary.com/embed/?cloud_name=db3hkkeai&public_id=Vivir_entre_cuervos_audio&profile=Audiolibros&poster=https%3A%2F%2Fres.cloudinary.com%2Fdb3hkkeai%2Fimage%2Fupload%2Fv1762778439%2FVivir_entre_cuervos.jpg\n",
+    "video": "https://res.cloudinary.com/db3hkkeai/video/upload/v1762779070/Vivir_entre_cuervos_audio.mp3",
     "mainCharacter": "Narrador",
     "important": 0
   },

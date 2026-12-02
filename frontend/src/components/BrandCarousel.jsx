@@ -55,6 +55,11 @@ const brands = [
     { name: 'Bliss', img: getImagePath('bliss.png'), invertible: true, wide: true },
     { name: 'Desalia', img: getImagePath('desalia.png'), invertible: false, wide: true },
     { name: 'Farma Leaders Talento', img: getImagePath('farma-leaders-talento.png'), invertible: false, wide: true },
+    { name: 'Cervezas Alhambra', img: getImagePath('alhambra.svg'), invertible: true, wide: true },
+    { name: 'Viña Albali', img: getImagePath('vina-albali.svg'), invertible: true, wide: true },
+    // 'hue': invert in dark mode but keep the colors (Ring's blue dot)
+    { name: 'Ring', img: getImagePath('ring.svg'), invertible: 'hue', wide: true },
+    { name: 'ONCE', img: getImagePath('once.svg'), invertible: false, wide: true },
 ];
 
 function BrandCarousel() {
@@ -80,7 +85,7 @@ function BrandCarousel() {
             >
                 {brands.map((brand, i) => (
                     <SwiperSlide className="brand-item" key={brand.name + i}>
-                        <img style={{ width: brand.wide ? '100%' : '' }} src={brand.img} alt={brand.name} loading="lazy" className={brand.invertible ? "brand-logo invertible" : "brand-logo"} />
+                        <img style={{ width: brand.wide ? '100%' : '' }} src={brand.img} alt={brand.name} loading="lazy" className={`brand-logo${brand.invertible === 'hue' ? ' invertible-hue' : brand.invertible ? ' invertible' : ''}`} />
                     </SwiperSlide>
                 ))}
             </Swiper>

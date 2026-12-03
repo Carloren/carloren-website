@@ -5,6 +5,7 @@ import { Link, useLocation } from 'react-router-dom';
 import Collapse from 'bootstrap/js/dist/collapse';
 import { t } from '../utils/translations.js';
 import { localePath, stripLanguage } from '../utils/locale.js';
+import { WORKS_PATH } from '../data/categories.js';
 import TitleLogo from '../assets/images/TitleLogo.svg';
 import flagEs from '../assets/flags/es.svg';
 import flagEn from '../assets/flags/en.svg';
@@ -55,8 +56,8 @@ function Navbar({ theme, toggleTheme, language, changeLanguage }) {
     return () => document.removeEventListener('click', handleClickOutside);
   }, []);
 
-  // Exact match for "/", prefix match otherwise (/doblajes/audiolibros → Doblajes),
-  // in either language (/en/doblajes → Doblajes)
+  // Exact match for "/", prefix match otherwise (/proyectos/audiolibros → Proyectos),
+  // in either language (/en/proyectos → Proyectos)
   const currentPath = stripLanguage(location.pathname);
   const isActive = (path) => path === '/'
     ? currentPath === '/'
@@ -132,8 +133,8 @@ function Navbar({ theme, toggleTheme, language, changeLanguage }) {
             </li>
             <li className="nav-item">
               <Link
-                className={`nav-link ${isActive('/doblajes') ? 'active' : ''}`}
-                to={localePath(language, '/doblajes')}
+                className={`nav-link ${isActive(WORKS_PATH) ? 'active' : ''}`}
+                to={localePath(language, WORKS_PATH)}
                 onClick={handleNavLinkClick}
               >
                 {t(language, 'nav.doblajes')}

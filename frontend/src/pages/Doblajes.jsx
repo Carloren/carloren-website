@@ -7,11 +7,11 @@ import { updateMetaTags, getPageMeta } from '../utils/seo.js';
 import { sortWorks, featuredPriority } from '../utils/sortWorks.js';
 import { hasMedia, workCharacter, searchTerms, matchesSearch } from '../utils/works.js';
 import doblajesData from '../data/doblajes.json';
-import { CATEGORIES } from '../data/categories.js';
+import { CATEGORIES, WORKS_PATH } from '../data/categories.js';
 import { localePath } from '../utils/locale.js';
 
-// Each category tab has its own URL (/doblajes/<slug>, data/categories.js);
-// /doblajes shows the first one.
+// Each category tab has its own URL (/proyectos/<slug>, data/categories.js);
+// /proyectos shows the first one.
 function DoblajesPage({ language }) {
   const { categoria } = useParams();
   const isLanding = categoria === undefined;
@@ -32,9 +32,9 @@ function Doblajes({ language, category, isLanding }) {
   // Opening another category tab starts without a search
   useEffect(() => setQuery(''), [activeCategory]);
 
-  // Set document title and per-page meta tags (/doblajes keeps the general ones)
+  // Set document title and per-page meta tags (/proyectos keeps the general ones)
   useEffect(() => {
-    updateMetaTags(getPageMeta(language, isLanding ? '/doblajes' : `/doblajes/${category.slug}`));
+    updateMetaTags(getPageMeta(language, isLanding ? WORKS_PATH : `${WORKS_PATH}/${category.slug}`));
   }, [language, category, isLanding]);
 
   // Counter animation. It depends only on the category (not on the sorted list),
@@ -102,7 +102,7 @@ function Doblajes({ language, category, isLanding }) {
                 return (
                   <li key={key} className="nav-item">
                     <Link
-                      to={localePath(language, `/doblajes/${slug}`)}
+                      to={localePath(language, `${WORKS_PATH}/${slug}`)}
                       className={`nav-link ${isActive ? 'active' : ''}`}
                       aria-current={isActive ? 'page' : undefined}
                     >

@@ -125,11 +125,11 @@ carloren-website/
 | Route | Component | Description |
 |-------|-----------|-------------|
 | `/` | `Inicio.jsx` | Home page with featured/important works |
-| `/doblajes` | `Doblajes.jsx` | Complete portfolio (opens the Series tab) |
-| `/doblajes/:categoria` | `Doblajes.jsx` | One category tab: `series`, `peliculas`, `documentales`, `locuciones`, `audiolibros`, `videojuegos` |
+| `/proyectos` | `Doblajes.jsx` | Complete portfolio, "Proyectos" (opens the Series tab) |
+| `/proyectos/:categoria` | `Doblajes.jsx` | One category tab: `series`, `peliculas`, `documentales`, `locuciones`, `audiolibros`, `videojuegos` |
 | `/contacto` | `Contacto.jsx` | Contact information and form |
 
-Every route also exists in English under `/en` (`/en`, `/en/doblajes/series`…): the URL sets the language ([`frontend/src/utils/locale.js`](frontend/src/utils/locale.js)), and the language menu goes to the same page in the other one. Choosing English is remembered, so a later visit to a Spanish URL opens its English version.
+Every route also exists in English under `/en` (`/en`, `/en/proyectos/series`…): the URL sets the language ([`frontend/src/utils/locale.js`](frontend/src/utils/locale.js)), and the language menu goes to the same page in the other one. Choosing English is remembered, so a later visit to a Spanish URL opens its English version. The works page used to be `/doblajes`: those URLs (and their categories) redirect to `/proyectos` with a 301 (`WORKS_PATH` and `OLD_WORKS_PATH` in `categories.js`).
 
 Each page's title, description and URL live in [`frontend/src/utils/seo.js`](frontend/src/utils/seo.js), and the categories in [`frontend/src/data/categories.js`](frontend/src/data/categories.js). On every build, `frontend/plugins/prerenderPages.js` writes each page's own HTML in each language with those tags (so link previews on WhatsApp, LinkedIn, etc. show the right page), Netlify's `_redirects` and `sitemap.xml`. Each category's preview image is drawn by Cloudinary from its first covers in "Destacados" order ([`shareImage.js`](frontend/src/utils/shareImage.js)), over the `carloren_og_base` image uploaded there; the other pages share `page_logo.jpg`. A new category only needs adding to `categories.js` and its translations; a new page in `App.jsx` also needs adding to `PAGE_PATHS` in `seo.js`.
 

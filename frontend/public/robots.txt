@@ -1,6 +1,6 @@
 User-agent: *
 Allow: /
-Allow: /doblajes
+Allow: /proyectos
 Allow: /contacto
 
 # Sitemap

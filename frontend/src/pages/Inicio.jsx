@@ -5,6 +5,7 @@ import DubCard from '../components/DubCard.jsx';
 import VideoEmbed from '../components/VideoEmbed.jsx';
 import { t } from '../utils/translations.js';
 import { localePath } from '../utils/locale.js';
+import { WORKS_PATH } from '../data/categories.js';
 import { updateMetaTags, getPageMeta } from '../utils/seo.js';
 import { sortWorks, homePriority } from '../utils/sortWorks.js';
 import CarlorenLogo from '../assets/images/CarlorenLogo.svg';
@@ -82,7 +83,7 @@ function Inicio({ language, theme }) {
           </div>
           {importantDoblajes.length > 0 && (
             <div className="text-center mt-4">
-              <Link className="btn btn-info btn-lg" to={localePath(language, '/doblajes')}>
+              <Link className="btn btn-info btn-lg" to={localePath(language, WORKS_PATH)}>
                 {t(language, 'home.moreWorks')}
               </Link>
             </div>

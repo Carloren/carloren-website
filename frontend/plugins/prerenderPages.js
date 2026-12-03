@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { PAGE_PATHS, PAGE_TAGS, getPageMeta, getNotFoundMeta, withUrl } from '../src/utils/seo.js';
 import { LANGUAGES, localePath } from '../src/utils/locale.js';
+import { WORKS_PATH, OLD_WORKS_PATH } from '../src/data/categories.js';
 
 // Pre-renders the <head> of every page, in each language. After the build, it
 // writes a copy of index.html per page (dist/pages/<name>.html, the English
@@ -41,9 +42,9 @@ function renderPage(template, meta) {
   return html;
 }
 
-// '/doblajes/series' → 'pages/doblajes-series.html', '/en' → 'pages/en.html'.
+// '/proyectos/series' → 'pages/proyectos-series.html', '/en' → 'pages/en.html'.
 // The copies live outside the URL paths, so Netlify always applies the rewrite
-// rules below (no file or folder at /doblajes/... to shadow them, and no
+// rules below (no file or folder at /proyectos/... to shadow them, and no
 // trailing-slash redirects).
 const fileFor = (urlPath) => `pages/${urlPath.slice(1).replace(/\//g, '-')}.html`;
 
@@ -80,7 +81,12 @@ export default function prerenderPages() {
         fs.writeFileSync(target, renderPage(template, meta));
       };
 
-      const rules = [];
+      // The works page's old URLs, permanently moved (with each category)
+      const rules = LANGUAGES.flatMap((language) => {
+        const from = localePath(language, OLD_WORKS_PATH);
+        const to = localePath(language, WORKS_PATH);
+        return [`${from}  ${to}  301`, `${from}/*  ${to}/:splat  301`];
+      });
       const pages = [];
       for (const language of LANGUAGES) {
         for (const pagePath of PAGE_PATHS) {

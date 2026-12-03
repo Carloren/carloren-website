@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { t } from '../utils/translations.js';
 import { localePath } from '../utils/locale.js';
+import { WORKS_PATH } from '../data/categories.js';
 import { updateMetaTags, getNotFoundMeta } from '../utils/seo.js';
 
 function NotFound({ language }) {
@@ -18,7 +19,7 @@ function NotFound({ language }) {
           <p className="lead mb-4">{t(language, 'notFound.description')}</p>
           <div className="d-flex justify-content-center gap-2 flex-wrap">
             <Link to={localePath(language, '/')} className="btn btn-info">{t(language, 'notFound.home')}</Link>
-            <Link to={localePath(language, '/doblajes')} className="btn btn-outline-info">{t(language, 'notFound.works')}</Link>
+            <Link to={localePath(language, WORKS_PATH)} className="btn btn-outline-info">{t(language, 'notFound.works')}</Link>
           </div>
         </div>
       </section>

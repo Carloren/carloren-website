@@ -125,11 +125,11 @@ carloren-website/
 | Ruta | Componente | Descripción |
 |------|-----------|-------------|
 | `/` | `Inicio.jsx` | Página de inicio con trabajos destacados/importantes |
-| `/doblajes` | `Doblajes.jsx` | Portafolio completo (abre la pestaña Series) |
-| `/doblajes/:categoria` | `Doblajes.jsx` | Una pestaña por categoría: `series`, `peliculas`, `documentales`, `locuciones`, `audiolibros`, `videojuegos` |
+| `/proyectos` | `Doblajes.jsx` | Portafolio completo, «Proyectos» (abre la pestaña Series) |
+| `/proyectos/:categoria` | `Doblajes.jsx` | Una pestaña por categoría: `series`, `peliculas`, `documentales`, `locuciones`, `audiolibros`, `videojuegos` |
 | `/contacto` | `Contacto.jsx` | Información de contacto y formulario |
 
-Cada ruta existe también en inglés bajo `/en` (`/en`, `/en/doblajes/series`…): el idioma lo marca la URL ([`frontend/src/utils/locale.js`](frontend/src/utils/locale.js)), y el menú de idioma lleva a la misma página en el otro. Si se elige inglés, se recuerda: en una visita posterior a una URL en español se abre su versión en inglés.
+Cada ruta existe también en inglés bajo `/en` (`/en`, `/en/proyectos/series`…): el idioma lo marca la URL ([`frontend/src/utils/locale.js`](frontend/src/utils/locale.js)), y el menú de idioma lleva a la misma página en el otro. Si se elige inglés, se recuerda: en una visita posterior a una URL en español se abre su versión en inglés. La página de trabajos antes era `/doblajes`: esas URL (y sus categorías) redirigen a `/proyectos` con un 301 (`WORKS_PATH` y `OLD_WORKS_PATH` en `categories.js`).
 
 El título, la descripción y la URL de cada página están en [`frontend/src/utils/seo.js`](frontend/src/utils/seo.js), y las categorías en [`frontend/src/data/categories.js`](frontend/src/data/categories.js). En cada build, `frontend/plugins/prerenderPages.js` escribe el HTML propio de cada página en cada idioma con esas etiquetas (para que la vista previa al compartir un enlace por WhatsApp, LinkedIn, etc. sea la de esa página), el `_redirects` de Netlify y el `sitemap.xml`. La imagen de la vista previa de cada categoría la dibuja Cloudinary con sus primeras portadas en el orden de «Destacados» ([`shareImage.js`](frontend/src/utils/shareImage.js)), sobre la imagen `carloren_og_base` subida allí; el resto de páginas usan `page_logo.jpg`. Una categoría nueva solo hay que añadirla a `categories.js` y a las traducciones; una página nueva en `App.jsx`, también a `PAGE_PATHS` en `seo.js`.
 

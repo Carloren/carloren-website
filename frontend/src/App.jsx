@@ -1,5 +1,5 @@
 import { Fragment, useState, useEffect } from 'react';
-import { BrowserRouter as Router, Routes, Route, useLocation, useNavigate } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route, Navigate, useLocation, useNavigate } from 'react-router-dom';
 import Navbar from './components/Navbar.jsx';
 import Footer from './components/Footer.jsx';
 import Inicio from './pages/Inicio.jsx';
@@ -9,6 +9,7 @@ import NotFound from './pages/NotFound.jsx';
 import ScrollToTop from './components/ScrollToTop.jsx';
 import { t } from './utils/translations.js';
 import { LANGUAGES, LANGUAGE_KEY, languageFromPath, localePath, stripLanguage } from './utils/locale.js';
+import { WORKS_PATH, OLD_WORKS_PATH } from './data/categories.js';
 
 // First thing the keyboard reaches: jumps over the menu to the page's <main>
 // (id="contenido"). Moves the focus without adding #contenido to the URL.
@@ -16,6 +17,15 @@ const skipToContent = (event) => {
   event.preventDefault();
   document.getElementById('contenido')?.focus();
 };
+
+// Old works URLs (/doblajes, /doblajes/series, /en/doblajes…) → /proyectos.
+// On the site Netlify already answers them with a 301 (_redirects); this
+// covers the dev server and any old link followed inside the app.
+function OldWorksRedirect() {
+  const { pathname, search } = useLocation();
+  const path = pathname.replace(new RegExp(`${OLD_WORKS_PATH}(?=/|$)`), WORKS_PATH);
+  return <Navigate to={path + search} replace />;
+}
 
 function App() {
   return (
@@ -77,7 +87,8 @@ function Site() {
         {LANGUAGES.map(lang => (
           <Fragment key={lang}>
             <Route path={localePath(lang, '/')} element={<Inicio language={language} theme={theme} />} />
-            <Route path={localePath(lang, '/doblajes/:categoria?')} element={<Doblajes language={language} />} />
+            <Route path={localePath(lang, `${WORKS_PATH}/:categoria?`)} element={<Doblajes language={language} />} />
+            <Route path={localePath(lang, `${OLD_WORKS_PATH}/*`)} element={<OldWorksRedirect />} />
             <Route path={localePath(lang, '/contacto')} element={<Contacto language={language} />} />
           </Fragment>
         ))}

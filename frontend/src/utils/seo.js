@@ -1,5 +1,5 @@
 import { t } from './translations.js';
-import { CATEGORIES } from '../data/categories.js';
+import { CATEGORIES, WORKS_PATH } from '../data/categories.js';
 import { categoryShareImage } from './shareImage.js';
 import { localePath } from './locale.js';
 
@@ -15,7 +15,7 @@ const DEFAULT_IMAGE = { url: `${SITE_URL}/page_logo.jpg`, width: 3000, height: 3
 
 // Every page that has its own URL (and its own pre-rendered HTML), as a path
 // without language: each one also exists in English under /en (utils/locale.js).
-export const PAGE_PATHS = ['/', '/doblajes', ...CATEGORIES.map(({ slug }) => `/doblajes/${slug}`), '/contacto'];
+export const PAGE_PATHS = ['/', WORKS_PATH, ...CATEGORIES.map(({ slug }) => `${WORKS_PATH}/${slug}`), '/contacto'];
 
 export function getNotFoundMeta(language) {
   return {
@@ -31,13 +31,13 @@ export function getPageMeta(language, path) {
   if (path === '/') {
     return { title: t(language, 'pageTitle.home'), description: t(language, 'meta.home.description'), language, path };
   }
-  if (path === '/doblajes') {
+  if (path === WORKS_PATH) {
     return { title: t(language, 'pageTitle.doblajes'), description: t(language, 'meta.doblajes.description'), language, path };
   }
   if (path === '/contacto') {
     return { title: t(language, 'pageTitle.contacto'), description: t(language, 'meta.contacto.description'), language, path };
   }
-  const category = CATEGORIES.find(({ slug }) => path === `/doblajes/${slug}`);
+  const category = CATEGORIES.find(({ slug }) => path === `${WORKS_PATH}/${slug}`);
   if (category) {
     const name = t(language, `doblajes.categories.${category.key}`);
     return {

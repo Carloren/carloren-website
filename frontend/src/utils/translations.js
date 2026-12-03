@@ -4,7 +4,7 @@ export const translations = {
     // Page titles
     pageTitle: {
       home: "Carloren - Actor de voz Carlos Lorenzo",
-      doblajes: "Carloren - Doblajes",
+      doblajes: "Carloren - Proyectos",
       contacto: "Carloren - Contacto",
       notFound: "Carloren - Página no encontrada"
     },
@@ -35,7 +35,7 @@ export const translations = {
     // Navigation
     nav: {
       inicio: "Inicio",
-      doblajes: "Doblajes",
+      doblajes: "Proyectos",
       contacto: "Contacto",
       menu: "Menú",
       language: "Idioma",
@@ -59,9 +59,9 @@ export const translations = {
       moreWorks: "Más trabajos"
     },
 
-    // Doblajes page
+    // Works page ("Proyectos")
     doblajes: {
-      title: "Mis Trabajos",
+      title: "Mis trabajos en proyectos",
       subtitle: "Mi página en ElDoblaje.com",
       categories: {
         "Series": "Series",

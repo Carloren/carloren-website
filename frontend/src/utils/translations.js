@@ -73,6 +73,14 @@ export const translations = {
         "Audiolibros": "Audiolibros",
         "Videojuegos": "Videojuegos"
       },
+      moreWorks: "Otros trabajos",
+      search: {
+        label: "Buscar trabajos",
+        placeholder: "Buscar por título o personaje",
+        result: "resultado en todas las categorías",
+        results: "resultados en todas las categorías",
+        none: "No hay trabajos que coincidan con la búsqueda."
+      },
       count: "He participado en al menos",
       countSuffix: {
         "Series": "series",
@@ -218,6 +226,14 @@ export const translations = {
         "Locuciones": "Voice Overs",
         "Audiolibros": "Audiobooks",
         "Videojuegos": "Video Games"
+      },
+      moreWorks: "More works",
+      search: {
+        label: "Search works",
+        placeholder: "Search by title or character",
+        result: "result in every category",
+        results: "results in every category",
+        none: "No works match the search."
       },
       count: "I have participated in at least",
       countSuffix: {

@@ -1,5 +1,6 @@
 import { t } from '../utils/translations.js';
 import VideoEmbed from './VideoEmbed.jsx';
+import { workCharacter } from '../utils/works.js';
 
 function DubCard({ item, language }) {
   return (
@@ -28,7 +29,7 @@ function DubCard({ item, language }) {
         <div className="card-body">
           <h3 className="card-title h5">{item.title}</h3>
           <p className="card-text">
-            <em>{item.mainCharacter ? item.mainCharacter : item.category === "Locuciones" ? t(language, 'card.corporateCharacter') : t(language, 'card.defaultCharacter')}</em><br />
+            <em>{workCharacter(item, language)}</em><br />
             <span className="badge bg-info mt-1">{item.year}</span>
             <span className="badge bg-secondary ms-1">{t(language, `doblajes.categories.${item.category}`)}</span>
           </p>

@@ -1,4 +1,4 @@
-import doblajesData from '../data/doblajes.json';
+import doblajesData from '../data/doblajes.json' with { type: 'json' };
 import { sortWorks, featuredPriority } from './sortWorks.js';
 
 // Image shown when a category page is shared (og:image): the category's name

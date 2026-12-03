@@ -63,8 +63,7 @@ carloren-website/
     │
     ├── 📁 public/                 # Recursos públicos estáticos
     │   ├── 📄 _headers             # Configuración de headers de Netlify
-    │   ├── 📄 robots.txt            # Reglas para rastreadores
-    │   └── 📄 sitemap.xml          # Mapa del sitio SEO
+    │   └── 📄 robots.txt            # Reglas para rastreadores
     │
     └── 📁 src/                    # Código fuente de React
         ├── 📄 main.jsx            # Punto de entrada de la aplicación
@@ -131,7 +130,9 @@ carloren-website/
 | `/doblajes/:categoria` | `Doblajes.jsx` | Una pestaña por categoría: `series`, `peliculas`, `documentales`, `locuciones`, `audiolibros`, `videojuegos` |
 | `/contacto` | `Contacto.jsx` | Información de contacto y formulario |
 
-El título, la descripción y la URL de cada página están en [`frontend/src/utils/seo.js`](frontend/src/utils/seo.js), y las categorías en [`frontend/src/data/categories.js`](frontend/src/data/categories.js). En cada build, `frontend/plugins/prerenderPages.js` escribe el HTML propio de cada página con esas etiquetas (para que la vista previa al compartir un enlace por WhatsApp, LinkedIn, etc. sea la de esa página) y el `_redirects` de Netlify. La imagen de la vista previa de cada categoría la dibuja Cloudinary con sus primeras portadas en el orden de «Destacados» ([`shareImage.js`](frontend/src/utils/shareImage.js)), sobre la imagen `carloren_og_base` subida allí; el resto de páginas usan `page_logo.jpg`. Una categoría nueva solo hay que añadirla a `categories.js`, a las traducciones y a `sitemap.xml`; una página nueva en `App.jsx`, también a `PAGE_PATHS` en `seo.js`.
+Cada ruta existe también en inglés bajo `/en` (`/en`, `/en/doblajes/series`…): el idioma lo marca la URL ([`frontend/src/utils/locale.js`](frontend/src/utils/locale.js)), y el menú de idioma lleva a la misma página en el otro. Si se elige inglés, se recuerda: en una visita posterior a una URL en español se abre su versión en inglés.
+
+El título, la descripción y la URL de cada página están en [`frontend/src/utils/seo.js`](frontend/src/utils/seo.js), y las categorías en [`frontend/src/data/categories.js`](frontend/src/data/categories.js). En cada build, `frontend/plugins/prerenderPages.js` escribe el HTML propio de cada página en cada idioma con esas etiquetas (para que la vista previa al compartir un enlace por WhatsApp, LinkedIn, etc. sea la de esa página), el `_redirects` de Netlify y el `sitemap.xml`. La imagen de la vista previa de cada categoría la dibuja Cloudinary con sus primeras portadas en el orden de «Destacados» ([`shareImage.js`](frontend/src/utils/shareImage.js)), sobre la imagen `carloren_og_base` subida allí; el resto de páginas usan `page_logo.jpg`. Una categoría nueva solo hay que añadirla a `categories.js` y a las traducciones; una página nueva en `App.jsx`, también a `PAGE_PATHS` en `seo.js`.
 
 ## 📊 Añadir un trabajo nuevo
 

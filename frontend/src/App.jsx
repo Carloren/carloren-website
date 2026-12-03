@@ -1,5 +1,5 @@
-import { useState, useEffect } from 'react';
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import { Fragment, useState, useEffect } from 'react';
+import { BrowserRouter as Router, Routes, Route, useLocation, useNavigate } from 'react-router-dom';
 import Navbar from './components/Navbar.jsx';
 import Footer from './components/Footer.jsx';
 import Inicio from './pages/Inicio.jsx';
@@ -8,6 +8,7 @@ import Contacto from './pages/Contacto.jsx';
 import NotFound from './pages/NotFound.jsx';
 import ScrollToTop from './components/ScrollToTop.jsx';
 import { t } from './utils/translations.js';
+import { LANGUAGES, LANGUAGE_KEY, languageFromPath, localePath, stripLanguage } from './utils/locale.js';
 
 // First thing the keyboard reaches: jumps over the menu to the page's <main>
 // (id="contenido"). Moves the focus without adding #contenido to the URL.
@@ -17,12 +18,21 @@ const skipToContent = (event) => {
 };
 
 function App() {
+  return (
+    <Router>
+      <Site />
+    </Router>
+  );
+}
+
+function Site() {
+  const location = useLocation();
+  const navigate = useNavigate();
+  // The language comes from the URL: /en/... is English, the rest Spanish
+  const language = languageFromPath(location.pathname);
+
   const [theme, setTheme] = useState(() => {
     return localStorage.getItem('theme') || 'dark';
-  });
-
-  const [language, setLanguage] = useState(() => {
-    return localStorage.getItem('language') || 'es';
   });
 
   useEffect(() => {
@@ -32,39 +42,50 @@ function App() {
 
   useEffect(() => {
     document.documentElement.setAttribute('lang', language);
-    localStorage.setItem('language', language);
   }, [language]);
+
+  // Someone who picked English before and arrives at a Spanish URL gets its
+  // English version (only on arrival; English URLs always stay English).
+  useEffect(() => {
+    if (language === 'es' && localStorage.getItem(LANGUAGE_KEY) === 'en') {
+      navigate(localePath('en', location.pathname) + location.search, { replace: true });
+    }
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
   const toggleTheme = () => {
     setTheme(prevTheme => prevTheme === 'light' ? 'dark' : 'light');
   };
 
-  const toggleLanguage = () => {
-    setLanguage(prevLang => prevLang === 'es' ? 'en' : 'es');
+  // Same page in the other language, and remember the choice
+  const changeLanguage = (next) => {
+    localStorage.setItem(LANGUAGE_KEY, next);
+    if (next !== language) navigate(localePath(next, stripLanguage(location.pathname)) + location.search);
   };
 
   return (
-    <Router>
-      <div className="App">
-        <a className="skip-link" href="#contenido" onClick={skipToContent}>
-          {t(language, 'nav.skipToContent')}
-        </a>
-        <Navbar
-          theme={theme}
-          toggleTheme={toggleTheme}
-          language={language}
-          toggleLanguage={toggleLanguage}
-        />
-        <Routes>
-          <Route path="/" element={<Inicio language={language} theme={theme} />} />
-          <Route path="/doblajes/:categoria?" element={<Doblajes language={language} />} />
-          <Route path="/contacto" element={<Contacto language={language} />} />
-          <Route path="*" element={<NotFound language={language} />} />
-        </Routes>
-        <Footer language={language} theme={theme} />
-        <ScrollToTop language={language} />
-      </div>
-    </Router>
+    <div className="App">
+      <a className="skip-link" href="#contenido" onClick={skipToContent}>
+        {t(language, 'nav.skipToContent')}
+      </a>
+      <Navbar
+        theme={theme}
+        toggleTheme={toggleTheme}
+        language={language}
+        changeLanguage={changeLanguage}
+      />
+      <Routes>
+        {LANGUAGES.map(lang => (
+          <Fragment key={lang}>
+            <Route path={localePath(lang, '/')} element={<Inicio language={language} theme={theme} />} />
+            <Route path={localePath(lang, '/doblajes/:categoria?')} element={<Doblajes language={language} />} />
+            <Route path={localePath(lang, '/contacto')} element={<Contacto language={language} />} />
+          </Fragment>
+        ))}
+        <Route path="*" element={<NotFound language={language} />} />
+      </Routes>
+      <Footer language={language} theme={theme} />
+      <ScrollToTop language={language} />
+    </div>
   );
 }
 

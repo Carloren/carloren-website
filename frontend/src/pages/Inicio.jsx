@@ -1,9 +1,10 @@
 import { useState, useEffect } from 'react';
 import BrandCarousel from '../components/BrandCarousel.jsx';
-import { useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import DubCard from '../components/DubCard.jsx';
 import VideoEmbed from '../components/VideoEmbed.jsx';
 import { t } from '../utils/translations.js';
+import { localePath } from '../utils/locale.js';
 import { updateMetaTags, getPageMeta } from '../utils/seo.js';
 import { sortWorks, homePriority } from '../utils/sortWorks.js';
 import CarlorenLogo from '../assets/images/CarlorenLogo.svg';
@@ -14,7 +15,6 @@ const importantDoblajesData = sortWorks(doblajesData.filter(item => item.importa
 
 function Inicio({ language, theme }) {
   const [importantDoblajes] = useState(importantDoblajesData);
-  const navigate = useNavigate();
 
   // Set document title and per-page meta tags
   useEffect(() => {
@@ -82,9 +82,9 @@ function Inicio({ language, theme }) {
           </div>
           {importantDoblajes.length > 0 && (
             <div className="text-center mt-4">
-              <button className="btn btn-info btn-lg" onClick={() => navigate('/doblajes')} aria-label={`${t(language, 'home.moreWorks')} - Ver todos los doblajes de Carlos Lorenzo`}>
+              <Link className="btn btn-info btn-lg" to={localePath(language, '/doblajes')}>
                 {t(language, 'home.moreWorks')}
-              </button>
+              </Link>
             </div>
           )}
         </div>

@@ -1,15 +1,20 @@
 import { useCallback, useEffect, useId, useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
 import MediaPlayer from './MediaPlayer.jsx';
 import PlayIcon from './PlayIcon.jsx';
 import { t } from '../utils/translations.js';
 import { registerPlayer, pauseOtherPlayers } from '../utils/videoPlayers.js';
 import { isMediaFile } from '../utils/media.js';
+import { localePath } from '../utils/locale.js';
+import { PRIVACY_PATH } from '../utils/richText.js';
 
 // Picks the player for a work's video:
 // - audio and video files on Cloudinary → MediaPlayer, our own player;
 // - YouTube (or any other embed) → a "facade": a thumbnail with a play button
 //   that only loads the real player iframe after a click (each YouTube iframe
-//   costs ~3 MB of scripts), which then starts playing straight away.
+//   costs ~3 MB of scripts), which then starts playing straight away. YouTube
+//   stores some data in the browser once it plays (no cookies, but still
+//   storage), so its thumbnails say so, with a link to the privacy page.
 //
 // Only one video plays at a time, and a video pauses when it scrolls out of
 // view (utils/videoPlayers.js). YouTube is paused through its postMessage API
@@ -111,12 +116,14 @@ function EmbedFacade({ src, title, poster, language, hd = false, eager = false, 
     if (posterSrc !== info.poster && event.currentTarget.naturalWidth <= 120) setPosterSrc(info.poster);
   };
 
-  return (
+  const noticeId = `${id}-notice`;
+  const facade = (
     <button
       type="button"
       className={`video-facade${logoPoster && posterSrc === poster ? ' video-facade-logo' : ''}`}
       onClick={play}
       aria-label={`${t(language, 'video.play')}: ${title}`}
+      aria-describedby={isYouTube ? noticeId : undefined}
     >
       <img
         src={posterSrc}
@@ -128,6 +135,18 @@ function EmbedFacade({ src, title, poster, language, hd = false, eager = false, 
       />
       <PlayIcon />
     </button>
+  );
+  if (!isYouTube) return facade;
+
+  // Over the thumbnail; a click on its text plays the video, as the rest of it
+  return (
+    <div className="video-facade-wrap">
+      {facade}
+      <p className="video-notice" id={noticeId}>
+        {t(language, 'video.youtubeNotice')} ·{' '}
+        <Link to={`${localePath(language, PRIVACY_PATH)}#youtube`}>{t(language, 'video.youtubeNoticeLink')}</Link>
+      </p>
+    </div>
   );
 }
 

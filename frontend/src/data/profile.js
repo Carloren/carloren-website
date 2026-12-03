@@ -1,9 +1,11 @@
 // Contact details and public profiles, in one place: the contact page, the
-// works page's ElDoblaje.com link, and the content and structured data the
-// build writes into every page (plugins/staticContent.js).
+// works page's ElDoblaje.com link, the legal pages, and the content and
+// structured data the build writes into every page (plugins/staticContent.js).
 export const PROFILE = {
   name: 'Carlos Lorenzo',
   alias: 'Carloren',
+  // Full name, for the legal notice and the privacy page
+  legalName: 'Carlos Lorenzo Moreno',
   email: 'carloren.1996@gmail.com',
   whatsapp: 'https://wa.link/sddaj4',
   telegram: 'https://t.me/carloren',

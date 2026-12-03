@@ -569,6 +569,48 @@ body {
     transform: translate(-50%, -50%) scale(1.1);
 }
 
+/* Legal pages: sections reached by #id (from a video's notice) clear the
+   fixed navbar */
+.legal-page section[id] {
+    scroll-margin-top: 80px;
+}
+
+.page-updated {
+    font-size: 0.875rem;
+    opacity: 0.75;
+}
+
+/* YouTube thumbnails: a note that playing loads YouTube, linking to the
+   privacy page. Clicks on its text go through to the play button. */
+.video-facade-wrap {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+.video-notice {
+    position: absolute;
+    left: 0.5rem;
+    bottom: 0.5rem;
+    width: fit-content;
+    max-width: calc(100% - 1rem);
+    margin: 0;
+    padding: 0.2rem 0.65rem;
+    border-radius: 1rem;
+    background: rgba(0, 0, 0, 0.72);
+    color: #fff;
+    font-size: 0.75rem;
+    line-height: 1.35;
+    text-align: left;
+    pointer-events: none;
+}
+
+.video-notice a {
+    color: #0dcaf0;
+    white-space: nowrap;
+    pointer-events: auto;
+}
+
 /* Own audio/video player (MediaPlayer), styled after Cloudinary's dark skin.
    The whole frame (vertical videos too) over a blurred copy of the poster. */
 .media-player {

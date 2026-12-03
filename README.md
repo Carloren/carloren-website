@@ -79,7 +79,8 @@ carloren-website/
         ├── 📁 pages/               # Route page components
         │   ├── 📄 Inicio.jsx       # Home page (featured works)
         │   ├── 📄 Doblajes.jsx     # Full portfolio with filters
-        │   └── 📄 Contacto.jsx     # Contact information page
+        │   ├── 📄 Contacto.jsx     # Contact information page
+        │   └── 📄 LegalPage.jsx    # Privacy and cookies, and legal notice
         │
         ├── 📁 data/                # Portfolio content
         │   ├── 📄 doblajes.json    # All dubbing/voice-acting entries
@@ -129,6 +130,8 @@ carloren-website/
 | `/proyectos` | `Doblajes.jsx` | Complete portfolio, "Proyectos" (opens the Series tab) |
 | `/proyectos/:categoria` | `Doblajes.jsx` | One category tab: `series`, `peliculas`, `documentales`, `locuciones`, `audiolibros`, `videojuegos` |
 | `/contacto` | `Contacto.jsx` | Contact information and form |
+| `/privacidad` | `LegalPage.jsx` | Privacy and cookies (linked from the footer and from YouTube videos) |
+| `/aviso-legal` | `LegalPage.jsx` | Legal notice: owner, intellectual property and terms of use, linked from the footer |
 
 Every route also exists in English under `/en` (`/en`, `/en/proyectos/series`…): the URL sets the language ([`frontend/src/utils/locale.js`](frontend/src/utils/locale.js)), and the language menu goes to the same page in the other one. Choosing English is remembered, so a later visit to a Spanish URL opens its English version. The works page used to be `/doblajes`: those URLs (and their categories) redirect to `/proyectos` with a 301 (`WORKS_PATH` and `OLD_WORKS_PATH` in `categories.js`).
 
@@ -139,7 +142,11 @@ Search engines and AI assistants (ChatGPT, Claude, Perplexity…) don't run Java
 - **Structured data** (schema.org JSON-LD): Carlos Lorenzo as a person, with his profiles (`sameAs`, ElDoblaje.com included), the home page's FAQ, and on each category every work with his character and year.
 - **[`/llms.txt`](https://carlorenvoice.com/llms.txt)**: a summary of the site for AI assistants, with every work and the contact details.
 
-The home page's "About me" and FAQ texts live in `translations.js` (`about`, in both languages). They accept `*Title*` (italics, for works) and `[text](/path or URL)` (links), and `{works}`, `{email}`, `{worksPath}` and `{contactPath}` are filled in automatically ([`frontend/src/utils/about.js`](frontend/src/utils/about.js)): "more than {works} projects" comes from `doblajes.json`, rounded down to tens.
+The home page's "About me" and FAQ texts (`about`) and the legal pages' (`privacy` and `legal`) live in `translations.js`, in both languages. They accept `*Title*` (italics, for works) and `[text](/path or URL)` (links), and `{email}`, `{legalName}`, `{nif}` and the paths (`{worksPath}`, `{contactPath}`, `{privacyPath}`, `{legalPath}`) are filled in automatically ([`frontend/src/utils/richText.js`](frontend/src/utils/richText.js)). In "About me", "more than {works} projects" comes from `doblajes.json`, rounded down to tens ([`about.js`](frontend/src/utils/about.js)).
+
+**Privacy and cookies:** the site uses no cookies, analytics or advertising, so it needs no banner. It only stores in the browser the preferences visitors choose (`theme` when they change the theme, `language` when they pick English). YouTube videos load when played, in privacy-enhanced mode, and carry a notice linking to `/privacidad#youtube`, since YouTube stores data in the browser once it plays. Anything new that stores data (analytics, another player, a form…) has to go on the privacy page, and may need consent.
+
+**Legal notice:** the owner's full name, email and website (the full name lives in [`profile.js`](frontend/src/data/profile.js)), plus intellectual property and terms of use. It shows no tax ID or address: the site is informative and sells nothing. Pages with `noindex` in `seo.js` are left out of the sitemap.
 
 Email, WhatsApp, Telegram and social links live in [`frontend/src/data/profile.js`](frontend/src/data/profile.js): the contact page and all of the above read them from there.
 
@@ -200,7 +207,7 @@ The site is a static build deployed on **Netlify**:
 - Routes and the 404 page are served by the `_redirects` file the build generates
 
 ### Environment
-- **Node.js**: Version 18+ (specified in `netlify.toml`)
+- **Node.js**: version 22 (specified in `netlify.toml`)
 
 ## 🤝 Contributing
 

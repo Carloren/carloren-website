@@ -5,11 +5,13 @@ import Footer from './components/Footer.jsx';
 import Inicio from './pages/Inicio.jsx';
 import Doblajes from './pages/Doblajes.jsx';
 import Contacto from './pages/Contacto.jsx';
+import LegalPage from './pages/LegalPage.jsx';
 import NotFound from './pages/NotFound.jsx';
 import ScrollToTop from './components/ScrollToTop.jsx';
 import { t } from './utils/translations.js';
 import { LANGUAGES, LANGUAGE_KEY, languageFromPath, localePath, stripLanguage } from './utils/locale.js';
 import { WORKS_PATH, OLD_WORKS_PATH } from './data/categories.js';
+import { LEGAL_PAGES } from './utils/legal.js';
 
 // First thing the keyboard reaches: jumps over the menu to the page's <main>
 // (id="contenido"). Moves the focus without adding #contenido to the URL.
@@ -47,7 +49,6 @@ function Site() {
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
-    localStorage.setItem('theme', theme);
   }, [theme]);
 
   useEffect(() => {
@@ -62,8 +63,12 @@ function Site() {
     }
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
+  // Remembered only once the visitor picks a theme (a preference they chose,
+  // see the privacy page): until then nothing is stored.
   const toggleTheme = () => {
-    setTheme(prevTheme => prevTheme === 'light' ? 'dark' : 'light');
+    const next = theme === 'light' ? 'dark' : 'light';
+    localStorage.setItem('theme', next);
+    setTheme(next);
   };
 
   // Same page in the other language, and remember the choice
@@ -90,6 +95,9 @@ function Site() {
             <Route path={localePath(lang, `${WORKS_PATH}/:categoria?`)} element={<Doblajes language={language} />} />
             <Route path={localePath(lang, `${OLD_WORKS_PATH}/*`)} element={<OldWorksRedirect />} />
             <Route path={localePath(lang, '/contacto')} element={<Contacto language={language} />} />
+            {LEGAL_PAGES.map(({ path, key }) => (
+              <Route key={key} path={localePath(lang, path)} element={<LegalPage language={language} path={path} textKey={key} />} />
+            ))}
           </Fragment>
         ))}
         <Route path="*" element={<NotFound language={language} />} />

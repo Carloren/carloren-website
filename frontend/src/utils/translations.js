@@ -6,6 +6,8 @@ export const translations = {
       home: "Carloren - Actor de voz Carlos Lorenzo",
       doblajes: "Carloren - Proyectos",
       contacto: "Carloren - Contacto",
+      privacidad: "Carloren - Privacidad y cookies",
+      avisoLegal: "Carloren - Aviso legal",
       notFound: "Carloren - Página no encontrada"
     },
 
@@ -19,6 +21,12 @@ export const translations = {
       },
       contacto: {
         description: "Contacta con Carlos Lorenzo (Carloren) para proyectos de doblaje, locución y voz en off. Actor de voz profesional en Madrid, España."
+      },
+      privacidad: {
+        description: "Qué datos trata la web de Carlos Lorenzo (Carloren), qué guarda en tu navegador y cómo ejercer tus derechos. Sin cookies, analítica ni publicidad."
+      },
+      avisoLegal: {
+        description: "Datos del titular de la web de Carlos Lorenzo (Carloren), propiedad intelectual y condiciones de uso."
       },
       // Subtitle of the image shown when a category page is shared
       shareSubtitle: "Carloren · Actor de voz Carlos Lorenzo",
@@ -86,6 +94,127 @@ export const translations = {
         {
           question: "¿Qué tipo de proyectos haces?",
           answer: "Doblaje de series, películas, anime, documentales y videojuegos. Locución publicitaria (spots de televisión, radio y redes) y corporativa. Voz en off y narración de audiolibros. Todo en castellano de España."
+        }
+      ]
+    },
+
+    // Privacy and cookies page. Each section's blocks are paragraphs, or a
+    // list when they're an array; markup as in "about" (utils/richText.js).
+    privacy: {
+      title: "Privacidad y cookies",
+      updated: "Última actualización: diciembre de 2026",
+      sections: [
+        {
+          id: "responsable",
+          title: "Quién es el responsable",
+          blocks: [
+            "El responsable de esta web y de los datos que me envíes es {legalName} (Carloren), actor de doblaje y locutor; tienes todos mis datos en el [aviso legal]({legalPath}). Puedes escribirme a [{email}](mailto:{email})."
+          ]
+        },
+        {
+          id: "datos",
+          title: "Qué datos trato y para qué",
+          blocks: [
+            "Esta web no tiene formularios ni registro. Solo trato los datos que tú me envías al escribirme por email, WhatsApp o Telegram (tu nombre, tu forma de contacto y lo que me cuentes del proyecto) para responderte, preparar un presupuesto y, si trabajamos juntos, gestionar el encargo. La base legal es tu propia petición y, en su caso, el contrato.",
+            "Los conservo mientras dure nuestra relación y, después, durante los plazos que exija la ley. No los cedo a nadie salvo obligación legal. WhatsApp y Telegram son servicios de terceros, con sus propias políticas de privacidad."
+          ]
+        },
+        {
+          id: "alojamiento",
+          title: "Alojamiento y archivos",
+          blocks: [
+            "La web está alojada en Netlify, que, como cualquier servidor, recibe datos técnicos de cada visita (como tu dirección IP) para servir las páginas y protegerlas. Las imágenes, audios y vídeos propios se sirven desde Cloudinary. Ninguno de los dos guarda cookies en tu navegador."
+          ]
+        },
+        {
+          id: "cookies",
+          title: "Cookies y almacenamiento en tu navegador",
+          blocks: [
+            "Esta web no usa cookies, ni analítica, ni publicidad. Solo guarda en tu navegador, en su almacenamiento local, las preferencias que eliges tú:",
+            [
+              "«theme»: el tema claro u oscuro, si lo cambias.",
+              "«language»: el idioma, si eliges inglés, para abrir la web en inglés en tu próxima visita."
+            ],
+            "No caducan ni salen de tu navegador, y puedes borrarlas cuando quieras desde sus ajustes (datos de sitios web)."
+          ]
+        },
+        {
+          id: "youtube",
+          title: "Vídeos de YouTube",
+          blocks: [
+            "Algunos vídeos están alojados en YouTube (Google). Para proteger tu privacidad, el reproductor no se carga hasta que pulsas reproducir, y lo hace en su modo de privacidad mejorada (youtube-nocookie.com). Antes solo se muestra su miniatura, que se descarga de los servidores de YouTube.",
+            "Al reproducir un vídeo, YouTube recibe tu dirección IP y guarda algunos datos técnicos en tu navegador (no cookies), según la [política de privacidad de Google](https://policies.google.com/privacy). Si no quieres, basta con no reproducirlos: el resto de la web funciona igual."
+          ]
+        },
+        {
+          id: "enlaces",
+          title: "Enlaces a otras webs",
+          blocks: [
+            "Los enlaces a redes sociales, ElDoblaje.com y otras webs llevan a sitios con sus propias políticas de privacidad y cookies."
+          ]
+        },
+        {
+          id: "derechos",
+          title: "Tus derechos",
+          blocks: [
+            "Puedes pedirme acceder a tus datos, rectificarlos, suprimirlos, oponerte a su uso, limitarlo o llevártelos, escribiendo a [{email}](mailto:{email}). Si crees que no los he tratado bien, puedes reclamar ante la [Agencia Española de Protección de Datos](https://www.aepd.es)."
+          ]
+        }
+      ]
+    },
+
+    // Legal notice page: owner, intellectual property, terms of use; same format as "privacy"
+    legal: {
+      title: "Aviso legal",
+      updated: "Última actualización: diciembre de 2026",
+      sections: [
+        {
+          id: "titular",
+          title: "Titular de la web",
+          blocks: [
+            "Estos son los datos del titular de esta web:",
+            [
+              "Titular: {legalName} (Carloren)",
+              "Email: [{email}](mailto:{email})",
+              "Web: [carlorenvoice.com](/)"
+            ]
+          ]
+        },
+        {
+          id: "objeto",
+          title: "Qué es esta web",
+          blocks: [
+            "Esta web presenta mi trabajo como actor de doblaje y locutor y la forma de contactar conmigo. No vende nada en línea: cada trabajo y su precio se acuerdan directamente conmigo."
+          ]
+        },
+        {
+          id: "propiedad",
+          title: "Propiedad intelectual",
+          blocks: [
+            "Los textos, el diseño y el logotipo de esta web son míos. Las obras, marcas, logotipos e imágenes de las producciones y campañas en las que he participado pertenecen a sus titulares y se muestran solo como muestra de mi trabajo.",
+            "No se permite copiar, distribuir ni transformar el contenido de esta web sin autorización. En particular, mi voz y mi interpretación no pueden usarse para alimentar, entrenar o simular inteligencia artificial, como recoge la cláusula PASAVE del pie de página."
+          ]
+        },
+        {
+          id: "responsabilidad",
+          title: "Enlaces y responsabilidad",
+          blocks: [
+            "Procuro que la información de esta web sea correcta y esté al día. Los enlaces a otras webs (redes sociales, YouTube, ElDoblaje.com…) llevan a sitios con sus propias condiciones, de cuyo contenido no soy responsable."
+          ]
+        },
+        {
+          id: "privacidad",
+          title: "Privacidad y cookies",
+          blocks: [
+            "Cómo trato tus datos y qué guarda la web en tu navegador se explica en [Privacidad y cookies]({privacyPath})."
+          ]
+        },
+        {
+          id: "ley",
+          title: "Legislación aplicable",
+          blocks: [
+            "Esta web y este aviso se rigen por la legislación española."
+          ]
         }
       ]
     },
@@ -159,6 +288,8 @@ export const translations = {
     footer: {
       copyright: "Todo el contenido audiovisual de este sitio web está protegido por la ",
       PASAVELink: "Cláusula PASAVE",
+      privacyLink: "Privacidad y cookies",
+      legalLink: "Aviso legal",
       PASAVEText: "No se permite ni cede el uso de la voz, modulación, timbre, gestos y análogos del locutor/de la locutora y/o del actor/de la actriz de doblaje o de voz, para ser utilizados para alimentar, entrenar, simular o acciones similares, en programas o proyectos de inteligencia artificial (IA), robótica, juegos informáticos o cualquier metodología que utilice o transforme la voz e interpretación grabada originalmente por el locutor/la locutora y/o el actor/la actriz, para destinarse a otro fin distinto al detallado en este contrato, que es dar voz e interpretar a un/os personaje/s de una producción en concreto."
     },
 
@@ -170,6 +301,8 @@ export const translations = {
     // Video thumbnails
     video: {
       play: "Reproducir",
+      youtubeNotice: "YouTube guarda datos al reproducir",
+      youtubeNoticeLink: "Más info",
       pause: "Pausar",
       back10: "Retroceder 10 segundos",
       forward10: "Avanzar 10 segundos",
@@ -189,6 +322,8 @@ export const translations = {
       home: "Carloren - Voice actor Carlos Lorenzo",
       doblajes: "Carloren - Voice Works",
       contacto: "Carloren - Contact",
+      privacidad: "Carloren - Privacy and cookies",
+      avisoLegal: "Carloren - Legal notice",
       notFound: "Carloren - Page not found"
     },
 
@@ -202,6 +337,12 @@ export const translations = {
       },
       contacto: {
         description: "Get in touch with Carlos Lorenzo (Carloren) for dubbing, voice-over and narration projects. Professional voice actor based in Madrid, Spain."
+      },
+      privacidad: {
+        description: "What data Carlos Lorenzo's (Carloren) website processes, what it stores in your browser and how to exercise your rights. No cookies, analytics or advertising."
+      },
+      avisoLegal: {
+        description: "Owner details of Carlos Lorenzo's (Carloren) website, intellectual property and terms of use."
       },
       // Subtitle of the image shown when a category page is shared
       shareSubtitle: "Carloren · Voice actor Carlos Lorenzo",
@@ -267,6 +408,127 @@ export const translations = {
         {
           question: "What kind of projects do you take on?",
           answer: "Dubbing for series, movies, anime, documentaries and video games. Commercial voice-overs (TV, radio and social media spots) and corporate ones. Voice-over narration and audiobooks. All in Castilian Spanish."
+        }
+      ]
+    },
+
+    // Privacy and cookies page. Each section's blocks are paragraphs, or a
+    // list when they're an array; markup as in "about" (utils/richText.js).
+    privacy: {
+      title: "Privacy and cookies",
+      updated: "Last updated: December 2026",
+      sections: [
+        {
+          id: "responsable",
+          title: "Who is responsible",
+          blocks: [
+            "The person responsible for this website and for the data you send me is {legalName} (Carloren), dubbing actor and voice-over artist; my full details are in the [legal notice]({legalPath}). You can write to me at [{email}](mailto:{email})."
+          ]
+        },
+        {
+          id: "datos",
+          title: "What data I process and why",
+          blocks: [
+            "This website has no forms or sign-up. I only process the data you send me when you write to me by email, WhatsApp or Telegram (your name, how to reach you and what you tell me about the project) to reply, prepare a quote and, if we work together, handle the job. The legal basis is your own request and, where applicable, the contract.",
+            "I keep it while we work together and afterwards for as long as the law requires. I don't share it with anyone unless the law requires it. WhatsApp and Telegram are third-party services with their own privacy policies."
+          ]
+        },
+        {
+          id: "alojamiento",
+          title: "Hosting and files",
+          blocks: [
+            "The website is hosted on Netlify, which, like any server, receives technical data from each visit (such as your IP address) to serve the pages and protect them. My own images, audio and video are served from Cloudinary. Neither of them stores cookies in your browser."
+          ]
+        },
+        {
+          id: "cookies",
+          title: "Cookies and storage in your browser",
+          blocks: [
+            "This website uses no cookies, analytics or advertising. It only stores in your browser, in its local storage, the preferences you choose:",
+            [
+              "\"theme\": the light or dark theme, if you change it.",
+              "\"language\": the language, if you choose English, so the site opens in English on your next visit."
+            ],
+            "They don't expire or leave your browser, and you can delete them at any time from its settings (site data)."
+          ]
+        },
+        {
+          id: "youtube",
+          title: "YouTube videos",
+          blocks: [
+            "Some videos are hosted on YouTube (Google). To protect your privacy, the player doesn't load until you press play, and it does so in its privacy-enhanced mode (youtube-nocookie.com). Until then, only its thumbnail is shown, downloaded from YouTube's servers.",
+            "When you play a video, YouTube receives your IP address and stores some technical data in your browser (not cookies), under [Google's privacy policy](https://policies.google.com/privacy). If you'd rather not, just don't play them: the rest of the website works the same."
+          ]
+        },
+        {
+          id: "enlaces",
+          title: "Links to other websites",
+          blocks: [
+            "Links to social networks, ElDoblaje.com and other websites lead to sites with their own privacy and cookie policies."
+          ]
+        },
+        {
+          id: "derechos",
+          title: "Your rights",
+          blocks: [
+            "You can ask me to access, correct or delete your data, object to or restrict its use, or take it with you, by writing to [{email}](mailto:{email}). If you think I haven't handled it properly, you can complain to the [Spanish Data Protection Agency (AEPD)](https://www.aepd.es)."
+          ]
+        }
+      ]
+    },
+
+    // Legal notice page: owner, intellectual property, terms of use; same format as "privacy"
+    legal: {
+      title: "Legal notice",
+      updated: "Last updated: December 2026",
+      sections: [
+        {
+          id: "titular",
+          title: "Website owner",
+          blocks: [
+            "These are the details of this website's owner:",
+            [
+              "Owner: {legalName} (Carloren)",
+              "Email: [{email}](mailto:{email})",
+              "Website: [carlorenvoice.com](/)"
+            ]
+          ]
+        },
+        {
+          id: "objeto",
+          title: "What this website is",
+          blocks: [
+            "This website presents my work as a dubbing actor and voice-over artist and how to get in touch with me. It doesn't sell anything online: each job and its price are agreed directly with me."
+          ]
+        },
+        {
+          id: "propiedad",
+          title: "Intellectual property",
+          blocks: [
+            "The texts, design and logo of this website are mine. The works, brands, logos and images of the productions and campaigns I've taken part in belong to their owners and are shown only as samples of my work.",
+            "The content of this website may not be copied, distributed or transformed without permission. In particular, my voice and performance may not be used to feed, train or simulate artificial intelligence, as set out in the PASAVE clause in the footer."
+          ]
+        },
+        {
+          id: "responsabilidad",
+          title: "Links and liability",
+          blocks: [
+            "I try to keep the information on this website accurate and up to date. Links to other websites (social networks, YouTube, ElDoblaje.com…) lead to sites with their own terms, whose content I'm not responsible for."
+          ]
+        },
+        {
+          id: "privacidad",
+          title: "Privacy and cookies",
+          blocks: [
+            "How I handle your data and what the website stores in your browser is explained in [Privacy and cookies]({privacyPath})."
+          ]
+        },
+        {
+          id: "ley",
+          title: "Applicable law",
+          blocks: [
+            "This website and this notice are governed by Spanish law."
+          ]
         }
       ]
     },
@@ -340,6 +602,8 @@ export const translations = {
     footer: {
       copyright: "Every audiovisual content on this website is protected by the ",
       PASAVELink: "PASAVE Clause",
+      privacyLink: "Privacy and cookies",
+      legalLink: "Legal notice",
       PASAVEText: "The use of voice, modulation, timbre, gestures and analogues of the voice talent and/or voice actor/actress is not permitted or transferred to be used for feeding, training, simulating or any similar action related to such, in artificial intelligence (AI) programs or projects, robotics, computer games or any other methodology that uses or transforms the voice originally recorded by the voice talent and/or actor/actress, to be used for any purpose other than the one detailed in the hereby agreement, which is to give voice and interpret the character/s of a specific production."
     },
 
@@ -351,6 +615,8 @@ export const translations = {
     // Video thumbnails
     video: {
       play: "Play",
+      youtubeNotice: "YouTube stores data when played",
+      youtubeNoticeLink: "More info",
       pause: "Pause",
       back10: "Back 10 seconds",
       forward10: "Forward 10 seconds",

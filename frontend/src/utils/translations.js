@@ -3,8 +3,8 @@ export const translations = {
   es: {
     // Page titles
     pageTitle: {
-      home: "Carloren - Carlos Lorenzo",
-      doblajes: "Carloren - Doblajes",
+      home: "Carloren - Actor de voz Carlos Lorenzo",
+      doblajes: "Carloren - Proyectos",
       contacto: "Carloren - Contacto",
       notFound: "Carloren - Página no encontrada"
     },
@@ -20,6 +20,8 @@ export const translations = {
       contacto: {
         description: "Contacta con Carlos Lorenzo (Carloren) para proyectos de doblaje, locución y voz en off. Actor de voz profesional en Madrid, España."
       },
+      // Subtitle of the image shown when a category page is shared
+      shareSubtitle: "Carloren · Actor de voz Carlos Lorenzo",
       doblajesCategory: {
         "Series": "Series dobladas por Carlos Lorenzo (Carloren), actor de doblaje en Madrid: anime, animación y ficción. Personajes y temporadas en las que ha puesto voz.",
         "Películas": "Películas en las que ha participado Carlos Lorenzo (Carloren) como actor de doblaje: personajes principales y voces adicionales.",
@@ -33,8 +35,19 @@ export const translations = {
     // Navigation
     nav: {
       inicio: "Inicio",
-      doblajes: "Doblajes",
-      contacto: "Contacto"
+      doblajes: "Proyectos",
+      contacto: "Contacto",
+      menu: "Menú",
+      language: "Idioma",
+      darkTheme: "Cambiar a tema oscuro",
+      lightTheme: "Cambiar a tema claro",
+      skipToContent: "Saltar al contenido"
+    },
+
+    // Brand carousel (home page)
+    carousel: {
+      previous: "Marcas anteriores",
+      next: "Marcas siguientes"
     },
 
     // Home page
@@ -46,9 +59,9 @@ export const translations = {
       moreWorks: "Más trabajos"
     },
 
-    // Doblajes page
+    // Works page ("Proyectos")
     doblajes: {
-      title: "Mis Trabajos",
+      title: "Mis trabajos en proyectos",
       subtitle: "Mi página en ElDoblaje.com",
       categories: {
         "Series": "Series",
@@ -57,6 +70,14 @@ export const translations = {
         "Locuciones": "Locuciones",
         "Audiolibros": "Audiolibros",
         "Videojuegos": "Videojuegos"
+      },
+      moreWorks: "Otros trabajos",
+      search: {
+        label: "Buscar trabajos",
+        placeholder: "Buscar por título o personaje",
+        result: "resultado en todas las categorías",
+        results: "resultados en todas las categorías",
+        none: "No hay trabajos que coincidan con la búsqueda."
       },
       count: "He participado en al menos",
       countSuffix: {
@@ -99,8 +120,6 @@ export const translations = {
 
     // Common
     common: {
-      loading: "Cargando...",
-      error: "Error al cargar los datos. Por favor, asegúrate de que el servidor backend esté funcionando.",
       noResults: "No hay trabajos disponibles en esta categoría.",
       noFeatured: "No hay trabajos destacados disponibles."
     },
@@ -136,7 +155,7 @@ export const translations = {
   en: {
     // Page titles
     pageTitle: {
-      home: "Carloren - Carlos Lorenzo",
+      home: "Carloren - Voice actor Carlos Lorenzo",
       doblajes: "Carloren - Voice Works",
       contacto: "Carloren - Contact",
       notFound: "Carloren - Page not found"
@@ -153,6 +172,8 @@ export const translations = {
       contacto: {
         description: "Get in touch with Carlos Lorenzo (Carloren) for dubbing, voice-over and narration projects. Professional voice actor based in Madrid, Spain."
       },
+      // Subtitle of the image shown when a category page is shared
+      shareSubtitle: "Carloren · Voice actor Carlos Lorenzo",
       doblajesCategory: {
         "Series": "Series dubbed into Spanish by Carlos Lorenzo (Carloren), voice actor based in Madrid: anime, animation and live action. Characters and seasons he has voiced.",
         "Películas": "Movies Carlos Lorenzo (Carloren) has dubbed into Spanish as a voice actor: lead characters and additional voices.",
@@ -167,7 +188,18 @@ export const translations = {
     nav: {
       inicio: "Home",
       doblajes: "Voice Works",
-      contacto: "Contact"
+      contacto: "Contact",
+      menu: "Menu",
+      language: "Language",
+      darkTheme: "Switch to dark theme",
+      lightTheme: "Switch to light theme",
+      skipToContent: "Skip to content"
+    },
+
+    // Brand carousel (home page)
+    carousel: {
+      previous: "Previous brands",
+      next: "Next brands"
     },
 
     // Home page
@@ -190,6 +222,14 @@ export const translations = {
         "Locuciones": "Voice Overs",
         "Audiolibros": "Audiobooks",
         "Videojuegos": "Video Games"
+      },
+      moreWorks: "More works",
+      search: {
+        label: "Search works",
+        placeholder: "Search by title or character",
+        result: "result in every category",
+        results: "results in every category",
+        none: "No works match the search."
       },
       count: "I have participated in at least",
       countSuffix: {
@@ -232,8 +272,6 @@ export const translations = {
 
     // Common
     common: {
-      loading: "Loading...",
-      error: "Error loading data. Please make sure the backend server is running.",
       noResults: "No works available in this category.",
       noFeatured: "No featured works available."
     },

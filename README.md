@@ -10,9 +10,8 @@ This is a static single-page application that presents the professional voice ac
 
 ### Frontend
 - **React 18.2.0** - Modern UI library for building user interfaces
-- **Vite 5.0.0** - Fast build tool and development server
+- **Vite 8** - Fast build tool and development server
 - **React Router DOM 7.9.3** - Client-side routing and navigation
-- **Swiper** - Brand logo carousel
 - **CSS3** - Custom styling with CSS variables for theming
 
 ### Data
@@ -63,8 +62,7 @@ carloren-website/
     │
     ├── 📁 public/                  # Static public assets
     │   ├── 📄 _headers              # Netlify headers configuration
-    │   ├── 📄 robots.txt             # Crawler rules
-    │   └── 📄 sitemap.xml            # SEO sitemap
+    │   └── 📄 robots.txt             # Crawler rules
     │
     └── 📁 src/                     # React source code
         ├── 📄 main.jsx             # Application entry point
@@ -75,7 +73,7 @@ carloren-website/
         │   ├── 📄 Navbar.jsx       # Navigation with theme toggle
         │   ├── 📄 Footer.jsx       # Site footer
         │   ├── 📄 DubCard.jsx      # Portfolio project card
-        │   ├── 📄 BrandCarousel.jsx # Client/company logo carousel (Swiper)
+        │   ├── 📄 BrandCarousel.jsx # Client/company logo carousel (continuous scroll)
         │   └── 📄 ScrollToTop.jsx  # Auto-scroll functionality
         │
         ├── 📁 pages/               # Route page components
@@ -118,7 +116,7 @@ carloren-website/
 - 🎯 **Intuitive Navigation**: User-friendly interface designed for casting directors and industry professionals
 
 ### Technical Features
-- 🏢 **Brand Integration**: Swiper-powered carousel showcasing collaboration with major networks and companies
+- 🏢 **Brand Integration**: Continuously scrolling carousel showcasing collaboration with major networks and companies
 - 🔄 **Real-time Filtering**: Client-side filtering with instant results, no network requests
 - 🗂️ **Category Management**: Organized content across multiple voice acting disciplines
 
@@ -127,9 +125,13 @@ carloren-website/
 | Route | Component | Description |
 |-------|-----------|-------------|
 | `/` | `Inicio.jsx` | Home page with featured/important works |
-| `/doblajes` | `Doblajes.jsx` | Complete portfolio (opens the Series tab) |
-| `/doblajes/:categoria` | `Doblajes.jsx` | One category tab: `series`, `peliculas`, `documentales`, `locuciones`, `audiolibros`, `videojuegos` |
+| `/proyectos` | `Doblajes.jsx` | Complete portfolio, "Proyectos" (opens the Series tab) |
+| `/proyectos/:categoria` | `Doblajes.jsx` | One category tab: `series`, `peliculas`, `documentales`, `locuciones`, `audiolibros`, `videojuegos` |
 | `/contacto` | `Contacto.jsx` | Contact information and form |
+
+Every route also exists in English under `/en` (`/en`, `/en/proyectos/series`…): the URL sets the language ([`frontend/src/utils/locale.js`](frontend/src/utils/locale.js)), and the language menu goes to the same page in the other one. Choosing English is remembered, so a later visit to a Spanish URL opens its English version. The works page used to be `/doblajes`: those URLs (and their categories) redirect to `/proyectos` with a 301 (`WORKS_PATH` and `OLD_WORKS_PATH` in `categories.js`).
+
+Each page's title, description and URL live in [`frontend/src/utils/seo.js`](frontend/src/utils/seo.js), and the categories in [`frontend/src/data/categories.js`](frontend/src/data/categories.js). On every build, `frontend/plugins/prerenderPages.js` writes each page's own HTML in each language with those tags (so link previews on WhatsApp, LinkedIn, etc. show the right page), Netlify's `_redirects` and `sitemap.xml`. Each category's preview image is drawn by Cloudinary from its first covers in "Destacados" order ([`shareImage.js`](frontend/src/utils/shareImage.js)), over the `carloren_og_base` image uploaded there; the other pages share `page_logo.jpg`. A new category only needs adding to `categories.js` and its translations; a new page in `App.jsx` also needs adding to `PAGE_PATHS` in `seo.js`.
 
 ## 📊 Adding a new work
 
@@ -183,6 +185,7 @@ The site is a static build deployed on **Netlify**:
 - Build command: `cd frontend && npm ci && npm run build`
 - Publish directory: `frontend/dist`
 - Deploys automatically on every push (configured in `netlify.toml`)
+- Routes and the 404 page are served by the `_redirects` file the build generates
 
 ### Environment
 - **Node.js**: Version 18+ (specified in `netlify.toml`)

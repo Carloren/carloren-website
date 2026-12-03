@@ -6,14 +6,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="google-site-verification" content="XXquhRnZWpPrlw-Me7CxTjHp0ay58mRVvf_gIKgUYvg" />
 
-    <!-- Apply the saved theme/language before the first paint (avoids a white flash) -->
+    <!-- Apply the saved theme before the first paint (avoids a white flash),
+         and the language of the URL (/en/... is English) -->
     <script>
       (function () {
         var root = document.documentElement;
+        root.setAttribute('lang', /^\/en(\/|$)/.test(location.pathname) ? 'en' : 'es');
         try {
           root.setAttribute('data-theme', localStorage.getItem('theme') || 'dark');
-          var lang = localStorage.getItem('language');
-          if (lang) root.setAttribute('lang', lang);
         } catch (e) {
           root.setAttribute('data-theme', 'dark');
         }
@@ -30,6 +30,7 @@
     <!-- Canonical and Language Tags -->
     <link rel="canonical" href="https://carlorenvoice.com/" />
     <link rel="alternate" href="https://carlorenvoice.com/" hreflang="es" />
+    <link rel="alternate" href="https://carlorenvoice.com/en" hreflang="en" />
     <link rel="alternate" href="https://carlorenvoice.com/" hreflang="x-default" />
     
     <!-- SEO Meta Tags -->
@@ -42,17 +43,19 @@
     <meta name="generator" content="Vite + React">
     
     <!-- Open Graph Meta Tags -->
-    <meta property="og:title" content="Carloren - Carlos Lorenzo - Actor de Voz Profesional">
+    <meta property="og:title" content="Carloren - Actor de voz Carlos Lorenzo">
     <meta property="og:description" content="Actor de voz y locutor profesional. Presto mi voz y doy vida a personajes en series, películas, videojuegos y más.">
     <meta property="og:type" content="website">
-    <meta property="og:url" content="https://carlorenvoice.com">
+    <meta property="og:url" content="https://carlorenvoice.com/">
     <meta property="og:image" content="https://carlorenvoice.com/page_logo.jpg">
+    <meta property="og:image:width" content="3000">
+    <meta property="og:image:height" content="3000">
     <meta property="og:locale" content="es_ES">
     <meta property="og:site_name" content="Carloren">
     
     <!-- Twitter Card Meta Tags -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Carloren - Carlos Lorenzo - Actor de Voz Profesional">
+    <meta name="twitter:title" content="Carloren - Actor de voz Carlos Lorenzo">
     <meta name="twitter:description" content="Actor de voz y locutor profesional. Presto mi voz y doy vida a personajes en series, películas, videojuegos y más.">
     <meta name="twitter:image" content="https://carlorenvoice.com/page_logo.jpg">
     
@@ -60,7 +63,7 @@
     <link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
-    <title>Carloren - Actor de Voz</title>
+    <title>Carloren - Actor de voz Carlos Lorenzo</title>
     
     <!-- Structured Data (Schema.org) -->
     <script type="application/ld+json">

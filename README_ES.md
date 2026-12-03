@@ -10,9 +10,8 @@ Esta es una aplicación web estática de una sola página que presenta el portaf
 
 ### Frontend
 - **React 18.2.0** - Biblioteca UI moderna para construir interfaces de usuario
-- **Vite 5.0.0** - Herramienta de construcción rápida y servidor de desarrollo
+- **Vite 8** - Herramienta de construcción rápida y servidor de desarrollo
 - **React Router DOM 7.9.3** - Enrutamiento y navegación del lado del cliente
-- **Swiper** - Carrusel de logos de marcas
 - **CSS3** - Estilos personalizados con variables CSS para temas
 
 ### Datos
@@ -63,8 +62,7 @@ carloren-website/
     │
     ├── 📁 public/                 # Recursos públicos estáticos
     │   ├── 📄 _headers             # Configuración de headers de Netlify
-    │   ├── 📄 robots.txt            # Reglas para rastreadores
-    │   └── 📄 sitemap.xml          # Mapa del sitio SEO
+    │   └── 📄 robots.txt            # Reglas para rastreadores
     │
     └── 📁 src/                    # Código fuente de React
         ├── 📄 main.jsx            # Punto de entrada de la aplicación
@@ -75,7 +73,7 @@ carloren-website/
         │   ├── 📄 Navbar.jsx      # Navegación con toggle de tema
         │   ├── 📄 Footer.jsx      # Pie de página del sitio
         │   ├── 📄 DubCard.jsx     # Tarjeta de proyecto de portafolio
-        │   ├── 📄 BrandCarousel.jsx # Carrusel de logos de clientes/compañías (Swiper)
+        │   ├── 📄 BrandCarousel.jsx # Carrusel de logos de clientes/compañías (desplazamiento continuo)
         │   └── 📄 ScrollToTop.jsx # Funcionalidad de scroll automático
         │
         ├── 📁 pages/              # Componentes de páginas de ruta
@@ -118,7 +116,7 @@ carloren-website/
 - 🎯 **Navegación Intuitiva**: Interfaz amigable diseñada para directores de casting y profesionales de la industria
 
 ### Características Técnicas
-- 🏢 **Integración de Marca**: Carrusel con Swiper mostrando colaboración con redes y compañías importantes
+- 🏢 **Integración de Marca**: Carrusel en desplazamiento continuo mostrando colaboración con redes y compañías importantes
 - 🔄 **Filtrado en Tiempo Real**: Filtrado del lado del cliente con resultados instantáneos, sin peticiones de red
 - 🗂️ **Gestión de Categorías**: Contenido organizado a través de múltiples disciplinas de actuación de voz
 
@@ -127,9 +125,13 @@ carloren-website/
 | Ruta | Componente | Descripción |
 |------|-----------|-------------|
 | `/` | `Inicio.jsx` | Página de inicio con trabajos destacados/importantes |
-| `/doblajes` | `Doblajes.jsx` | Portafolio completo (abre la pestaña Series) |
-| `/doblajes/:categoria` | `Doblajes.jsx` | Una pestaña por categoría: `series`, `peliculas`, `documentales`, `locuciones`, `audiolibros`, `videojuegos` |
+| `/proyectos` | `Doblajes.jsx` | Portafolio completo, «Proyectos» (abre la pestaña Series) |
+| `/proyectos/:categoria` | `Doblajes.jsx` | Una pestaña por categoría: `series`, `peliculas`, `documentales`, `locuciones`, `audiolibros`, `videojuegos` |
 | `/contacto` | `Contacto.jsx` | Información de contacto y formulario |
+
+Cada ruta existe también en inglés bajo `/en` (`/en`, `/en/proyectos/series`…): el idioma lo marca la URL ([`frontend/src/utils/locale.js`](frontend/src/utils/locale.js)), y el menú de idioma lleva a la misma página en el otro. Si se elige inglés, se recuerda: en una visita posterior a una URL en español se abre su versión en inglés. La página de trabajos antes era `/doblajes`: esas URL (y sus categorías) redirigen a `/proyectos` con un 301 (`WORKS_PATH` y `OLD_WORKS_PATH` en `categories.js`).
+
+El título, la descripción y la URL de cada página están en [`frontend/src/utils/seo.js`](frontend/src/utils/seo.js), y las categorías en [`frontend/src/data/categories.js`](frontend/src/data/categories.js). En cada build, `frontend/plugins/prerenderPages.js` escribe el HTML propio de cada página en cada idioma con esas etiquetas (para que la vista previa al compartir un enlace por WhatsApp, LinkedIn, etc. sea la de esa página), el `_redirects` de Netlify y el `sitemap.xml`. La imagen de la vista previa de cada categoría la dibuja Cloudinary con sus primeras portadas en el orden de «Destacados» ([`shareImage.js`](frontend/src/utils/shareImage.js)), sobre la imagen `carloren_og_base` subida allí; el resto de páginas usan `page_logo.jpg`. Una categoría nueva solo hay que añadirla a `categories.js` y a las traducciones; una página nueva en `App.jsx`, también a `PAGE_PATHS` en `seo.js`.
 
 ## 📊 Añadir un trabajo nuevo
 
@@ -183,6 +185,7 @@ El sitio es un build estático desplegado en **Netlify**:
 - Comando de construcción: `cd frontend && npm ci && npm run build`
 - Directorio de publicación: `frontend/dist`
 - Se despliega automáticamente en cada push (configurado en `netlify.toml`)
+- Las rutas y la página 404 las sirve el archivo `_redirects` que genera el build
 
 ### Entorno
 - **Node.js**: Versión 18+ (especificado en `netlify.toml`)

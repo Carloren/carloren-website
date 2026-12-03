@@ -1,19 +1,15 @@
 import { useEffect } from 'react';
 import { t } from '../utils/translations.js';
-import { updateMetaTags } from '../utils/seo.js';
+import { updateMetaTags, getPageMeta } from '../utils/seo.js';
 
 function Contacto({ language }) {
   // Set document title and per-page meta tags
   useEffect(() => {
-    updateMetaTags({
-      title: t(language, 'pageTitle.contacto'),
-      description: t(language, 'meta.contacto.description'),
-      path: '/contacto',
-    });
+    updateMetaTags(getPageMeta(language, '/contacto'));
   }, [language]);
 
   return (
-    <main>
+    <main id="contenido" tabIndex="-1">
       <section id="contacto" className="py-5" style={{ marginTop: '56px' }}>
         <div className="container">
           <header>

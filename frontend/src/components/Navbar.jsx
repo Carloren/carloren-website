@@ -4,11 +4,13 @@ import { Link, useLocation } from 'react-router-dom';
 // also enables its data-bs-toggle="collapse" behaviour.
 import Collapse from 'bootstrap/js/dist/collapse';
 import { t } from '../utils/translations.js';
+import { localePath, stripLanguage } from '../utils/locale.js';
+import { WORKS_PATH } from '../data/categories.js';
 import TitleLogo from '../assets/images/TitleLogo.svg';
 import flagEs from '../assets/flags/es.svg';
 import flagEn from '../assets/flags/en.svg';
 
-function Navbar({ theme, toggleTheme, language, toggleLanguage }) {
+function Navbar({ theme, toggleTheme, language, changeLanguage }) {
   const location = useLocation();
   const navbarCollapseRef = useRef(null);
 
@@ -54,10 +56,12 @@ function Navbar({ theme, toggleTheme, language, toggleLanguage }) {
     return () => document.removeEventListener('click', handleClickOutside);
   }, []);
 
-  // Exact match for "/", prefix match otherwise (/doblajes/audiolibros → Doblajes)
+  // Exact match for "/", prefix match otherwise (/proyectos/audiolibros → Proyectos),
+  // in either language (/en/proyectos → Proyectos)
+  const currentPath = stripLanguage(location.pathname);
   const isActive = (path) => path === '/'
-    ? location.pathname === '/'
-    : location.pathname === path || location.pathname.startsWith(`${path}/`);
+    ? currentPath === '/'
+    : currentPath === path || currentPath.startsWith(`${path}/`);
 
   const handleNavLinkClick = () => {
     const navbarCollapse = navbarCollapseRef.current;
@@ -97,7 +101,7 @@ function Navbar({ theme, toggleTheme, language, toggleLanguage }) {
   return (
     <nav className="navbar navbar-expand-lg navbar-light bg-light fixed-top" id="mainNavbar">
       <div className="container">
-        <Link className="navbar-brand" to="/">
+        <Link className="navbar-brand" to={localePath(language, '/')}>
           <img
             className='navbar-logo'
             src={TitleLogo}
@@ -110,6 +114,9 @@ function Navbar({ theme, toggleTheme, language, toggleLanguage }) {
           type="button"
           data-bs-toggle="collapse"
           data-bs-target="#navbarNav"
+          aria-controls="navbarNav"
+          aria-expanded="false" // Bootstrap's collapse keeps it up to date
+          aria-label={t(language, 'nav.menu')}
         >
           <span className="navbar-toggler-icon"></span>
         </button>
@@ -118,7 +125,7 @@ function Navbar({ theme, toggleTheme, language, toggleLanguage }) {
             <li className="nav-item">
               <Link
                 className={`nav-link ${isActive('/') ? 'active' : ''}`}
-                to="/"
+                to={localePath(language, '/')}
                 onClick={handleNavLinkClick}
               >
                 {t(language, 'nav.inicio')}
@@ -126,8 +133,8 @@ function Navbar({ theme, toggleTheme, language, toggleLanguage }) {
             </li>
             <li className="nav-item">
               <Link
-                className={`nav-link ${isActive('/doblajes') ? 'active' : ''}`}
-                to="/doblajes"
+                className={`nav-link ${isActive(WORKS_PATH) ? 'active' : ''}`}
+                to={localePath(language, WORKS_PATH)}
                 onClick={handleNavLinkClick}
               >
                 {t(language, 'nav.doblajes')}
@@ -136,7 +143,7 @@ function Navbar({ theme, toggleTheme, language, toggleLanguage }) {
             <li className="nav-item">
               <Link
                 className={`nav-link ${isActive('/contacto') ? 'active' : ''}`}
-                to="/contacto"
+                to={localePath(language, '/contacto')}
                 onClick={handleNavLinkClick}
               >
                 {t(language, 'nav.contacto')}
@@ -148,7 +155,7 @@ function Navbar({ theme, toggleTheme, language, toggleLanguage }) {
                 id="languageDropdown"
                 onClick={handleDropdownToggle}
                 aria-expanded="false"
-                aria-label="Change language"
+                aria-label={`${t(language, 'nav.language')}: ${language.toUpperCase()}`}
                 type="button"
               >
                 {language === 'es' ? (
@@ -168,7 +175,7 @@ function Navbar({ theme, toggleTheme, language, toggleLanguage }) {
                   <button
                     className={`dropdown-item ${language === 'es' ? 'active' : ''}`}
                     onClick={() => {
-                      if (language !== 'es') toggleLanguage();
+                      changeLanguage('es');
                       handleNavLinkClick();
                     }}
                   >
@@ -180,7 +187,7 @@ function Navbar({ theme, toggleTheme, language, toggleLanguage }) {
                   <button
                     className={`dropdown-item ${language === 'en' ? 'active' : ''}`}
                     onClick={() => {
-                      if (language !== 'en') toggleLanguage();
+                      changeLanguage('en');
                       handleNavLinkClick();
                     }}
                   >
@@ -194,9 +201,9 @@ function Navbar({ theme, toggleTheme, language, toggleLanguage }) {
               <button
                 className="btn btn-link nav-link"
                 onClick={toggleTheme}
-                aria-label="Toggle theme"
+                aria-label={t(language, theme === 'dark' ? 'nav.lightTheme' : 'nav.darkTheme')}
               >
-                <i className={`bi ${theme === 'dark' ? 'bi-moon-fill' : 'bi-sun-fill'}`}></i>
+                <i className={`bi ${theme === 'dark' ? 'bi-moon-fill' : 'bi-sun-fill'}`} aria-hidden="true"></i>
               </button>
             </li>
           </ul>

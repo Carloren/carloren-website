@@ -28,6 +28,7 @@ function MediaPlayer({ src, title, poster, language, eager = false, logoPoster =
   const progressRef = useRef(null);
   const playButtonRef = useRef(null);
   const hideTimer = useRef(null);
+  const overControls = useRef(false); // pointer over the bar
   const lastPointer = useRef('mouse');
 
   const [started, setStarted] = useState(false); // played at least once
@@ -86,12 +87,25 @@ function MediaPlayer({ src, title, poster, language, eager = false, logoPoster =
     else mediaRef.current?.webkitEnterFullscreen?.(); // iPhone: native fullscreen player
   };
 
-  // Show the bar, and hide it again after a while without moving the pointer.
+  // Show the bar, and hide it again after a while without moving the pointer,
+  // but never from under the pointer: a click on a hidden button would reach
+  // the video instead (and pause it).
   const showControls = useCallback(() => {
     setControlsShown(true);
     clearTimeout(hideTimer.current);
-    hideTimer.current = setTimeout(() => setControlsShown(false), HIDE_DELAY);
+    hideTimer.current = setTimeout(() => {
+      if (!overControls.current) setControlsShown(false);
+    }, HIDE_DELAY);
   }, []);
+
+  const onControlsPointerEnter = () => {
+    overControls.current = true;
+  };
+
+  const onControlsPointerLeave = () => {
+    overControls.current = false;
+    showControls(); // counts from here
+  };
 
   useEffect(() => () => clearTimeout(hideTimer.current), []);
 
@@ -256,7 +270,11 @@ function MediaPlayer({ src, title, poster, language, eager = false, logoPoster =
       )}
 
       {started && (
-        <div className={`media-controls${barHidden ? ' is-hidden' : ''}`}>
+        <div
+          className={`media-controls${barHidden ? ' is-hidden' : ''}`}
+          onPointerEnter={onControlsPointerEnter}
+          onPointerLeave={onControlsPointerLeave}
+        >
           <div
             ref={progressRef}
             className={`media-progress${seeking ? ' is-seeking' : ''}`}

@@ -196,6 +196,33 @@ body {
     flex: 1 1 0%;
     min-width: 0;
     width: 100%;
+    overflow: hidden;
+    container-type: inline-size; /* the logos' width is a share of it (cqw) */
+    touch-action: pan-y; /* sideways swipes move the logos, vertical ones scroll the page */
+}
+
+/* The two copies of the logos, moved by BrandCarousel.jsx */
+.brand-carousel-strip {
+    --per-view: 3; /* logos in view */
+    display: flex;
+    gap: 12px;
+    will-change: transform;
+}
+
+.brand-carousel-strip > .brand-item {
+    flex: 0 0 calc((100cqw - (var(--per-view) - 1) * 12px) / var(--per-view));
+}
+
+@media (min-width: 576px) {
+    .brand-carousel-strip { --per-view: 4; }
+}
+
+@media (min-width: 768px) {
+    .brand-carousel-strip { --per-view: 5; }
+}
+
+@media (min-width: 1200px) {
+    .brand-carousel-strip { --per-view: 7; }
 }
 
 .brand-item {
@@ -229,6 +256,32 @@ body {
     font-size: 1rem;
     color: var(--carousel-text, #222);
     transition: color 0.3s;
+}
+
+/* Skip link (App.jsx): hidden above the page until it gets the keyboard focus */
+.skip-link {
+    position: fixed;
+    top: 0.5rem;
+    left: 0.5rem;
+    z-index: 1100; /* over the fixed navbar (1030) */
+    padding: 0.5rem 1rem;
+    border-radius: var(--bs-border-radius-pill);
+    background: #0dcaf0;
+    color: #000;
+    font-weight: 600;
+    text-decoration: none;
+    transform: translateY(-200%);
+}
+
+.skip-link:focus {
+    transform: none;
+    outline: 2px solid #fff;
+    outline-offset: 2px;
+}
+
+/* The skip link focuses <main>; it needs no focus ring of its own */
+#contenido:focus {
+    outline: none;
 }
 
 .carousel-btn {
@@ -291,6 +344,17 @@ body {
     background-color: var(--bg-color);
 }
 
+/* Buttons, badges and the category tabs: pill-shaped */
+.btn,
+.btn-lg,
+.btn-sm {
+    --bs-btn-border-radius: var(--bs-border-radius-pill);
+}
+
+.nav-pills {
+    --bs-nav-pills-border-radius: var(--bs-border-radius-pill);
+}
+
 .nav-pills .nav-link {
     color: var(--text-color);
     margin: 0 0.25rem;
@@ -312,10 +376,18 @@ body {
 }
 
 .card {
+    --bs-card-border-radius: 1rem; /* like the brand logos */
+    --bs-card-border-width: 0;
     background-color: var(--card-bg);
-    border-color: var(--border-color);
     height: 100%;
+    overflow: hidden; /* the thumbnail and player follow the rounded corners */
     transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Light theme: white card on a white page, so the brand boxes' soft shadow
+   marks its edge (before .card:hover, which keeps its own) */
+[data-theme="light"] .card {
+    box-shadow: 0 1px 8px rgba(0, 0, 0, 0.06);
 }
 
 .card:hover {
@@ -524,7 +596,7 @@ body {
     height: 36px;
     padding: 0;
     border: 0;
-    border-radius: 4px;
+    border-radius: var(--bs-border-radius-pill);
     background: transparent;
     color: #fff;
     font-size: 22px;
@@ -728,7 +800,19 @@ body {
     color: var(--text-color);
 }
 
+/* Work cards: the character and the badges stay at the bottom, so with a
+   two-line title in the row the extra space goes between title and text */
+.work-card .card-body {
+    display: flex;
+    flex-direction: column;
+}
+
+.work-card .card-text {
+    margin-top: auto;
+}
+
 .badge {
+    --bs-badge-border-radius: var(--bs-border-radius-pill);
     font-size: 0.85rem;
 }
 
@@ -787,6 +871,63 @@ footer {
 }
 
 /* Empty State */
+/* Search box on the Doblajes page (themed: the site doesn't use Bootstrap's
+   own dark mode) */
+.work-search {
+    max-width: 420px;
+}
+
+/* Pill-shaped, like the buttons: the input group rounds only its outer ends */
+.work-search .input-group {
+    --bs-border-radius: var(--bs-border-radius-pill);
+}
+
+.work-search .input-group-text,
+.work-search .form-control {
+    padding: 10px 16px;
+    background-color: var(--card-bg);
+    color: var(--text-color);
+    border-color: var(--border-color);
+}
+
+.work-search .form-control::placeholder {
+    color: var(--text-color);
+    opacity: 0.6;
+}
+
+.work-search .form-control:focus {
+    border-color: #0dcaf0;
+    box-shadow: 0 0 0 0.2rem rgba(13, 202, 240, 0.25);
+}
+
+/* Works without video or image (Doblajes page): one line each */
+.compact-works {
+    margin-top: 1rem;
+}
+
+.compact-works-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    column-gap: 2rem;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.compact-works-list li {
+    padding: 0.6rem 0;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.compact-works-title {
+    display: block;
+    font-weight: 600;
+}
+
+.compact-works-meta {
+    font-size: 0.9rem;
+}
+
 .empty-state {
     text-align: center;
     padding: 3rem 1rem;

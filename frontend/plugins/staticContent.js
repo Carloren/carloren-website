@@ -6,15 +6,17 @@ import { localePath, LANGUAGES } from '../src/utils/locale.js';
 import { SITE_URL, getPageMeta } from '../src/utils/seo.js';
 import { sortWorks, featuredPriority, homePriority } from '../src/utils/sortWorks.js';
 import { workCharacter } from '../src/utils/works.js';
+import { aboutContent, parseRichText, plainText } from '../src/utils/about.js';
 
 // What the build writes into each page besides its <head> tags
 // (prerenderPages.js), all from the site's own data:
-// - pageBody: the page's content as plain HTML (presentation, works with
-//   their character and year, contact), for search engines and AI assistants
+// - pageBody: the page's content as plain HTML (presentation, about me and
+//   FAQ, works with their character and year, contact), for search engines and AI assistants
 //   that read the HTML without running JavaScript. React replaces it when the
 //   app starts; with JavaScript on it's never shown (html.js in index.html).
-// - pageJsonLd: structured data (schema.org) with Carlos Lorenzo as a person
-//   and, on each category page, every work with his role in it.
+// - pageJsonLd: structured data (schema.org) with Carlos Lorenzo as a person,
+//   the home page's FAQ and, on each category page, every work with his role
+//   in it.
 // - llmsTxt: /llms.txt, a summary of the site for AI assistants.
 
 const PERSON_ID = `${SITE_URL}/#person`;
@@ -45,6 +47,23 @@ const workList = (language, works, withCategory = false) =>
 
 const link = (href, text, attrs = '') => `<a href="${escapeHtml(href)}"${attrs}>${escapeHtml(text)}</a>`;
 
+// About me texts' markup (*Title*, [text](href)) → HTML; page paths get the language
+const richHtml = (language, text) => parseRichText(text).map((part) => {
+  if (part.em) return `<em>${escapeHtml(part.text)}</em>`;
+  if (part.href) return link(part.href.startsWith('/') ? localePath(language, part.href) : part.href, part.text);
+  return escapeHtml(part.text);
+}).join('');
+
+function aboutSection(language) {
+  const about = aboutContent(language);
+  return [
+    `<h2>${escapeHtml(about.title)}</h2>`,
+    ...about.bio.map((text) => `<p>${richHtml(language, text)}</p>`),
+    `<h3>${escapeHtml(about.faqTitle)}</h3>`,
+    ...about.faq.map(({ question, answer }) => `<h4>${escapeHtml(question)}</h4><p>${richHtml(language, answer)}</p>`),
+  ].join('');
+}
+
 function navigation(language, path) {
   const other = language === 'es' ? 'en' : 'es';
   const links = [
@@ -70,6 +89,7 @@ function mainContent(language, path) {
       `<h2>${escapeHtml(t(language, 'home.featuredWorks'))}</h2>`,
       workList(language, featuredWorks(), true),
       `<p>${link(localePath(language, WORKS_PATH), t(language, 'home.moreWorks'))}</p>`,
+      aboutSection(language),
     ].join('');
   }
   if (path === WORKS_PATH) {
@@ -172,7 +192,7 @@ function person(language) {
     name: PROFILE.name,
     alternateName: PROFILE.alias,
     jobTitle: t(language, 'home.subtitle'),
-    description: t(language, 'meta.home.description'),
+    description: plainText(aboutContent(language).bio[0]),
     url: `${SITE_URL}/`,
     image: `${SITE_URL}/page_logo.jpg`,
     email: `mailto:${PROFILE.email}`,
@@ -180,6 +200,24 @@ function person(language) {
     knowsLanguage: ['es', 'en'],
     knowsAbout: CATEGORIES.map(({ key }) => categoryName(language, key)),
     sameAs: [...PROFILE.social.map(({ url: href }) => href), PROFILE.eldoblaje],
+  };
+}
+
+function faqPage(language, id, pageUrl) {
+  const about = aboutContent(language);
+  return {
+    '@type': 'FAQPage',
+    '@id': id,
+    url: pageUrl,
+    name: about.faqTitle,
+    inLanguage: language,
+    isPartOf: { '@id': WEBSITE_ID },
+    about: { '@id': PERSON_ID },
+    mainEntity: about.faq.map(({ question, answer }) => ({
+      '@type': 'Question',
+      name: question,
+      acceptedAnswer: { '@type': 'Answer', text: plainText(answer) },
+    })),
   };
 }
 
@@ -208,7 +246,9 @@ export function pageJsonLd(language, path) {
     };
     const category = CATEGORIES.find(({ slug }) => path === categoryPath(slug));
     if (path === '/') {
-      graph.push({ '@type': 'ProfilePage', ...page, mainEntity: { '@id': PERSON_ID } });
+      const faqId = `${pageUrl}#faq`;
+      graph.push({ '@type': 'ProfilePage', ...page, mainEntity: { '@id': PERSON_ID }, hasPart: { '@id': faqId } });
+      graph.push(faqPage(language, faqId, pageUrl));
     } else if (path === '/contacto') {
       graph.push({ '@type': 'ContactPage', ...page, mainEntity: { '@id': PERSON_ID } });
     } else if (path === WORKS_PATH) {
@@ -231,8 +271,16 @@ const llmsWork = (language, item, withCategory) => {
   return `- ${item.title}: ${details.join(', ')}`;
 };
 
+// About me texts' markup → Markdown with absolute links
+const markdown = (language, text) => parseRichText(text).map((part) => {
+  if (part.em) return `*${part.text}*`;
+  if (part.href) return `[${part.text}](${part.href.startsWith('/') ? url(language, part.href) : part.href})`;
+  return part.text;
+}).join('');
+
 export function llmsTxt() {
   const es = 'es';
+  const about = aboutContent(es);
   const pages = [
     `- [${t(es, 'nav.doblajes')}](${url(es, WORKS_PATH)}): ${t(es, 'meta.doblajes.description')}`,
     ...CATEGORIES.map(({ key, slug }) => `- [${categoryName(es, key)}](${url(es, categoryPath(slug))}): ${t(es, `meta.doblajesCategory.${key}`)}`),
@@ -256,6 +304,11 @@ export function llmsTxt() {
     ...t(es, 'home.description').split('\n'),
     '',
     `Web: ${SITE_URL}/ (español) · ${url('en', '/')} (English)`,
+    '',
+    `## ${about.title}`,
+    ...about.bio.flatMap((text) => [markdown(es, text), '']),
+    `## ${about.faqTitle}`,
+    ...about.faq.flatMap(({ question, answer }) => ['', `### ${question}`, markdown(es, answer)]),
     '',
     '## Páginas',
     ...pages,

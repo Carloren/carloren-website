@@ -23,12 +23,12 @@ export const translations = {
       // Subtitle of the image shown when a category page is shared
       shareSubtitle: "Carloren · Actor de voz Carlos Lorenzo",
       doblajesCategory: {
-        "Series": "Series dobladas por Carlos Lorenzo (Carloren), actor de doblaje en Madrid: anime, animación y ficción. Personajes y temporadas en las que ha puesto voz.",
+        "Series": "Series dobladas por Carlos Lorenzo (Carloren), actor de doblaje en Madrid: anime, animación y ficción. Personajes a los que ha dado voz en cada temporada.",
         "Películas": "Películas en las que ha participado Carlos Lorenzo (Carloren) como actor de doblaje: personajes principales y voces adicionales.",
         "Documentales": "Documentales y realities doblados por Carlos Lorenzo (Carloren): voces en off, narración y voces adicionales.",
         "Locuciones": "Locuciones publicitarias y corporativas de Carlos Lorenzo (Carloren): cuñas de radio, spots y vídeos de empresa para marcas como BBVA, Repsol o Estrella Damm.",
         "Audiolibros": "Audiolibros narrados por Carlos Lorenzo (Carloren). Escucha las muestras de narración de cada título.",
-        "Videojuegos": "Videojuegos en los que Carlos Lorenzo (Carloren) ha puesto voz como actor de doblaje."
+        "Videojuegos": "Videojuegos en los que Carlos Lorenzo (Carloren) ha dado voz a personajes como actor de doblaje."
       }
     },
 
@@ -57,6 +57,37 @@ export const translations = {
       description: "Presto mi voz y doy vida a personajes en series, películas, videojuegos y más.\nYa necesites un grito desgarrador, una voz cálida y amigable, o un tono serio y profesional, cuenta conmigo.",
       featuredWorks: "Trabajos Destacados",
       moreWorks: "Más trabajos"
+    },
+
+    // Home page: about me and FAQ. *Title* is a work's title (italics),
+    // [text](/path or URL) a link; {works}, {email}, {worksPath} and
+    // {contactPath} are filled in by utils/about.js
+    about: {
+      title: "Sobre mí",
+      bio: [
+        "Soy Carlos Lorenzo, Carloren, actor de doblaje y locutor desde 2019, trabajando principalmente en Madrid. Doblo al castellano series, películas, anime, documentales y videojuegos; y doy voz a anuncios, vídeos corporativos y audiolibros. Llevo más de {works} trabajos.",
+        "En anime soy la voz de Yuji Itadori en *Jujutsu Kaisen*, Morihito Otogi en *Witch Watch*, Kazuma Kuwabara en *Yu Yu Hakusho* y Atsushi Sendo «Akkun» en *Tokyo Revengers*. También he doblado a Spencer en *Campamento Desventura* y a Barry Allen en *Flash: Escape the Midnight Circus*. Además, he dado voz a campañas de BBVA, Repsol, Samsung, Estrella Damm y la Agencia Tributaria.",
+        "Me siento cómodo con protagonistas jóvenes y anime, con personajes de carácter y acción (gritos, combates, escenas intensas), con la locución cercana para publicidad y empresa, y con la narración de documentales y audiolibros. Grabo en estudio y también desde mi home studio."
+      ],
+      faqTitle: "Preguntas frecuentes",
+      faq: [
+        {
+          question: "¿Cómo puedo contratarte o pedir presupuesto?",
+          answer: "Escríbeme a [{email}](mailto:{email}), o por WhatsApp o Telegram desde la [página de contacto]({contactPath}). Cuéntame el proyecto: tipo de trabajo, duración aproximada, dónde se va a usar y fechas. Te respondo con disponibilidad y presupuesto."
+        },
+        {
+          question: "¿Grabas en remoto?",
+          answer: "Sí, exceptuando el doblaje y otras modalidades recogidas en el [Convenio Colectivo de Doblaje de Madrid](https://adoma.es/convenio-y-tablas-salariales/). Grabo desde mi home studio, una cabina con tratamiento acústico y micrófono de estudio. Puedes dirigir la sesión en directo por videollamada o por SessionLink, o enviarme el texto con tus indicaciones y lo grabo por mi cuenta."
+        },
+        {
+          question: "¿A qué personajes has doblado?",
+          answer: "Entre mis papeles principales están Yuji Itadori (*Jujutsu Kaisen*), Morihito Otogi (*Witch Watch*), Kazuma Kuwabara (*Yu Yu Hakusho*), Atsushi Sendo «Akkun» (*Tokyo Revengers*), Takeuchi (*Mob Psycho 100*), Spencer (*Campamento Desventura*) y Barry Allen (*Flash: Escape the Midnight Circus*). La lista completa está en [Proyectos]({worksPath})."
+        },
+        {
+          question: "¿Qué tipo de proyectos haces?",
+          answer: "Doblaje de series, películas, anime, documentales y videojuegos. Locución publicitaria (spots de televisión, radio y redes) y corporativa. Voz en off y narración de audiolibros. Todo en castellano de España."
+        }
+      ]
     },
 
     // Works page ("Proyectos")
@@ -209,6 +240,35 @@ export const translations = {
       description: "I lend my voice and bring characters to life in series, movies, video games and more.\nWhether you need a heartbreaking scream, a warm and friendly voice, or a serious and professional tone, count on me.",
       featuredWorks: "Featured Works",
       moreWorks: "More works"
+    },
+
+    // Home page: about me and FAQ (markup: see the Spanish texts)
+    about: {
+      title: "About me",
+      bio: [
+        "I'm Carlos Lorenzo, Carloren, a dubbing actor and voice-over artist since 2019, working mainly in Madrid. I dub series, movies, anime, documentaries and video games into Castilian Spanish, and I voice commercials, corporate videos and audiobooks. More than {works} projects so far.",
+        "In anime I'm the Spanish voice of Yuji Itadori in *Jujutsu Kaisen*, Morihito Otogi in *Witch Watch*, Kazuma Kuwabara in *Yu Yu Hakusho* and Atsushi Sendo \"Akkun\" in *Tokyo Revengers*. I've also dubbed Spencer in *Campamento Desventura* and Barry Allen in *Flash: Escape the Midnight Circus*, and voiced campaigns for BBVA, Repsol, Samsung, Estrella Damm and the Spanish Tax Agency.",
+        "I'm at home with young leads and anime, with intense characters and action (screams, fights, high-stakes scenes), with warm, friendly voice-overs for advertising and business, and with narration for documentaries and audiobooks. I record in studios and also in my home studio."
+      ],
+      faqTitle: "FAQ",
+      faq: [
+        {
+          question: "How can I hire you or ask for a quote?",
+          answer: "Write to me at [{email}](mailto:{email}), or on WhatsApp or Telegram from the [contact page]({contactPath}). Tell me about the project: type of work, approximate length, where it will be used and dates. I'll get back to you with my availability and a quote."
+        },
+        {
+          question: "Do you record remotely?",
+          answer: "Yes, except for dubbing and other work covered by the [Madrid Dubbing Collective Agreement](https://adoma.es/convenio-y-tablas-salariales/). I record in my home studio, a booth with acoustic treatment and a studio microphone. You can direct the session live over a video call or SessionLink, or send me the script with your notes and I'll record it on my own."
+        },
+        {
+          question: "Which characters have you dubbed?",
+          answer: "My main roles include Yuji Itadori (*Jujutsu Kaisen*), Morihito Otogi (*Witch Watch*), Kazuma Kuwabara (*Yu Yu Hakusho*), Atsushi Sendo \"Akkun\" (*Tokyo Revengers*), Takeuchi (*Mob Psycho 100*), Spencer (*Campamento Desventura*) and Barry Allen (*Flash: Escape the Midnight Circus*). The full list is in [Voice Works]({worksPath})."
+        },
+        {
+          question: "What kind of projects do you take on?",
+          answer: "Dubbing for series, movies, anime, documentaries and video games. Commercial voice-overs (TV, radio and social media spots) and corporate ones. Voice-over narration and audiobooks. All in Castilian Spanish."
+        }
+      ]
     },
 
     // Doblajes page

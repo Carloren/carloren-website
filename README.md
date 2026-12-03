@@ -135,9 +135,11 @@ Every route also exists in English under `/en` (`/en`, `/en/proyectos/series`…
 Each page's title, description and URL live in [`frontend/src/utils/seo.js`](frontend/src/utils/seo.js), and the categories in [`frontend/src/data/categories.js`](frontend/src/data/categories.js). On every build, `frontend/plugins/prerenderPages.js` writes each page's own HTML in each language with those tags (so link previews on WhatsApp, LinkedIn, etc. show the right page), Netlify's `_redirects` and `sitemap.xml`. Each category's preview image is drawn by Cloudinary from its first covers in "Destacados" order ([`shareImage.js`](frontend/src/utils/shareImage.js)), over the `carloren_og_base` image uploaded there; the other pages share `page_logo.jpg`. A new category only needs adding to `categories.js` and its translations; a new page in `App.jsx` also needs adding to `PAGE_PATHS` in `seo.js`.
 
 Search engines and AI assistants (ChatGPT, Claude, Perplexity…) don't run JavaScript, so the build also writes into each page, from the same data ([`frontend/plugins/staticContent.js`](frontend/plugins/staticContent.js)):
-- **Its content as HTML**, inside `#root`: presentation, works with character and year, and contact. React replaces it when it starts; with JavaScript on it's never shown (the `js` class in `index.html` hides it before the first paint).
-- **Structured data** (schema.org JSON-LD): Carlos Lorenzo as a person, with his profiles (`sameAs`, ElDoblaje.com included), and on each category every work with his character and year.
+- **Its content as HTML**, inside `#root`: presentation, "About me" and FAQ, works with character and year, and contact. React replaces it when it starts; with JavaScript on it's never shown (the `js` class in `index.html` hides it before the first paint).
+- **Structured data** (schema.org JSON-LD): Carlos Lorenzo as a person, with his profiles (`sameAs`, ElDoblaje.com included), the home page's FAQ, and on each category every work with his character and year.
 - **[`/llms.txt`](https://carlorenvoice.com/llms.txt)**: a summary of the site for AI assistants, with every work and the contact details.
+
+The home page's "About me" and FAQ texts live in `translations.js` (`about`, in both languages). They accept `*Title*` (italics, for works) and `[text](/path or URL)` (links), and `{works}`, `{email}`, `{worksPath}` and `{contactPath}` are filled in automatically ([`frontend/src/utils/about.js`](frontend/src/utils/about.js)): "more than {works} projects" comes from `doblajes.json`, rounded down to tens.
 
 Email, WhatsApp, Telegram and social links live in [`frontend/src/data/profile.js`](frontend/src/data/profile.js): the contact page and all of the above read them from there.
 

@@ -7,10 +7,12 @@
     <meta name="google-site-verification" content="XXquhRnZWpPrlw-Me7CxTjHp0ay58mRVvf_gIKgUYvg" />
 
     <!-- Apply the saved theme before the first paint (avoids a white flash),
-         and the language of the URL (/en/... is English) -->
+         the language of the URL (/en/... is English), and the "js" class that
+         hides the pre-rendered content until React replaces it -->
     <script>
       (function () {
         var root = document.documentElement;
+        root.classList.add('js');
         root.setAttribute('lang', /^\/en(\/|$)/.test(location.pathname) ? 'en' : 'es');
         try {
           root.setAttribute('data-theme', localStorage.getItem('theme') || 'dark');
@@ -21,6 +23,7 @@
     </script>
     <style>
       html[data-theme="dark"], html[data-theme="dark"] body { background-color: #212529; color: #f8f9fa; }
+      html.js .prerendered { display: none; }
     </style>
     
     <!-- Performance Optimizations -->
@@ -65,76 +68,14 @@
     <link rel="manifest" href="/site.webmanifest" />
     <title>Carloren - Actor de voz Carlos Lorenzo</title>
     
-    <!-- Structured Data (Schema.org) -->
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": ["Person", "PerformingArtist"],
-      "name": "Carlos Lorenzo",
-      "alternateName": "Carloren",
-      "jobTitle": "Voice Actor and Narrator",
-      "description": "Professional voice actor and narrator specializing in dubbing for series, films, video games, documentaries, audiobooks, and commercial voice-overs",
-      "url": "https://carlorenvoice.com",
-      "image": "https://carlorenvoice.com/page_logo.jpg",
-      "address": {
-        "@type": "PostalAddress",
-        "addressLocality": "Madrid",
-        "addressCountry": "Spain"
-      },
-      "serviceArea": {
-        "@type": "AdministrativeArea",
-        "name": "Spain"
-      },
-      "knowsLanguage": ["Spanish", "English"],
-      "sameAs": [
-        "https://x.com/Carloren96",
-        "https://www.instagram.com/carloren96/",
-        "https://www.linkedin.com/in/carloren/"
-      ],
-      "contactPoint": {
-        "@type": "ContactPoint",
-        "email": "carloren.1996@gmail.com",
-        "contactType": "professional",
-        "availableLanguage": ["Spanish", "English"]
-      },
-      "offers": {
-        "@type": "Offer",
-        "itemOffered": {
-          "@type": "Service",
-          "name": "Professional Voice Acting Services",
-          "description": "Voice acting and narration services for series, films, video games, documentaries, audiobooks, and commercial productions"
-        }
-      }
-    }
-    </script>
+    <!-- Structured data (schema.org JSON-LD): the build writes each page's own
+         at the end of the head (plugins/prerenderPages.js) -->
     
 </head>
 
 <body>
-    <noscript>
-        <div style="padding: 20px; font-family: Arial, sans-serif; max-width: 800px; margin: 0 auto;">
-            <h1>Carloren - Carlos Lorenzo</h1>
-            <h2>Actor de Voz y Locutor Profesional</h2>
-            <p>
-                Carlos Lorenzo es un actor de voz y locutor profesional con sede en Madrid, España. 
-                Presta su voz y da vida a personajes en series, películas, videojuegos, documentales, 
-                audiolibros y locuciones comerciales.
-            </p>
-            <p>
-                Ya necesites un grito desgarrador, una voz cálida y amigable, o un tono serio y profesional, 
-                Carlos Lorenzo ofrece servicios de doblaje y locución de alta calidad para todo tipo de proyectos audiovisuales.
-            </p>
-            <p>
-                <strong>Servicios:</strong> Doblaje de series y películas, Videojuegos, Documentales, 
-                Audiolibros, Locuciones comerciales y corporativas.
-            </p>
-            <p>
-                <strong>Contacto:</strong> carloren.1996@gmail.com | Madrid, España
-            </p>
-            <hr style="margin: 20px 0;">
-            <p><em>Para la mejor experiencia, por favor habilita JavaScript en tu navegador.</em></p>
-        </div>
-    </noscript>
+    <!-- The build writes each page's content here as plain HTML, for crawlers
+         and AI assistants that don't run JavaScript; React replaces it -->
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
 </body>

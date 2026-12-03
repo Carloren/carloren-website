@@ -6,6 +6,11 @@
     --navbar-bg: #f8f9fa;
     --border-color: #dee2e6;
     --hero-bg: #f8f9fa;
+    /* Links: the site's cyan in both themes, like Bootstrap's link-info (the
+       footer's PASAVE link). Only plain <a> use these; menus and tabs keep
+       their own colors. */
+    --bs-link-color-rgb: 13, 202, 240;
+    --bs-link-hover-color-rgb: 61, 213, 243;
 }
 
 [data-theme="dark"] {
@@ -398,6 +403,65 @@ body {
 [data-theme="dark"] .card {
     background-color: var(--card-bg);
     color: var(--text-color);
+}
+
+/* Home page FAQ: native <details>, rounded like the cards (without their
+   hover lift: it's not a link) */
+.faq-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.faq-item {
+    background-color: var(--card-bg);
+    color: var(--text-color);
+    border-radius: 1rem;
+}
+
+[data-theme="light"] .faq-item {
+    box-shadow: 0 1px 8px rgba(0, 0, 0, 0.06);
+}
+
+.faq-item summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1rem 1.25rem;
+    font-weight: 600;
+    cursor: pointer;
+    list-style: none;
+    border-radius: 1rem;
+}
+
+.faq-item summary::-webkit-details-marker {
+    display: none;
+}
+
+.faq-item summary .bi {
+    flex-shrink: 0;
+    transition: transform 0.2s ease;
+}
+
+.faq-item[open] summary .bi {
+    transform: rotate(180deg);
+}
+
+.faq-item summary:focus-visible {
+    outline: 2px solid #0dcaf0;
+    outline-offset: 2px;
+}
+
+.faq-answer {
+    margin: 0;
+    padding: 0 1.25rem 1.25rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .faq-item summary .bi {
+        transition: none;
+    }
 }
 
 .card-img-top {

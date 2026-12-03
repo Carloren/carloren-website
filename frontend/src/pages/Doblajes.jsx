@@ -9,6 +9,7 @@ import { hasMedia, workCharacter, searchTerms, matchesSearch } from '../utils/wo
 import doblajesData from '../data/doblajes.json';
 import { CATEGORIES, WORKS_PATH } from '../data/categories.js';
 import { localePath } from '../utils/locale.js';
+import { PROFILE } from '../data/profile.js';
 
 // Each category tab has its own URL (/proyectos/<slug>, data/categories.js);
 // /proyectos shows the first one.
@@ -91,7 +92,7 @@ function Doblajes({ language, category, isLanding }) {
         <div className="container">
           <header>
             <h1 className="text-center">{t(language, 'doblajes.title')}</h1>
-            <p className="text-center mb-5 h4"><a className="link-info text-decoration-none" href="https://www.eldoblaje.com/datos/FichaActorDoblaje.asp?id=180068&Orden=A" target="_blank" rel="noopener">{t(language, 'doblajes.subtitle')}</a></p>
+            <p className="text-center mb-5 h4"><a className="link-info text-decoration-none" href={PROFILE.eldoblaje} target="_blank" rel="noopener">{t(language, 'doblajes.subtitle')}</a></p>
           </header>
 
           {/* Category Navigation */}

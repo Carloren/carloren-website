@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import BrandCarousel from '../components/BrandCarousel.jsx';
+import AboutSection from '../components/AboutSection.jsx';
 import { Link } from 'react-router-dom';
 import DubCard from '../components/DubCard.jsx';
 import VideoEmbed from '../components/VideoEmbed.jsx';
@@ -90,6 +91,8 @@ function Inicio({ language, theme }) {
           )}
         </div>
       </section>
+
+      <AboutSection language={language} />
     </main>
   );
 }

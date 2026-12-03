@@ -62,7 +62,7 @@ carloren-website/
     │
     ├── 📁 public/                  # Static public assets
     │   ├── 📄 _headers              # Netlify headers configuration
-    │   └── 📄 robots.txt             # Crawler rules
+    │   └── 📄 robots.txt             # Crawlers: search and citing AI yes, AI training no
     │
     └── 📁 src/                     # React source code
         ├── 📄 main.jsx             # Application entry point
@@ -82,7 +82,8 @@ carloren-website/
         │   └── 📄 Contacto.jsx     # Contact information page
         │
         ├── 📁 data/                # Portfolio content
-        │   └── 📄 doblajes.json    # All dubbing/voice-acting entries
+        │   ├── 📄 doblajes.json    # All dubbing/voice-acting entries
+        │   └── 📄 profile.js       # Contact details and public profiles
         │
         ├── 📁 styles/              # Component-specific styles
         │   └── 📄 style.css        # Additional styling
@@ -132,6 +133,17 @@ carloren-website/
 Every route also exists in English under `/en` (`/en`, `/en/proyectos/series`…): the URL sets the language ([`frontend/src/utils/locale.js`](frontend/src/utils/locale.js)), and the language menu goes to the same page in the other one. Choosing English is remembered, so a later visit to a Spanish URL opens its English version. The works page used to be `/doblajes`: those URLs (and their categories) redirect to `/proyectos` with a 301 (`WORKS_PATH` and `OLD_WORKS_PATH` in `categories.js`).
 
 Each page's title, description and URL live in [`frontend/src/utils/seo.js`](frontend/src/utils/seo.js), and the categories in [`frontend/src/data/categories.js`](frontend/src/data/categories.js). On every build, `frontend/plugins/prerenderPages.js` writes each page's own HTML in each language with those tags (so link previews on WhatsApp, LinkedIn, etc. show the right page), Netlify's `_redirects` and `sitemap.xml`. Each category's preview image is drawn by Cloudinary from its first covers in "Destacados" order ([`shareImage.js`](frontend/src/utils/shareImage.js)), over the `carloren_og_base` image uploaded there; the other pages share `page_logo.jpg`. A new category only needs adding to `categories.js` and its translations; a new page in `App.jsx` also needs adding to `PAGE_PATHS` in `seo.js`.
+
+Search engines and AI assistants (ChatGPT, Claude, Perplexity…) don't run JavaScript, so the build also writes into each page, from the same data ([`frontend/plugins/staticContent.js`](frontend/plugins/staticContent.js)):
+- **Its content as HTML**, inside `#root`: presentation, "About me" and FAQ, works with character and year, and contact. React replaces it when it starts; with JavaScript on it's never shown (the `js` class in `index.html` hides it before the first paint).
+- **Structured data** (schema.org JSON-LD): Carlos Lorenzo as a person, with his profiles (`sameAs`, ElDoblaje.com included), the home page's FAQ, and on each category every work with his character and year.
+- **[`/llms.txt`](https://carlorenvoice.com/llms.txt)**: a summary of the site for AI assistants, with every work and the contact details.
+
+The home page's "About me" and FAQ texts live in `translations.js` (`about`, in both languages). They accept `*Title*` (italics, for works) and `[text](/path or URL)` (links), and `{works}`, `{email}`, `{worksPath}` and `{contactPath}` are filled in automatically ([`frontend/src/utils/about.js`](frontend/src/utils/about.js)): "more than {works} projects" comes from `doblajes.json`, rounded down to tens.
+
+Email, WhatsApp, Telegram and social links live in [`frontend/src/data/profile.js`](frontend/src/data/profile.js): the contact page and all of the above read them from there.
+
+[`frontend/public/robots.txt`](frontend/public/robots.txt) lets in search engines and the AI assistants that search and cite their sources (ChatGPT, Claude, Perplexity, Gemini…), and shuts out the crawlers that only collect content to train AI (GPTBot, ClaudeBot, Common Crawl…), in line with the PASAVE clause. `Google-Extended` is allowed on purpose: besides training Gemini, it decides whether the Gemini app can use the site to answer. It only covers carlorenvoice.com: the audio and video live on Cloudinary and YouTube.
 
 ## 📊 Adding a new work
 

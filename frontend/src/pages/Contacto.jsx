@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { t } from '../utils/translations.js';
 import { updateMetaTags, getPageMeta } from '../utils/seo.js';
+import { PROFILE } from '../data/profile.js';
 
 function Contacto({ language }) {
   // Set document title and per-page meta tags
@@ -28,13 +29,13 @@ function Contacto({ language }) {
                   <address className="contact-info">
                     <div className="mb-3">
                       <i className="bi bi-envelope-fill me-2" aria-hidden="true"></i>
-                      <a href="mailto:carloren.1996@gmail.com" target="_blank" rel="noopener">carloren.1996@gmail.com</a>
+                      <a href={`mailto:${PROFILE.email}`} target="_blank" rel="noopener">{PROFILE.email}</a>
                     </div>
                     <div className="mb-3">
                       <i className="bi bi-telephone-fill me-2" aria-hidden="true"></i>
-                      <a className='bi bi-whatsapp text-success' href="https://wa.link/sddaj4" target="_blank" rel="noopener" aria-label="Contactar por WhatsApp"> WhatsApp</a>
+                      <a className='bi bi-whatsapp text-success' href={PROFILE.whatsapp} target="_blank" rel="noopener" aria-label="Contactar por WhatsApp"> WhatsApp</a>
                       <span className='mx-2'>|</span>
-                      <a className='bi bi-telegram text-info' href="https://t.me/carloren" target="_blank" rel="noopener" aria-label="Contactar por Telegram"> Telegram </a>
+                      <a className='bi bi-telegram text-info' href={PROFILE.telegram} target="_blank" rel="noopener" aria-label="Contactar por Telegram"> Telegram </a>
                     </div>
                     <div className="mb-3">
                       <i className="bi bi-geo-alt-fill me-2" aria-hidden="true"></i>
@@ -42,15 +43,11 @@ function Contacto({ language }) {
                     </div>
                   </address>
                   <div className="social-links mt-4" role="group" aria-label="Redes sociales">
-                    <a href="https://x.com/Carloren96" className="btn btn-outline-info me-2" target="_blank" rel="noopener" aria-label="Carlos Lorenzo en Twitter/X">
-                      <i className="bi bi-twitter" aria-hidden="true"></i>
-                    </a>
-                    <a href="https://www.instagram.com/carloren96/" className="btn btn-outline-info me-2" target="_blank" rel="noopener" aria-label="Carlos Lorenzo en Instagram">
-                      <i className="bi bi-instagram" aria-hidden="true"></i>
-                    </a>
-                    <a href="https://www.linkedin.com/in/carloren/" className="btn btn-outline-info" target="_blank" rel="noopener" aria-label="Carlos Lorenzo en LinkedIn">
-                      <i className="bi bi-linkedin" aria-hidden="true"></i>
-                    </a>
+                    {PROFILE.social.map(({ name, icon, url }, i) => (
+                      <a key={name} href={url} className={`btn btn-outline-info${i < PROFILE.social.length - 1 ? ' me-2' : ''}`} target="_blank" rel="noopener" aria-label={`${PROFILE.name} en ${name}`}>
+                        <i className={`bi ${icon}`} aria-hidden="true"></i>
+                      </a>
+                    ))}
                   </div>
                 </div>
                 </article>

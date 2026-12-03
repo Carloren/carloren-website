@@ -62,7 +62,7 @@ carloren-website/
     │
     ├── 📁 public/                 # Recursos públicos estáticos
     │   ├── 📄 _headers             # Configuración de headers de Netlify
-    │   └── 📄 robots.txt            # Reglas para rastreadores
+    │   └── 📄 robots.txt            # Rastreadores: buscadores e IA que citan sí, entrenamiento de IA no
     │
     └── 📁 src/                    # Código fuente de React
         ├── 📄 main.jsx            # Punto de entrada de la aplicación
@@ -82,7 +82,8 @@ carloren-website/
         │   └── 📄 Contacto.jsx    # Página de información de contacto
         │
         ├── 📁 data/               # Contenido del portafolio
-        │   └── 📄 doblajes.json   # Todos los trabajos de doblaje/locución
+        │   ├── 📄 doblajes.json   # Todos los trabajos de doblaje/locución
+        │   └── 📄 profile.js      # Datos de contacto y perfiles públicos
         │
         ├── 📁 styles/             # Estilos específicos de componentes
         │   └── 📄 style.css       # Estilos adicionales
@@ -132,6 +133,17 @@ carloren-website/
 Cada ruta existe también en inglés bajo `/en` (`/en`, `/en/proyectos/series`…): el idioma lo marca la URL ([`frontend/src/utils/locale.js`](frontend/src/utils/locale.js)), y el menú de idioma lleva a la misma página en el otro. Si se elige inglés, se recuerda: en una visita posterior a una URL en español se abre su versión en inglés. La página de trabajos antes era `/doblajes`: esas URL (y sus categorías) redirigen a `/proyectos` con un 301 (`WORKS_PATH` y `OLD_WORKS_PATH` en `categories.js`).
 
 El título, la descripción y la URL de cada página están en [`frontend/src/utils/seo.js`](frontend/src/utils/seo.js), y las categorías en [`frontend/src/data/categories.js`](frontend/src/data/categories.js). En cada build, `frontend/plugins/prerenderPages.js` escribe el HTML propio de cada página en cada idioma con esas etiquetas (para que la vista previa al compartir un enlace por WhatsApp, LinkedIn, etc. sea la de esa página), el `_redirects` de Netlify y el `sitemap.xml`. La imagen de la vista previa de cada categoría la dibuja Cloudinary con sus primeras portadas en el orden de «Destacados» ([`shareImage.js`](frontend/src/utils/shareImage.js)), sobre la imagen `carloren_og_base` subida allí; el resto de páginas usan `page_logo.jpg`. Una categoría nueva solo hay que añadirla a `categories.js` y a las traducciones; una página nueva en `App.jsx`, también a `PAGE_PATHS` en `seo.js`.
+
+Los buscadores y asistentes de IA (ChatGPT, Claude, Perplexity…) no ejecutan JavaScript, así que el build también escribe en cada página, desde los mismos datos ([`frontend/plugins/staticContent.js`](frontend/plugins/staticContent.js)):
+- **Su contenido en HTML**, dentro de `#root`: presentación, «Sobre mí» y preguntas frecuentes, trabajos con personaje y año, y contacto. React lo sustituye al arrancar; con JavaScript nunca se ve (la clase `js` de `index.html` lo oculta antes de pintar).
+- **Datos estructurados** (JSON-LD de schema.org): Carlos Lorenzo como persona, con sus perfiles (`sameAs`, también ElDoblaje.com), las preguntas frecuentes de la portada, y en cada categoría cada trabajo con su personaje y año.
+- **[`/llms.txt`](https://carlorenvoice.com/llms.txt)**: resumen del sitio para asistentes de IA, con todos los trabajos y el contacto.
+
+Los textos de «Sobre mí» y de las preguntas frecuentes de la portada están en `translations.js` (`about`, en los dos idiomas). Admiten `*Título*` (cursiva, para obras) y `[texto](/ruta o URL)` (enlace), y `{works}`, `{email}`, `{worksPath}` y `{contactPath}` se rellenan solos ([`frontend/src/utils/about.js`](frontend/src/utils/about.js)): «más de {works} trabajos» se calcula de `doblajes.json`, redondeado a la decena inferior.
+
+El email, WhatsApp, Telegram y las redes sociales están en [`frontend/src/data/profile.js`](frontend/src/data/profile.js): de ahí los toman la página de contacto y todo lo anterior.
+
+[`frontend/public/robots.txt`](frontend/public/robots.txt) deja entrar a los buscadores y a los asistentes de IA que buscan y citan fuentes (ChatGPT, Claude, Perplexity, Gemini…) y cierra el paso a los rastreadores que solo recogen contenido para entrenar IA (GPTBot, ClaudeBot, Common Crawl…), en línea con la cláusula PASAVE. `Google-Extended` está permitido a propósito: además de entrenar Gemini, decide si la app de Gemini puede usar la web para responder. Solo afecta a carlorenvoice.com: los audios y vídeos están en Cloudinary y YouTube.
 
 ## 📊 Añadir un trabajo nuevo
 

@@ -1,5 +1,25 @@
 [
   {
+    "id": 177,
+    "title": "Viña Albali",
+    "year": 2026,
+    "category": "Locuciones",
+    "image": "/logos/vina-albali.svg",
+    "video": "",
+    "mainCharacter": "Cuña de radio",
+    "important": 0
+  },
+  {
+    "id": 176,
+    "title": "ONCE: Extra de Navidad",
+    "year": 2026,
+    "category": "Locuciones",
+    "image": "/logos/once.svg",
+    "video": "",
+    "mainCharacter": "Cuña de radio",
+    "important": 0
+  },
+  {
     "id": 175,
     "title": "Cervezas Alhambra",
     "year": 2026,
@@ -9,7 +29,7 @@
     "video": "https://res.cloudinary.com/db3hkkeai/video/upload/v1796233515/Locucion_Cervezas_Alhambra_Hoy.mp4",
     "poster": "https://res.cloudinary.com/db3hkkeai/video/upload/so_44,h_480,c_limit,q_auto,f_auto/v1796233515/Locucion_Cervezas_Alhambra_Hoy.jpg",
     "mainCharacter": "Spot RRSS",
-    "important": 0
+    "important": 1
   },
   {
     "id": 174,

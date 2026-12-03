@@ -3,7 +3,7 @@ export const translations = {
   es: {
     // Page titles
     pageTitle: {
-      home: "Carloren - Carlos Lorenzo",
+      home: "Carloren - Actor de voz Carlos Lorenzo",
       doblajes: "Carloren - Doblajes",
       contacto: "Carloren - Contacto",
       notFound: "Carloren - Página no encontrada"
@@ -20,6 +20,8 @@ export const translations = {
       contacto: {
         description: "Contacta con Carlos Lorenzo (Carloren) para proyectos de doblaje, locución y voz en off. Actor de voz profesional en Madrid, España."
       },
+      // Subtitle of the image shown when a category page is shared
+      shareSubtitle: "Carloren · Actor de voz Carlos Lorenzo",
       doblajesCategory: {
         "Series": "Series dobladas por Carlos Lorenzo (Carloren), actor de doblaje en Madrid: anime, animación y ficción. Personajes y temporadas en las que ha puesto voz.",
         "Películas": "Películas en las que ha participado Carlos Lorenzo (Carloren) como actor de doblaje: personajes principales y voces adicionales.",
@@ -136,7 +138,7 @@ export const translations = {
   en: {
     // Page titles
     pageTitle: {
-      home: "Carloren - Carlos Lorenzo",
+      home: "Carloren - Voice actor Carlos Lorenzo",
       doblajes: "Carloren - Voice Works",
       contacto: "Carloren - Contact",
       notFound: "Carloren - Page not found"
@@ -153,6 +155,8 @@ export const translations = {
       contacto: {
         description: "Get in touch with Carlos Lorenzo (Carloren) for dubbing, voice-over and narration projects. Professional voice actor based in Madrid, Spain."
       },
+      // Subtitle of the image shown when a category page is shared
+      shareSubtitle: "Carloren · Voice actor Carlos Lorenzo",
       doblajesCategory: {
         "Series": "Series dubbed into Spanish by Carlos Lorenzo (Carloren), voice actor based in Madrid: anime, animation and live action. Characters and seasons he has voiced.",
         "Películas": "Movies Carlos Lorenzo (Carloren) has dubbed into Spanish as a voice actor: lead characters and additional voices.",

@@ -131,6 +131,8 @@ carloren-website/
 | `/doblajes/:categoria` | `Doblajes.jsx` | One category tab: `series`, `peliculas`, `documentales`, `locuciones`, `audiolibros`, `videojuegos` |
 | `/contacto` | `Contacto.jsx` | Contact information and form |
 
+Each page's title, description and URL live in [`frontend/src/utils/seo.js`](frontend/src/utils/seo.js), and the categories in [`frontend/src/data/categories.js`](frontend/src/data/categories.js). On every build, `frontend/plugins/prerenderPages.js` writes each page's own HTML with those tags (so link previews on WhatsApp, LinkedIn, etc. show the right page) and Netlify's `_redirects`. Each category's preview image is drawn by Cloudinary from its first covers in "Destacados" order ([`shareImage.js`](frontend/src/utils/shareImage.js)), over the `carloren_og_base` image uploaded there; the other pages share `page_logo.jpg`. A new category only needs adding to `categories.js`, its translations and `sitemap.xml`; a new page in `App.jsx` also needs adding to `PAGE_PATHS` in `seo.js`.
+
 ## 📊 Adding a new work
 
 There is no database or API to update. Edit [`frontend/src/data/doblajes.json`](frontend/src/data/doblajes.json) directly and add a new entry:
@@ -183,6 +185,7 @@ The site is a static build deployed on **Netlify**:
 - Build command: `cd frontend && npm ci && npm run build`
 - Publish directory: `frontend/dist`
 - Deploys automatically on every push (configured in `netlify.toml`)
+- Routes and the 404 page are served by the `_redirects` file the build generates
 
 ### Environment
 - **Node.js**: Version 18+ (specified in `netlify.toml`)

@@ -131,6 +131,8 @@ carloren-website/
 | `/doblajes/:categoria` | `Doblajes.jsx` | Una pestaña por categoría: `series`, `peliculas`, `documentales`, `locuciones`, `audiolibros`, `videojuegos` |
 | `/contacto` | `Contacto.jsx` | Información de contacto y formulario |
 
+El título, la descripción y la URL de cada página están en [`frontend/src/utils/seo.js`](frontend/src/utils/seo.js), y las categorías en [`frontend/src/data/categories.js`](frontend/src/data/categories.js). En cada build, `frontend/plugins/prerenderPages.js` escribe el HTML propio de cada página con esas etiquetas (para que la vista previa al compartir un enlace por WhatsApp, LinkedIn, etc. sea la de esa página) y el `_redirects` de Netlify. La imagen de la vista previa de cada categoría la dibuja Cloudinary con sus primeras portadas en el orden de «Destacados» ([`shareImage.js`](frontend/src/utils/shareImage.js)), sobre la imagen `carloren_og_base` subida allí; el resto de páginas usan `page_logo.jpg`. Una categoría nueva solo hay que añadirla a `categories.js`, a las traducciones y a `sitemap.xml`; una página nueva en `App.jsx`, también a `PAGE_PATHS` en `seo.js`.
+
 ## 📊 Añadir un trabajo nuevo
 
 No hay base de datos ni API que actualizar. Edita [`frontend/src/data/doblajes.json`](frontend/src/data/doblajes.json) directamente y añade una entrada nueva:
@@ -183,6 +185,7 @@ El sitio es un build estático desplegado en **Netlify**:
 - Comando de construcción: `cd frontend && npm ci && npm run build`
 - Directorio de publicación: `frontend/dist`
 - Se despliega automáticamente en cada push (configurado en `netlify.toml`)
+- Las rutas y la página 404 las sirve el archivo `_redirects` que genera el build
 
 ### Entorno
 - **Node.js**: Versión 18+ (especificado en `netlify.toml`)

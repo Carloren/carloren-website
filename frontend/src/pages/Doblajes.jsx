@@ -3,21 +3,13 @@ import { Link, useParams } from 'react-router-dom';
 import DubCard from '../components/DubCard.jsx';
 import NotFound from './NotFound.jsx';
 import { t } from '../utils/translations.js';
-import { updateMetaTags } from '../utils/seo.js';
+import { updateMetaTags, getPageMeta } from '../utils/seo.js';
 import { sortWorks, featuredPriority } from '../utils/sortWorks.js';
 import doblajesData from '../data/doblajes.json';
+import { CATEGORIES } from '../data/categories.js';
 
-// Each category tab has its own URL (/doblajes/<slug>); /doblajes shows the
-// first one. A new slug must also be added to netlify.toml and sitemap.xml.
-const CATEGORIES = [
-  { key: 'Series', slug: 'series' },
-  { key: 'Películas', slug: 'peliculas' },
-  { key: 'Documentales', slug: 'documentales' },
-  { key: 'Locuciones', slug: 'locuciones' },
-  { key: 'Audiolibros', slug: 'audiolibros' },
-  { key: 'Videojuegos', slug: 'videojuegos' },
-];
-
+// Each category tab has its own URL (/doblajes/<slug>, data/categories.js);
+// /doblajes shows the first one.
 function DoblajesPage({ language }) {
   const { categoria } = useParams();
   const isLanding = categoria === undefined;
@@ -35,15 +27,7 @@ function Doblajes({ language, category, isLanding }) {
 
   // Set document title and per-page meta tags (/doblajes keeps the general ones)
   useEffect(() => {
-    updateMetaTags(isLanding ? {
-      title: t(language, 'pageTitle.doblajes'),
-      description: t(language, 'meta.doblajes.description'),
-      path: '/doblajes',
-    } : {
-      title: `Carloren - ${t(language, `doblajes.categories.${category.key}`)}`,
-      description: t(language, `meta.doblajesCategory.${category.key}`),
-      path: `/doblajes/${category.slug}`,
-    });
+    updateMetaTags(getPageMeta(language, isLanding ? '/doblajes' : `/doblajes/${category.slug}`));
   }, [language, category, isLanding]);
 
   // Counter animation. It depends only on the category (not on the sorted list),

@@ -4,7 +4,7 @@ import { useNavigate } from 'react-router-dom';
 import DubCard from '../components/DubCard.jsx';
 import VideoEmbed from '../components/VideoEmbed.jsx';
 import { t } from '../utils/translations.js';
-import { updateMetaTags } from '../utils/seo.js';
+import { updateMetaTags, getPageMeta } from '../utils/seo.js';
 import { sortWorks, homePriority } from '../utils/sortWorks.js';
 import CarlorenLogo from '../assets/images/CarlorenLogo.svg';
 import doblajesData from '../data/doblajes.json';
@@ -18,11 +18,7 @@ function Inicio({ language, theme }) {
 
   // Set document title and per-page meta tags
   useEffect(() => {
-    updateMetaTags({
-      title: t(language, 'pageTitle.home'),
-      description: t(language, 'meta.home.description'),
-      path: '/',
-    });
+    updateMetaTags(getPageMeta(language, '/'));
   }, [language]);
 
   return (

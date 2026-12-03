@@ -1,16 +1,11 @@
 import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { t } from '../utils/translations.js';
-import { updateMetaTags } from '../utils/seo.js';
+import { updateMetaTags, getNotFoundMeta } from '../utils/seo.js';
 
 function NotFound({ language }) {
   useEffect(() => {
-    updateMetaTags({
-      title: t(language, 'pageTitle.notFound'),
-      description: t(language, 'meta.home.description'),
-      path: '/',
-      noindex: true,
-    });
+    updateMetaTags(getNotFoundMeta(language));
   }, [language]);
 
   return (

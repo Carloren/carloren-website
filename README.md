@@ -62,7 +62,7 @@ carloren-website/
     │
     ├── 📁 public/                  # Static public assets
     │   ├── 📄 _headers              # Netlify headers configuration
-    │   └── 📄 robots.txt             # Crawler rules
+    │   └── 📄 robots.txt             # Crawlers: search and citing AI yes, AI training no
     │
     └── 📁 src/                     # React source code
         ├── 📄 main.jsx             # Application entry point
@@ -140,6 +140,8 @@ Search engines and AI assistants (ChatGPT, Claude, Perplexity…) don't run Java
 - **[`/llms.txt`](https://carlorenvoice.com/llms.txt)**: a summary of the site for AI assistants, with every work and the contact details.
 
 Email, WhatsApp, Telegram and social links live in [`frontend/src/data/profile.js`](frontend/src/data/profile.js): the contact page and all of the above read them from there.
+
+[`frontend/public/robots.txt`](frontend/public/robots.txt) lets in search engines and the AI assistants that search and cite their sources (ChatGPT, Claude, Perplexity, Gemini…), and shuts out the crawlers that only collect content to train AI (GPTBot, ClaudeBot, Common Crawl…), in line with the PASAVE clause. `Google-Extended` is allowed on purpose: besides training Gemini, it decides whether the Gemini app can use the site to answer. It only covers carlorenvoice.com: the audio and video live on Cloudinary and YouTube.
 
 ## 📊 Adding a new work
 

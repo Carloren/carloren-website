@@ -62,7 +62,7 @@ carloren-website/
     │
     ├── 📁 public/                 # Recursos públicos estáticos
     │   ├── 📄 _headers             # Configuración de headers de Netlify
-    │   └── 📄 robots.txt            # Reglas para rastreadores
+    │   └── 📄 robots.txt            # Rastreadores: buscadores e IA que citan sí, entrenamiento de IA no
     │
     └── 📁 src/                    # Código fuente de React
         ├── 📄 main.jsx            # Punto de entrada de la aplicación
@@ -140,6 +140,8 @@ Los buscadores y asistentes de IA (ChatGPT, Claude, Perplexity…) no ejecutan J
 - **[`/llms.txt`](https://carlorenvoice.com/llms.txt)**: resumen del sitio para asistentes de IA, con todos los trabajos y el contacto.
 
 El email, WhatsApp, Telegram y las redes sociales están en [`frontend/src/data/profile.js`](frontend/src/data/profile.js): de ahí los toman la página de contacto y todo lo anterior.
+
+[`frontend/public/robots.txt`](frontend/public/robots.txt) deja entrar a los buscadores y a los asistentes de IA que buscan y citan fuentes (ChatGPT, Claude, Perplexity, Gemini…) y cierra el paso a los rastreadores que solo recogen contenido para entrenar IA (GPTBot, ClaudeBot, Common Crawl…), en línea con la cláusula PASAVE. `Google-Extended` está permitido a propósito: además de entrenar Gemini, decide si la app de Gemini puede usar la web para responder. Solo afecta a carlorenvoice.com: los audios y vídeos están en Cloudinary y YouTube.
 
 ## 📊 Añadir un trabajo nuevo
 

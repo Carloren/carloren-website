@@ -1,7 +1,8 @@
-import React, { useRef } from 'react';
+import React, { useRef, useState } from 'react';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { Autoplay } from 'swiper/modules';
 import 'swiper/css';
+import { t } from '../utils/translations.js';
 
 // Dynamically import all logo images
 const logoModules = import.meta.glob('../assets/logos/*', { eager: true });
@@ -62,15 +63,34 @@ const brands = [
     { name: 'ONCE', img: getImagePath('once.svg'), invertible: false, wide: true },
 ];
 
-function BrandCarousel() {
+// With "reduce motion" on in the system, the carousel doesn't move on its own
+// (it can still be started with the play button).
+const prefersReducedMotion = () => window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+
+function BrandCarousel({ language }) {
     const swiperRef = useRef(null);
+    const [playing, setPlaying] = useState(() => !prefersReducedMotion());
+
+    const onSwiper = (swiper) => {
+        swiperRef.current = swiper;
+        if (!playing) swiper.autoplay.stop();
+    };
+
+    // Moving content needs a way to stop it (WCAG 2.2.2)
+    const togglePlaying = () => {
+        const autoplay = swiperRef.current?.autoplay;
+        if (!autoplay) return;
+        if (playing) autoplay.stop();
+        else autoplay.start();
+        setPlaying(!playing);
+    };
 
     return (
         <div className="container d-flex align-items-center">
-            <button className="carousel-btn" onClick={() => swiperRef.current?.slidePrev()} aria-label="Previous brands"><i className="bi bi-chevron-left"></i></button>
+            <button className="carousel-btn" onClick={() => swiperRef.current?.slidePrev()} aria-label={t(language, 'carousel.previous')}><i className="bi bi-chevron-left" aria-hidden="true"></i></button>
             <Swiper
                 modules={[Autoplay]}
-                onSwiper={(swiper) => { swiperRef.current = swiper; }}
+                onSwiper={onSwiper}
                 loop={true}
                 autoplay={{ delay: 5000, disableOnInteraction: false, pauseOnMouseEnter: true }}
                 spaceBetween={12}
@@ -89,7 +109,10 @@ function BrandCarousel() {
                     </SwiperSlide>
                 ))}
             </Swiper>
-            <button className="carousel-btn" onClick={() => swiperRef.current?.slideNext()} aria-label="Next brands"><i className="bi bi-chevron-right"></i></button>
+            <button className="carousel-btn" onClick={() => swiperRef.current?.slideNext()} aria-label={t(language, 'carousel.next')}><i className="bi bi-chevron-right" aria-hidden="true"></i></button>
+            <button className="carousel-btn carousel-btn-pause" onClick={togglePlaying} aria-label={t(language, playing ? 'carousel.pause' : 'carousel.play')}>
+                <i className={`bi ${playing ? 'bi-pause-fill' : 'bi-play-fill'}`} aria-hidden="true"></i>
+            </button>
         </div>
     );
 }

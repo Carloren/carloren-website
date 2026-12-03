@@ -36,7 +36,20 @@ export const translations = {
     nav: {
       inicio: "Inicio",
       doblajes: "Doblajes",
-      contacto: "Contacto"
+      contacto: "Contacto",
+      menu: "Menú",
+      language: "Idioma",
+      darkTheme: "Cambiar a tema oscuro",
+      lightTheme: "Cambiar a tema claro",
+      skipToContent: "Saltar al contenido"
+    },
+
+    // Brand carousel (home page)
+    carousel: {
+      previous: "Marcas anteriores",
+      next: "Marcas siguientes",
+      pause: "Pausar el carrusel de marcas",
+      play: "Reanudar el carrusel de marcas"
     },
 
     // Home page
@@ -101,8 +114,6 @@ export const translations = {
 
     // Common
     common: {
-      loading: "Cargando...",
-      error: "Error al cargar los datos. Por favor, asegúrate de que el servidor backend esté funcionando.",
       noResults: "No hay trabajos disponibles en esta categoría.",
       noFeatured: "No hay trabajos destacados disponibles."
     },
@@ -171,7 +182,20 @@ export const translations = {
     nav: {
       inicio: "Home",
       doblajes: "Voice Works",
-      contacto: "Contact"
+      contacto: "Contact",
+      menu: "Menu",
+      language: "Language",
+      darkTheme: "Switch to dark theme",
+      lightTheme: "Switch to light theme",
+      skipToContent: "Skip to content"
+    },
+
+    // Brand carousel (home page)
+    carousel: {
+      previous: "Previous brands",
+      next: "Next brands",
+      pause: "Pause the brand carousel",
+      play: "Play the brand carousel"
     },
 
     // Home page
@@ -236,8 +260,6 @@ export const translations = {
 
     // Common
     common: {
-      loading: "Loading...",
-      error: "Error loading data. Please make sure the backend server is running.",
       noResults: "No works available in this category.",
       noFeatured: "No featured works available."
     },

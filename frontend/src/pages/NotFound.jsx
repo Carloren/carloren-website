@@ -9,7 +9,7 @@ function NotFound({ language }) {
   }, [language]);
 
   return (
-    <main>
+    <main id="contenido" tabIndex="-1">
       <section className="py-5 text-center" style={{ marginTop: '56px' }}>
         <div className="container">
           <p className="display-1 fw-bold text-info mb-0" aria-hidden="true">404</p>

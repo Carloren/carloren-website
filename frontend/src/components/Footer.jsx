@@ -7,7 +7,7 @@ function Footer({ language, theme }) {
     <>
       <footer className="py-4 text-center">
         <div className="container">
-          <p className="mb-0">&copy; 2026 Carloren - Carlos Lorenzo. {t(language, 'footer.copyright')}
+          <p className="mb-0">&copy; {new Date().getFullYear()} Carloren - Carlos Lorenzo. {t(language, 'footer.copyright')}
             <button
               type="button"
               className='btn btn-link link-info p-0 border-0 align-baseline'

@@ -7,6 +7,14 @@ import Doblajes from './pages/Doblajes.jsx';
 import Contacto from './pages/Contacto.jsx';
 import NotFound from './pages/NotFound.jsx';
 import ScrollToTop from './components/ScrollToTop.jsx';
+import { t } from './utils/translations.js';
+
+// First thing the keyboard reaches: jumps over the menu to the page's <main>
+// (id="contenido"). Moves the focus without adding #contenido to the URL.
+const skipToContent = (event) => {
+  event.preventDefault();
+  document.getElementById('contenido')?.focus();
+};
 
 function App() {
   const [theme, setTheme] = useState(() => {
@@ -38,6 +46,9 @@ function App() {
   return (
     <Router>
       <div className="App">
+        <a className="skip-link" href="#contenido" onClick={skipToContent}>
+          {t(language, 'nav.skipToContent')}
+        </a>
         <Navbar
           theme={theme}
           toggleTheme={toggleTheme}

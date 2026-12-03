@@ -110,6 +110,9 @@ function Navbar({ theme, toggleTheme, language, toggleLanguage }) {
           type="button"
           data-bs-toggle="collapse"
           data-bs-target="#navbarNav"
+          aria-controls="navbarNav"
+          aria-expanded="false" // Bootstrap's collapse keeps it up to date
+          aria-label={t(language, 'nav.menu')}
         >
           <span className="navbar-toggler-icon"></span>
         </button>
@@ -148,7 +151,7 @@ function Navbar({ theme, toggleTheme, language, toggleLanguage }) {
                 id="languageDropdown"
                 onClick={handleDropdownToggle}
                 aria-expanded="false"
-                aria-label="Change language"
+                aria-label={`${t(language, 'nav.language')}: ${language.toUpperCase()}`}
                 type="button"
               >
                 {language === 'es' ? (
@@ -194,9 +197,9 @@ function Navbar({ theme, toggleTheme, language, toggleLanguage }) {
               <button
                 className="btn btn-link nav-link"
                 onClick={toggleTheme}
-                aria-label="Toggle theme"
+                aria-label={t(language, theme === 'dark' ? 'nav.lightTheme' : 'nav.darkTheme')}
               >
-                <i className={`bi ${theme === 'dark' ? 'bi-moon-fill' : 'bi-sun-fill'}`}></i>
+                <i className={`bi ${theme === 'dark' ? 'bi-moon-fill' : 'bi-sun-fill'}`} aria-hidden="true"></i>
               </button>
             </li>
           </ul>

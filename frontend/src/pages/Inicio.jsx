@@ -22,7 +22,7 @@ function Inicio({ language, theme }) {
   }, [language]);
 
   return (
-    <main>
+    <main id="contenido" tabIndex="-1">
       <section id="inicio" className="hero-section">
         <div className="container">
           <div className="row align-items-center">
@@ -57,7 +57,7 @@ function Inicio({ language, theme }) {
           </div>
         </div>
         {/* Brand carousel below hero section */}
-        <BrandCarousel />
+        <BrandCarousel language={language} />
 
       </section>
 

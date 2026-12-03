@@ -9,7 +9,7 @@ function Contacto({ language }) {
   }, [language]);
 
   return (
-    <main>
+    <main id="contenido" tabIndex="-1">
       <section id="contacto" className="py-5" style={{ marginTop: '56px' }}>
         <div className="container">
           <header>

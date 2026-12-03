@@ -71,7 +71,7 @@ function Doblajes({ language, category, isLanding }) {
   }, [activeCategory, sortByImportant]);
 
   return (
-    <main>
+    <main id="contenido" tabIndex="-1">
       <section id="doblajes" className="py-5" style={{ marginTop: '56px' }}>
         <div className="container">
           <header>

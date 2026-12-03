@@ -47,9 +47,7 @@ export const translations = {
     // Brand carousel (home page)
     carousel: {
       previous: "Marcas anteriores",
-      next: "Marcas siguientes",
-      pause: "Pausar el carrusel de marcas",
-      play: "Reanudar el carrusel de marcas"
+      next: "Marcas siguientes"
     },
 
     // Home page
@@ -201,9 +199,7 @@ export const translations = {
     // Brand carousel (home page)
     carousel: {
       previous: "Previous brands",
-      next: "Next brands",
-      pause: "Pause the brand carousel",
-      play: "Play the brand carousel"
+      next: "Next brands"
     },
 
     // Home page

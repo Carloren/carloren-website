@@ -10,9 +10,8 @@ Esta es una aplicación web estática de una sola página que presenta el portaf
 
 ### Frontend
 - **React 18.2.0** - Biblioteca UI moderna para construir interfaces de usuario
-- **Vite 5.0.0** - Herramienta de construcción rápida y servidor de desarrollo
+- **Vite 8** - Herramienta de construcción rápida y servidor de desarrollo
 - **React Router DOM 7.9.3** - Enrutamiento y navegación del lado del cliente
-- **Swiper** - Carrusel de logos de marcas
 - **CSS3** - Estilos personalizados con variables CSS para temas
 
 ### Datos
@@ -74,7 +73,7 @@ carloren-website/
         │   ├── 📄 Navbar.jsx      # Navegación con toggle de tema
         │   ├── 📄 Footer.jsx      # Pie de página del sitio
         │   ├── 📄 DubCard.jsx     # Tarjeta de proyecto de portafolio
-        │   ├── 📄 BrandCarousel.jsx # Carrusel de logos de clientes/compañías (Swiper)
+        │   ├── 📄 BrandCarousel.jsx # Carrusel de logos de clientes/compañías (desplazamiento continuo)
         │   └── 📄 ScrollToTop.jsx # Funcionalidad de scroll automático
         │
         ├── 📁 pages/              # Componentes de páginas de ruta
@@ -117,7 +116,7 @@ carloren-website/
 - 🎯 **Navegación Intuitiva**: Interfaz amigable diseñada para directores de casting y profesionales de la industria
 
 ### Características Técnicas
-- 🏢 **Integración de Marca**: Carrusel con Swiper mostrando colaboración con redes y compañías importantes
+- 🏢 **Integración de Marca**: Carrusel en desplazamiento continuo mostrando colaboración con redes y compañías importantes
 - 🔄 **Filtrado en Tiempo Real**: Filtrado del lado del cliente con resultados instantáneos, sin peticiones de red
 - 🗂️ **Gestión de Categorías**: Contenido organizado a través de múltiples disciplinas de actuación de voz
 

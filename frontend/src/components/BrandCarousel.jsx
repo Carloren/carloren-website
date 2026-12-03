@@ -1,7 +1,4 @@
-import React, { useRef, useState } from 'react';
-import { Swiper, SwiperSlide } from 'swiper/react';
-import { Autoplay } from 'swiper/modules';
-import 'swiper/css';
+import { useEffect, useRef } from 'react';
 import { t } from '../utils/translations.js';
 
 // Dynamically import all logo images
@@ -63,56 +60,184 @@ const brands = [
     { name: 'ONCE', img: getImagePath('once.svg'), invertible: false, wide: true },
 ];
 
-// With "reduce motion" on in the system, the carousel doesn't move on its own
-// (it can still be started with the play button).
+// The logos scroll smoothly and continuously, in a loop (two copies of the
+// list side by side). They stop while the mouse is over the carousel or the
+// keyboard focus is in it; on touch screens, touching or swiping it stops it
+// until the next touch somewhere else (like a sticky hover). With "reduce
+// motion" on in the system it doesn't move on its own. The arrows move it by
+// STEP logos, and it can be dragged or swiped.
+const SPEED = 0.25; // logos per second
+const STEP = 3; // logos per arrow click
+const STEP_MS = 500; // arrow animation
+const FLING_MS = 325; // how long a swipe keeps gliding after letting go
+
+const easeOut = (progress) => 1 - (1 - progress) ** 3;
 const prefersReducedMotion = () => window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+const logoClass = (brand) =>
+    `brand-logo${brand.invertible === 'hue' ? ' invertible-hue' : brand.invertible ? ' invertible' : ''}`;
 
 function BrandCarousel({ language }) {
-    const swiperRef = useRef(null);
-    const [playing, setPlaying] = useState(() => !prefersReducedMotion());
+    const rootRef = useRef(null);
+    const stripRef = useRef(null);
+    // Position and state of the motion, read on every animation frame
+    const motion = useRef({ x: 0, period: 0, item: 0, hovered: false, held: false, focused: false, drag: null, fling: 0, tween: null });
 
-    const onSwiper = (swiper) => {
-        swiperRef.current = swiper;
-        if (!playing) swiper.autoplay.stop();
+    useEffect(() => {
+        const root = rootRef.current;
+        const strip = stripRef.current;
+        const m = motion.current;
+
+        // period: width of one copy of the list; item: one logo plus the gap
+        const measure = () => {
+            const items = strip.children;
+            const ratio = m.period ? m.x / m.period : 0;
+            m.period = items[brands.length].offsetLeft - items[0].offsetLeft;
+            m.item = items[1].offsetLeft - items[0].offsetLeft;
+            m.x = ratio * m.period;
+        };
+        // Keep x in (-period, 0]: past one copy, the other one looks the same
+        const wrap = (x) => (m.period ? ((x % m.period) - m.period) % m.period : x);
+
+        let raf = 0;
+        let last = 0;
+        let applied = null;
+        const frame = (now) => {
+            const dt = last ? Math.min(now - last, 100) : 0;
+            last = now;
+            if (!m.drag) {
+                if (m.tween) {
+                    const done = easeOut(Math.min((now - m.tween.start) / STEP_MS, 1));
+                    m.x += m.tween.delta * (done - m.tween.done);
+                    m.tween.done = done;
+                    if (done === 1) m.tween = null;
+                }
+                if (m.fling) {
+                    m.x += m.fling * dt;
+                    m.fling *= Math.exp(-dt / FLING_MS);
+                    if (Math.abs(m.fling) < 0.01) m.fling = 0;
+                }
+                const stopped = m.hovered || m.held || m.focused || prefersReducedMotion();
+                if (!stopped) m.x -= (SPEED * m.item * dt) / 1000;
+            }
+            m.x = wrap(m.x);
+            if (m.x !== applied) {
+                strip.style.transform = `translate3d(${m.x}px, 0, 0)`;
+                applied = m.x;
+            }
+            raf = requestAnimationFrame(frame);
+        };
+
+        // Only animate while the carousel is on screen
+        const visibility = new IntersectionObserver(([entry]) => {
+            if (entry.isIntersecting && !raf) {
+                last = 0;
+                raf = requestAnimationFrame(frame);
+            } else if (!entry.isIntersecting) {
+                cancelAnimationFrame(raf);
+                raf = 0;
+            }
+        });
+        const resize = new ResizeObserver(measure);
+        measure();
+        visibility.observe(root);
+        resize.observe(root);
+
+        // A touch anywhere else lets it move again
+        const onDocumentPointerDown = (event) => {
+            if (event.pointerType !== 'mouse' && !root.contains(event.target)) m.held = false;
+        };
+        document.addEventListener('pointerdown', onDocumentPointerDown, true);
+
+        return () => {
+            cancelAnimationFrame(raf);
+            visibility.disconnect();
+            resize.disconnect();
+            document.removeEventListener('pointerdown', onDocumentPointerDown, true);
+        };
+    }, []);
+
+    const m = motion.current;
+
+    // Arrows: glide by STEP logos (at once with "reduce motion")
+    const moveBy = (logos) => {
+        if (m.tween) m.x += m.tween.delta * (1 - m.tween.done); // finish the previous glide
+        m.tween = null;
+        m.fling = 0;
+        const delta = logos * m.item;
+        if (prefersReducedMotion()) m.x += delta;
+        else m.tween = { start: performance.now(), delta, done: 0 };
     };
 
-    // Moving content needs a way to stop it (WCAG 2.2.2)
-    const togglePlaying = () => {
-        const autoplay = swiperRef.current?.autoplay;
-        if (!autoplay) return;
-        if (playing) autoplay.stop();
-        else autoplay.start();
-        setPlaying(!playing);
+    const onPointerEnter = (event) => {
+        if (event.pointerType === 'mouse') m.hovered = true;
+    };
+    const onPointerLeave = (event) => {
+        if (event.pointerType === 'mouse') m.hovered = false;
+    };
+    const onPointerDown = (event) => {
+        if (event.pointerType !== 'mouse') m.held = true;
+    };
+    // Keyboard focus only: a mouse click on an arrow focuses it too
+    const onFocus = (event) => {
+        m.focused = event.target.matches(':focus-visible');
+    };
+    const onBlur = (event) => {
+        if (!rootRef.current.contains(event.relatedTarget)) m.focused = false;
+    };
+
+    // Drag (mouse) or swipe (touch) the logos
+    const onDragStart = (event) => {
+        if (event.button !== 0) return;
+        event.currentTarget.setPointerCapture(event.pointerId);
+        m.tween = null;
+        m.fling = 0;
+        m.drag = { id: event.pointerId, startX: event.clientX, startOffset: m.x, lastX: event.clientX, lastTime: event.timeStamp, speed: 0 };
+    };
+    const onDragMove = (event) => {
+        const drag = m.drag;
+        if (!drag || drag.id !== event.pointerId) return;
+        const dt = event.timeStamp - drag.lastTime;
+        if (dt > 0) drag.speed = 0.8 * ((event.clientX - drag.lastX) / dt) + 0.2 * drag.speed;
+        drag.lastX = event.clientX;
+        drag.lastTime = event.timeStamp;
+        m.x = drag.startOffset + (event.clientX - drag.startX);
+    };
+    const onDragEnd = (event) => {
+        const drag = m.drag;
+        if (!drag || drag.id !== event.pointerId) return;
+        m.drag = null;
+        // A quick swipe keeps gliding for a moment
+        if (event.type === 'pointerup' && event.timeStamp - drag.lastTime < 100) m.fling = drag.speed;
     };
 
     return (
-        <div className="container d-flex align-items-center">
-            <button className="carousel-btn" onClick={() => swiperRef.current?.slidePrev()} aria-label={t(language, 'carousel.previous')}><i className="bi bi-chevron-left" aria-hidden="true"></i></button>
-            <Swiper
-                modules={[Autoplay]}
-                onSwiper={onSwiper}
-                loop={true}
-                autoplay={{ delay: 5000, disableOnInteraction: false, pauseOnMouseEnter: true }}
-                spaceBetween={12}
-                slidesPerGroup={3}
-                breakpoints={{
-                    0: { slidesPerView: 3 },
-                    576: { slidesPerView: 4 },
-                    768: { slidesPerView: 5 },
-                    1200: { slidesPerView: 7 },
-                }}
+        <div
+            ref={rootRef}
+            className="container d-flex align-items-center"
+            onPointerEnter={onPointerEnter}
+            onPointerLeave={onPointerLeave}
+            onPointerDown={onPointerDown}
+            onFocus={onFocus}
+            onBlur={onBlur}
+        >
+            <button type="button" className="carousel-btn" onClick={() => moveBy(STEP)} aria-label={t(language, 'carousel.previous')}><i className="bi bi-chevron-left" aria-hidden="true"></i></button>
+            <div
                 className="brand-carousel-track"
+                onPointerDown={onDragStart}
+                onPointerMove={onDragMove}
+                onPointerUp={onDragEnd}
+                onPointerCancel={onDragEnd}
             >
-                {brands.map((brand, i) => (
-                    <SwiperSlide className="brand-item" key={brand.name + i}>
-                        <img style={{ width: brand.wide ? '100%' : '' }} src={brand.img} alt={brand.name} loading="lazy" className={`brand-logo${brand.invertible === 'hue' ? ' invertible-hue' : brand.invertible ? ' invertible' : ''}`} />
-                    </SwiperSlide>
-                ))}
-            </Swiper>
-            <button className="carousel-btn" onClick={() => swiperRef.current?.slideNext()} aria-label={t(language, 'carousel.next')}><i className="bi bi-chevron-right" aria-hidden="true"></i></button>
-            <button className="carousel-btn carousel-btn-pause" onClick={togglePlaying} aria-label={t(language, playing ? 'carousel.pause' : 'carousel.play')}>
-                <i className={`bi ${playing ? 'bi-pause-fill' : 'bi-play-fill'}`} aria-hidden="true"></i>
-            </button>
+                <div ref={stripRef} className="brand-carousel-strip">
+                    {[0, 1].map((copy) => brands.map((brand, i) => (
+                        // The second copy is only there for the loop: hidden from screen readers
+                        <div className="brand-item" key={`${copy}-${i}`} aria-hidden={copy ? 'true' : undefined}>
+                            <img style={{ width: brand.wide ? '100%' : '' }} src={brand.img} alt={copy ? '' : brand.name} loading="lazy" draggable={false} className={logoClass(brand)} />
+                        </div>
+                    )))}
+                </div>
+            </div>
+            <button type="button" className="carousel-btn" onClick={() => moveBy(-STEP)} aria-label={t(language, 'carousel.next')}><i className="bi bi-chevron-right" aria-hidden="true"></i></button>
         </div>
     );
 }

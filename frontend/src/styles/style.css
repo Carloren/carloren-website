@@ -196,6 +196,33 @@ body {
     flex: 1 1 0%;
     min-width: 0;
     width: 100%;
+    overflow: hidden;
+    container-type: inline-size; /* the logos' width is a share of it (cqw) */
+    touch-action: pan-y; /* sideways swipes move the logos, vertical ones scroll the page */
+}
+
+/* The two copies of the logos, moved by BrandCarousel.jsx */
+.brand-carousel-strip {
+    --per-view: 3; /* logos in view */
+    display: flex;
+    gap: 12px;
+    will-change: transform;
+}
+
+.brand-carousel-strip > .brand-item {
+    flex: 0 0 calc((100cqw - (var(--per-view) - 1) * 12px) / var(--per-view));
+}
+
+@media (min-width: 576px) {
+    .brand-carousel-strip { --per-view: 4; }
+}
+
+@media (min-width: 768px) {
+    .brand-carousel-strip { --per-view: 5; }
+}
+
+@media (min-width: 1200px) {
+    .brand-carousel-strip { --per-view: 7; }
 }
 
 .brand-item {
@@ -273,11 +300,6 @@ body {
     :hover {
         color: var(--carousel-btn-hover-color, #555);
     }
-}
-
-/* Pause/play: smaller than the arrows, it's secondary */
-.carousel-btn-pause {
-    font-size: 1.1rem;
 }
 
 .carousel-btn:active {

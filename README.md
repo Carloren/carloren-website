@@ -10,9 +10,8 @@ This is a static single-page application that presents the professional voice ac
 
 ### Frontend
 - **React 18.2.0** - Modern UI library for building user interfaces
-- **Vite 5.0.0** - Fast build tool and development server
+- **Vite 8** - Fast build tool and development server
 - **React Router DOM 7.9.3** - Client-side routing and navigation
-- **Swiper** - Brand logo carousel
 - **CSS3** - Custom styling with CSS variables for theming
 
 ### Data
@@ -74,7 +73,7 @@ carloren-website/
         │   ├── 📄 Navbar.jsx       # Navigation with theme toggle
         │   ├── 📄 Footer.jsx       # Site footer
         │   ├── 📄 DubCard.jsx      # Portfolio project card
-        │   ├── 📄 BrandCarousel.jsx # Client/company logo carousel (Swiper)
+        │   ├── 📄 BrandCarousel.jsx # Client/company logo carousel (continuous scroll)
         │   └── 📄 ScrollToTop.jsx  # Auto-scroll functionality
         │
         ├── 📁 pages/               # Route page components
@@ -117,7 +116,7 @@ carloren-website/
 - 🎯 **Intuitive Navigation**: User-friendly interface designed for casting directors and industry professionals
 
 ### Technical Features
-- 🏢 **Brand Integration**: Swiper-powered carousel showcasing collaboration with major networks and companies
+- 🏢 **Brand Integration**: Continuously scrolling carousel showcasing collaboration with major networks and companies
 - 🔄 **Real-time Filtering**: Client-side filtering with instant results, no network requests
 - 🗂️ **Category Management**: Organized content across multiple voice acting disciplines
 

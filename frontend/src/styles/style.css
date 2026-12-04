@@ -5,7 +5,11 @@
     --card-bg: #ffffff;
     --navbar-bg: #f8f9fa;
     --border-color: #dee2e6;
-    --hero-bg: #f8f9fa;
+    /* The shaded bands (hero, Contacto): see-through, so the background
+       pattern shows on them; over the page's color they're #f8f9fa */
+    --hero-bg: rgba(33, 37, 41, 0.03);
+    /* The background pattern's symbols (PagePattern.jsx) */
+    --pattern-color: rgba(0, 0, 0, 0.05);
     /* The site's cyan (Bootstrap's info) in everything cyan: links, buttons,
        tabs, badges, icons, glows and focus rings; darker in the light theme
        (below). --accent-contrast: the text on it. */
@@ -21,8 +25,8 @@
 /* Light theme: on white the cyan is too light (1.96:1, and WCAG AA asks 4.5:1
    for text and 3:1 for icons and borders), so everything cyan uses Bootstrap's
    cyan-700 (#087990, 5.1:1), with white text on it, and darker on hover. Not
-   over the videos (their notice and the player's controls): they're on black
-   in both themes, where the light cyan reads better. */
+   on the videos (the play button, the notice and the player's controls): the
+   light cyan in both themes. */
 [data-theme="light"] {
     --accent: #087990;
     --accent-rgb: 8, 121, 144;
@@ -78,7 +82,8 @@
     --card-bg: #343a40;
     --navbar-bg: #343a40;
     --border-color: #495057;
-    --hero-bg: #1a1d20;
+    --hero-bg: rgba(0, 0, 0, 0.2); /* #1a1d20 over the page */
+    --pattern-color: rgba(255, 255, 255, 0.05);
 }
 
 /* Global Styles */
@@ -86,8 +91,14 @@
     transition: background-color 0.3s ease, color 0.3s ease;
 }
 
-body {
+/* The page's color goes on <html> (the canvas), not <body>: the background
+   pattern, fixed with z-index -1, paints over the first and under the second */
+html {
     background-color: var(--bg-color);
+}
+
+body {
+    background-color: transparent; /* Bootstrap paints it */
     color: var(--text-color);
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     padding-top: 70px;
@@ -236,6 +247,28 @@ body {
 .hero-section {
     background-color: var(--hero-bg);
     padding-top: 70px;
+}
+
+/* Background pattern (PagePattern.jsx): fixed behind the page, as tall as the
+   screen with the browser's bars hidden. Cards, menu and footer cover it. */
+.page-pattern {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100lvh;
+    z-index: -1;
+    pointer-events: none;
+}
+
+.page-pattern-fill {
+    fill: var(--pattern-color);
+}
+
+@media print {
+    .page-pattern {
+        display: none;
+    }
 }
 
 .hero-image {
@@ -410,10 +443,6 @@ body {
     filter: invert(1) hue-rotate(180deg);
 }
 
-/* Doblajes Section */
-#doblajes {
-    background-color: var(--bg-color);
-}
 
 /* Buttons, badges and the category tabs: pill-shaped */
 .btn,
@@ -664,7 +693,7 @@ body {
     width: 64px;
     height: 64px;
     border-radius: 50%;
-    background: rgba(var(--accent-rgb), 0.9);
+    background: rgba(13, 202, 240, 0.9); /* the light cyan in both themes (top) */
     color: #fff;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
     transition: transform 0.3s ease;

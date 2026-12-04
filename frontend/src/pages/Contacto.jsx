@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { t } from '../utils/translations.js';
 import { updateMetaTags, getPageMeta } from '../utils/seo.js';
 import { PROFILE } from '../data/profile.js';
+import { fillText } from '../utils/richText.js';
 
 function Contacto({ language }) {
   // Set document title and per-page meta tags
@@ -33,18 +34,18 @@ function Contacto({ language }) {
                     </div>
                     <div className="mb-3">
                       <i className="bi bi-telephone-fill me-2" aria-hidden="true"></i>
-                      <a className='bi bi-whatsapp text-success' href={PROFILE.whatsapp} target="_blank" rel="noopener" aria-label="Contactar por WhatsApp"> WhatsApp</a>
+                      <a className='bi bi-whatsapp text-success' href={PROFILE.whatsapp} target="_blank" rel="noopener" aria-label={t(language, 'contact.whatsappLabel')}> WhatsApp</a>
                       <span className='mx-2'>|</span>
-                      <a className='bi bi-telegram text-info' href={PROFILE.telegram} target="_blank" rel="noopener" aria-label="Contactar por Telegram"> Telegram </a>
+                      <a className='bi bi-telegram text-info' href={PROFILE.telegram} target="_blank" rel="noopener" aria-label={t(language, 'contact.telegramLabel')}> Telegram </a>
                     </div>
                     <div className="mb-3">
                       <i className="bi bi-geo-alt-fill me-2" aria-hidden="true"></i>
                       <span>{t(language, 'contact.location')}</span>
                     </div>
                   </address>
-                  <div className="social-links mt-4" role="group" aria-label="Redes sociales">
+                  <div className="social-links mt-4" role="group" aria-label={t(language, 'contact.socialLabel')}>
                     {PROFILE.social.map(({ name, icon, url }, i) => (
-                      <a key={name} href={url} className={`btn btn-outline-info${i < PROFILE.social.length - 1 ? ' me-2' : ''}`} target="_blank" rel="noopener" aria-label={`${PROFILE.name} en ${name}`}>
+                      <a key={name} href={url} className={`btn btn-outline-info${i < PROFILE.social.length - 1 ? ' me-2' : ''}`} target="_blank" rel="noopener" aria-label={fillText(t(language, 'contact.socialProfile'), { name: PROFILE.name, network: name })}>
                         <i className={`bi ${icon}`} aria-hidden="true"></i>
                       </a>
                     ))}

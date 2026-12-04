@@ -6,11 +6,70 @@
     --navbar-bg: #f8f9fa;
     --border-color: #dee2e6;
     --hero-bg: #f8f9fa;
-    /* Links: the site's cyan in both themes, like Bootstrap's link-info (the
-       footer's PASAVE link). Only plain <a> use these; menus and tabs keep
-       their own colors. */
+    /* The site's cyan (Bootstrap's info) in everything cyan: links, buttons,
+       tabs, badges, icons, glows and focus rings; darker in the light theme
+       (below). --accent-contrast: the text on it. */
+    --accent: #0dcaf0;
+    --accent-rgb: 13, 202, 240;
+    --accent-contrast: #000;
+    /* Links: like Bootstrap's link-info (the footer's PASAVE link). Only plain
+       <a> use these; menus and tabs keep their own colors. */
     --bs-link-color-rgb: 13, 202, 240;
     --bs-link-hover-color-rgb: 61, 213, 243;
+}
+
+/* Light theme: on white the cyan is too light (1.96:1, and WCAG AA asks 4.5:1
+   for text and 3:1 for icons and borders), so everything cyan uses Bootstrap's
+   cyan-700 (#087990, 5.1:1), with white text on it, and darker on hover. Not
+   over the videos (their notice and the player's controls): they're on black
+   in both themes, where the light cyan reads better. */
+[data-theme="light"] {
+    --accent: #087990;
+    --accent-rgb: 8, 121, 144;
+    --accent-contrast: #fff;
+    /* text-info, bg-info and link-info */
+    --bs-info: #087990;
+    --bs-info-rgb: 8, 121, 144;
+    --bs-link-color-rgb: 8, 121, 144;
+    --bs-link-hover-color-rgb: 5, 81, 96;
+}
+
+/* Bootstrap's hover of link-info is a fixed light cyan */
+[data-theme="light"] .link-info:hover,
+[data-theme="light"] .link-info:focus {
+    color: #055160 !important;
+    text-decoration-color: #055160 !important;
+}
+
+/* Bootstrap's info buttons have their colors fixed too */
+[data-theme="light"] .btn-info {
+    --bs-btn-color: #fff;
+    --bs-btn-bg: #087990;
+    --bs-btn-border-color: #087990;
+    --bs-btn-hover-color: #fff;
+    --bs-btn-hover-bg: #07677a;
+    --bs-btn-hover-border-color: #07677a;
+    --bs-btn-focus-shadow-rgb: 8, 121, 144;
+    --bs-btn-active-color: #fff;
+    --bs-btn-active-bg: #066173;
+    --bs-btn-active-border-color: #066173;
+    --bs-btn-disabled-color: #fff;
+    --bs-btn-disabled-bg: #087990;
+    --bs-btn-disabled-border-color: #087990;
+}
+
+[data-theme="light"] .btn-outline-info {
+    --bs-btn-color: #087990;
+    --bs-btn-border-color: #087990;
+    --bs-btn-hover-color: #fff;
+    --bs-btn-hover-bg: #087990;
+    --bs-btn-hover-border-color: #087990;
+    --bs-btn-focus-shadow-rgb: 8, 121, 144;
+    --bs-btn-active-color: #fff;
+    --bs-btn-active-bg: #087990;
+    --bs-btn-active-border-color: #087990;
+    --bs-btn-disabled-color: #087990;
+    --bs-btn-disabled-border-color: #087990;
 }
 
 [data-theme="dark"] {
@@ -69,7 +128,7 @@ body {
 }
 
 .navbar-logo:hover {
-    filter: invert(1) drop-shadow(0 0 5px #0dcaf0) !important;
+    filter: invert(1) drop-shadow(0 0 5px var(--accent)) !important;
     transition: 0.3s;
 }
 
@@ -80,7 +139,7 @@ body {
 
 [data-theme="light"] .navbar-logo:hover {
     /* filter: invert(31%) sepia(21%) saturate(6333%) hue-rotate(147deg) brightness(103%) contrast(90%) !important; */
-    filter: invert(0) drop-shadow(0 0 5px #0dcaf0) !important;
+    filter: invert(0) drop-shadow(0 0 5px var(--accent)) !important;
     transition: 0.3s;
 }
 
@@ -102,9 +161,16 @@ body {
 }
 
 /* Dropdown Menu Theming */
+/* Rounded boxes (cards, brand logos, the hero video, FAQ, photo, menus and
+   dialogs): 16px, Bootstrap's --bs-border-radius-xl (the rounded-4 class) */
 .dropdown-menu {
+    --bs-dropdown-border-radius: var(--bs-border-radius-xl);
     background-color: var(--navbar-bg);
     border-color: var(--border-color);
+}
+
+.modal {
+    --bs-modal-border-radius: var(--bs-border-radius-xl);
 }
 
 .dropdown-item {
@@ -118,7 +184,7 @@ body {
 }
 
 .dropdown-item.active {
-    background-color: #0dcaf0;
+    background-color: var(--accent);
     color: white;
 }
 
@@ -144,7 +210,7 @@ body {
 
 .navbar-brand {
     font-size: 1.5rem;
-    color: #0dcaf0;
+    color: var(--accent);
 }
 
 /* Language flags (round, like the previous icons) */
@@ -174,7 +240,7 @@ body {
 
 .hero-image {
     text-align: center;
-    color: #0dcaf0;
+    color: var(--accent);
     font-size: 10rem;
 }
 
@@ -194,7 +260,7 @@ body {
 }
 
 .brand-carousel-track {
-    border-radius: 2rem;
+    border-radius: var(--bs-border-radius-xl);
     box-shadow: none;
     padding: 1rem 0;
     transition: background 0.3s;
@@ -239,7 +305,7 @@ body {
     user-select: none;
     pointer-events: auto;
     background: var(--carousel-bg, #fff);
-    border-radius: 1rem;
+    border-radius: var(--bs-border-radius-xl);
     box-shadow: 0 1px 8px rgba(0, 0, 0, 0.06);
     padding: 0.5rem 1rem;
     box-sizing: border-box;
@@ -271,8 +337,8 @@ body {
     z-index: 1100; /* over the fixed navbar (1030) */
     padding: 0.5rem 1rem;
     border-radius: var(--bs-border-radius-pill);
-    background: #0dcaf0;
-    color: #000;
+    background: var(--accent);
+    color: var(--accent-contrast);
     font-weight: 600;
     text-decoration: none;
     transform: translateY(-200%);
@@ -367,12 +433,12 @@ body {
 
 .nav-link:hover {
     /* filter: invert(31%) sepia(21%) saturate(6333%) hue-rotate(147deg) brightness(103%) contrast(90%) !important; */
-    filter: drop-shadow(0 0 5px #0dcaf0) !important;
+    filter: drop-shadow(0 0 5px var(--accent)) !important;
     transition: 0.3s;
 }
 
 .nav-pills .nav-link.active {
-    background-color: #0dcaf0;
+    background-color: var(--accent);
 }
 
 /* Cards */
@@ -381,7 +447,7 @@ body {
 }
 
 .card {
-    --bs-card-border-radius: 1rem; /* like the brand logos */
+    --bs-card-border-radius: var(--bs-border-radius-xl);
     --bs-card-border-width: 0;
     background-color: var(--card-bg);
     height: 100%;
@@ -422,7 +488,7 @@ body {
 .about-photo {
     position: relative;
     flex: 0 0 40%;
-    border-radius: 1rem;
+    border-radius: var(--bs-border-radius-xl);
     overflow: hidden;
 }
 
@@ -460,7 +526,7 @@ body {
 .faq-item {
     background-color: var(--card-bg);
     color: var(--text-color);
-    border-radius: 1rem;
+    border-radius: var(--bs-border-radius-xl);
 }
 
 [data-theme="light"] .faq-item {
@@ -476,7 +542,7 @@ body {
     font-weight: 600;
     cursor: pointer;
     list-style: none;
-    border-radius: 1rem;
+    border-radius: var(--bs-border-radius-xl);
 }
 
 .faq-item summary::-webkit-details-marker {
@@ -493,7 +559,7 @@ body {
 }
 
 .faq-item summary:focus-visible {
-    outline: 2px solid #0dcaf0;
+    outline: 2px solid var(--accent);
     outline-offset: 2px;
 }
 
@@ -583,7 +649,7 @@ body {
 }
 
 .video-facade:focus-visible {
-    outline: 3px solid #0dcaf0;
+    outline: 3px solid var(--accent);
     outline-offset: -3px;
 }
 
@@ -598,7 +664,7 @@ body {
     width: 64px;
     height: 64px;
     border-radius: 50%;
-    background: rgba(13, 202, 240, 0.9);
+    background: rgba(var(--accent-rgb), 0.9);
     color: #fff;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
     transition: transform 0.3s ease;
@@ -640,7 +706,7 @@ body {
     max-width: calc(100% - 1rem);
     margin: 0;
     padding: 0.2rem 0.65rem;
-    border-radius: 1rem;
+    border-radius: var(--bs-border-radius-xl);
     background: rgba(0, 0, 0, 0.72);
     color: #fff;
     font-size: 0.75rem;
@@ -921,7 +987,7 @@ body {
 }
 
 .video-facade-overlay:focus-visible {
-    outline: 3px solid #0dcaf0;
+    outline: 3px solid var(--accent);
     outline-offset: -3px;
 }
 
@@ -972,7 +1038,7 @@ body {
 }
 
 .contact-info a {
-    color: #0dcaf0;
+    color: var(--accent);
     text-decoration: none;
 }
 
@@ -1072,8 +1138,8 @@ footer {
 }
 
 .work-search .form-control:focus {
-    border-color: #0dcaf0;
-    box-shadow: 0 0 0 0.2rem rgba(13, 202, 240, 0.25);
+    border-color: var(--accent);
+    box-shadow: 0 0 0 0.2rem rgba(var(--accent-rgb), 0.25);
 }
 
 /* Works without video or image (Doblajes page): one line each */

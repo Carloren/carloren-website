@@ -48,7 +48,7 @@ function Footer({ language, theme }) {
                 type="button"
                 className={`btn-close ${theme === 'dark' ? 'btn-close-white' : ''}`}
                 data-bs-dismiss="modal"
-                aria-label="Close"
+                aria-label={t(language, 'footer.close')}
               ></button>
             </div>
             <div className="modal-body">
@@ -62,7 +62,7 @@ function Footer({ language, theme }) {
                 className='btn btn-info'
                 data-bs-dismiss="modal"
               >
-                {language === 'es' ? 'Cerrar' : 'Close'}
+                {t(language, 'footer.close')}
               </button>
             </div>
           </div>

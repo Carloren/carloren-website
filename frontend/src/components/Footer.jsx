@@ -8,9 +8,12 @@ import { PRIVACY_PATH, LEGAL_PATH } from '../utils/richText.js';
 function Footer({ language, theme }) {
   return (
     <>
-      <footer className="py-4 text-center">
-        <div className="container">
-          <p className="mb-0">&copy; {new Date().getFullYear()} Carloren - Carlos Lorenzo. {t(language, 'footer.copyright')}
+      {/* Three columns: copyright, PASAVE clause, legal pages (style.css: .footer-row) */}
+      <footer className="py-4">
+        <div className="container footer-row">
+          <p className="mb-0">&copy; {new Date().getFullYear()} Carloren - Carlos Lorenzo</p>
+          <p className="mb-0">
+            {t(language, 'footer.copyright')}
             <button
               type="button"
               className='btn btn-link link-info p-0 border-0 align-baseline'
@@ -20,7 +23,8 @@ function Footer({ language, theme }) {
             >
               {t(language, 'footer.PASAVELink')}
             </button>
-            {' · '}
+          </p>
+          <p className="mb-0">
             <Link className="link-info" to={localePath(language, LEGAL_PATH)}>{t(language, 'footer.legalLink')}</Link>
             {' · '}
             <Link className="link-info" to={localePath(language, PRIVACY_PATH)}>{t(language, 'footer.privacyLink')}</Link>

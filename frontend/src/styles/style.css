@@ -405,6 +405,50 @@ body {
     color: var(--text-color);
 }
 
+/* "About me" (AboutSection.jsx): the photo on the left of the first
+   paragraph, in two columns at every size. Its box is stretched to the
+   paragraph's height by the row, and the photo fills it (cropped, not
+   distorted), so the paragraph alone sets the height. */
+.about-intro {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.about-intro .lead {
+    margin-bottom: 0;
+}
+
+.about-photo {
+    position: relative;
+    flex: 0 0 40%;
+    border-radius: 1rem;
+    overflow: hidden;
+}
+
+.about-photo img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 35%; /* the face, when it crops top and bottom */
+}
+
+.about-bio .lead {
+    font-size: 1rem;
+}
+
+@media (min-width: 992px) {
+    .about-intro {
+        gap: 1.5rem;
+    }
+
+    .about-bio .lead {
+        font-size: 1.2rem;
+    }
+}
+
 /* Home page FAQ: native <details>, rounded like the cards (without their
    hover lift: it's not a link) */
 .faq-list {
@@ -941,6 +985,32 @@ footer {
     background-color: var(--navbar-bg);
     border-top: 1px solid var(--border-color);
     margin-top: auto;
+}
+
+/* Copyright · PASAVE clause · legal pages (Footer.jsx): stacked and centred
+   on mobile; from lg (where the menu stops folding) one row, spread out */
+.footer-row {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    text-align: center;
+}
+
+@media (min-width: 992px) {
+    /* Centred vertically too: when one wraps to two lines, the others stay
+       in the middle */
+    .footer-row {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        gap: 2rem;
+    }
+
+    .footer-row > :first-child,
+    .footer-row > :last-child {
+        white-space: nowrap;
+    }
 }
 
 /* Responsive */

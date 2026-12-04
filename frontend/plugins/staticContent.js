@@ -6,7 +6,7 @@ import { localePath, LANGUAGES } from '../src/utils/locale.js';
 import { SITE_URL, getPageMeta } from '../src/utils/seo.js';
 import { sortWorks, featuredPriority, homePriority } from '../src/utils/sortWorks.js';
 import { workCharacter } from '../src/utils/works.js';
-import { aboutContent } from '../src/utils/about.js';
+import { aboutContent, ABOUT_ID, ABOUT_PHOTO } from '../src/utils/about.js';
 import { parseRichText, plainText, PRIVACY_PATH, LEGAL_PATH } from '../src/utils/richText.js';
 import { LEGAL_PAGES, legalContent } from '../src/utils/legal.js';
 
@@ -58,11 +58,14 @@ const richHtml = (language, text) => parseRichText(text).map((part) => {
 
 function aboutSection(language) {
   const about = aboutContent(language);
+  const { src, width, height } = ABOUT_PHOTO;
   return [
-    `<h2>${escapeHtml(about.title)}</h2>`,
+    `<section id="${ABOUT_ID}"><h2>${escapeHtml(about.title)}</h2>`,
+    `<img src="${escapeHtml(src)}" width="${width}" height="${height}" alt="${escapeHtml(about.photoAlt)}" loading="lazy">`,
     ...about.bio.map((text) => `<p>${richHtml(language, text)}</p>`),
     `<h3>${escapeHtml(about.faqTitle)}</h3>`,
     ...about.faq.map(({ question, answer }) => `<h4>${escapeHtml(question)}</h4><p>${richHtml(language, answer)}</p>`),
+    '</section>',
   ].join('');
 }
 
@@ -71,6 +74,7 @@ function navigation(language, path) {
   const links = [
     link(localePath(language, '/'), t(language, 'nav.inicio')),
     link(localePath(language, WORKS_PATH), t(language, 'nav.doblajes')),
+    link(`${localePath(language, '/')}#${ABOUT_ID}`, t(language, 'nav.sobreMi')),
     link(localePath(language, '/contacto'), t(language, 'nav.contacto')),
     link(localePath(other, path), other === 'en' ? 'English' : 'Español', ` hreflang="${other}" lang="${other}"`),
   ];
@@ -210,7 +214,7 @@ function person(language) {
     jobTitle: t(language, 'home.subtitle'),
     description: plainText(aboutContent(language).bio[0]),
     url: `${SITE_URL}/`,
-    image: `${SITE_URL}/page_logo.jpg`,
+    image: ABOUT_PHOTO.original,
     email: `mailto:${PROFILE.email}`,
     address: { '@type': 'PostalAddress', addressLocality: 'Madrid', addressCountry: 'ES' },
     knowsLanguage: ['es', 'en'],

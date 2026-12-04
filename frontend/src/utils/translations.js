@@ -44,6 +44,7 @@ export const translations = {
     nav: {
       inicio: "Inicio",
       doblajes: "Proyectos",
+      sobreMi: "Sobre mí",
       contacto: "Contacto",
       menu: "Menú",
       language: "Idioma",
@@ -72,8 +73,9 @@ export const translations = {
     // {contactPath} are filled in by utils/about.js
     about: {
       title: "Sobre mí",
+      photoAlt: "Carlos Lorenzo «Carloren» en el estudio de grabación",
       bio: [
-        "Soy Carlos Lorenzo, Carloren, actor de doblaje y locutor desde 2019, trabajando principalmente en Madrid. Doblo al castellano series, películas, anime, documentales y videojuegos; y doy voz a anuncios, vídeos corporativos y audiolibros. Llevo más de {works} trabajos.",
+        "Soy Carlos Lorenzo «Carloren», actor de doblaje y locutor desde 2019, trabajando principalmente en Madrid. Doblo al castellano series, películas, anime, documentales y videojuegos; y doy voz a anuncios, vídeos corporativos y audiolibros. Llevo más de {works} trabajos.",
         "En anime soy la voz de Yuji Itadori en *Jujutsu Kaisen*, Morihito Otogi en *Witch Watch*, Kazuma Kuwabara en *Yu Yu Hakusho* y Atsushi Sendo «Akkun» en *Tokyo Revengers*. También he doblado a Spencer en *Campamento Desventura* y a Barry Allen en *Flash: Escape the Midnight Circus*. Además, he dado voz a campañas de BBVA, Repsol, Samsung, Estrella Damm y la Agencia Tributaria.",
         "Me siento cómodo con protagonistas jóvenes y anime, con personajes de carácter y acción (gritos, combates, escenas intensas), con la locución cercana para publicidad y empresa, y con la narración de documentales y audiolibros. Grabo en estudio y también desde mi home studio."
       ],
@@ -360,6 +362,7 @@ export const translations = {
     nav: {
       inicio: "Home",
       doblajes: "Voice Works",
+      sobreMi: "About me",
       contacto: "Contact",
       menu: "Menu",
       language: "Language",
@@ -386,8 +389,9 @@ export const translations = {
     // Home page: about me and FAQ (markup: see the Spanish texts)
     about: {
       title: "About me",
+      photoAlt: "Carlos Lorenzo \"Carloren\" in the recording studio",
       bio: [
-        "I'm Carlos Lorenzo, Carloren, a dubbing actor and voice-over artist since 2019, working mainly in Madrid. I dub series, movies, anime, documentaries and video games into Castilian Spanish, and I voice commercials, corporate videos and audiobooks. More than {works} projects so far.",
+        "I'm Carlos Lorenzo \"Carloren\", a dubbing actor and voice-over artist since 2019, working mainly in Madrid. I dub series, movies, anime, documentaries and video games into Castilian Spanish, and I voice commercials, corporate videos and audiobooks. More than {works} projects so far.",
         "In anime I'm the Spanish voice of Yuji Itadori in *Jujutsu Kaisen*, Morihito Otogi in *Witch Watch*, Kazuma Kuwabara in *Yu Yu Hakusho* and Atsushi Sendo \"Akkun\" in *Tokyo Revengers*. I've also dubbed Spencer in *Campamento Desventura* and Barry Allen in *Flash: Escape the Midnight Circus*, and voiced campaigns for BBVA, Repsol, Samsung, Estrella Damm and the Spanish Tax Agency.",
         "I'm at home with young leads and anime, with intense characters and action (screams, fights, high-stakes scenes), with warm, friendly voice-overs for advertising and business, and with narration for documentaries and audiobooks. I record in studios and also in my home studio."
       ],

@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import BrandCarousel from '../components/BrandCarousel.jsx';
 import AboutSection from '../components/AboutSection.jsx';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import DubCard from '../components/DubCard.jsx';
 import VideoEmbed from '../components/VideoEmbed.jsx';
 import { t } from '../utils/translations.js';
@@ -22,6 +22,13 @@ function Inicio({ language, theme }) {
   useEffect(() => {
     updateMetaTags(getPageMeta(language, '/'));
   }, [language]);
+
+  // Arriving at a section (the menu's "About me", /#sobre-mi): go there, also
+  // when it's clicked again from the same URL (each click is a new location key)
+  const { hash, key } = useLocation();
+  useEffect(() => {
+    if (hash) document.getElementById(hash.slice(1))?.scrollIntoView();
+  }, [hash, key]);
 
   return (
     <main id="contenido" tabIndex="-1">

@@ -3,21 +3,24 @@ import { t } from '../utils/translations.js';
 
 function ScrollToTop({ language }) {
   const [isVisible, setIsVisible] = useState(false);
+  // How much of the footer is on screen: the button rises above it, so it
+  // never covers the footer's links (style.css puts it 30px from the bottom)
+  const [footerShown, setFooterShown] = useState(0);
 
   // Show button when page is scrolled down
   useEffect(() => {
-    const toggleVisibility = () => {
-      if (window.pageYOffset > 300) {
-        setIsVisible(true);
-      } else {
-        setIsVisible(false);
-      }
+    const update = () => {
+      setIsVisible(window.pageYOffset > 300);
+      const footer = document.querySelector('footer');
+      setFooterShown(footer ? Math.max(0, Math.round(window.innerHeight - footer.getBoundingClientRect().top)) : 0);
     };
 
-    window.addEventListener('scroll', toggleVisibility);
+    window.addEventListener('scroll', update);
+    window.addEventListener('resize', update);
 
     return () => {
-      window.removeEventListener('scroll', toggleVisibility);
+      window.removeEventListener('scroll', update);
+      window.removeEventListener('resize', update);
     };
   }, []);
 
@@ -34,6 +37,7 @@ function ScrollToTop({ language }) {
         <button
           onClick={scrollToTop}
           className="scroll-to-top btn btn-info"
+          style={footerShown ? { bottom: 30 + footerShown } : undefined}
           aria-label={t(language, 'scroll.toTop')}
         >
           <i className="bi bi-arrow-up"></i>

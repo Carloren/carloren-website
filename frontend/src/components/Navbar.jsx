@@ -6,6 +6,7 @@ import Collapse from 'bootstrap/js/dist/collapse';
 import { t } from '../utils/translations.js';
 import { localePath, stripLanguage } from '../utils/locale.js';
 import { WORKS_PATH } from '../data/categories.js';
+import { ABOUT_ID } from '../utils/about.js';
 import TitleLogo from '../assets/images/TitleLogo.svg';
 import flagEs from '../assets/flags/es.svg';
 import flagEn from '../assets/flags/en.svg';
@@ -62,6 +63,8 @@ function Navbar({ theme, toggleTheme, language, changeLanguage }) {
   const isActive = (path) => path === '/'
     ? currentPath === '/'
     : currentPath === path || currentPath.startsWith(`${path}/`);
+  // "About me" is a section of the home page (/#sobre-mi): active instead of Inicio
+  const onAbout = isActive('/') && location.hash === `#${ABOUT_ID}`;
 
   const handleNavLinkClick = () => {
     const navbarCollapse = navbarCollapseRef.current;
@@ -124,7 +127,7 @@ function Navbar({ theme, toggleTheme, language, changeLanguage }) {
           <ul className="navbar-nav ms-auto">
             <li className="nav-item">
               <Link
-                className={`nav-link ${isActive('/') ? 'active' : ''}`}
+                className={`nav-link ${isActive('/') && !onAbout ? 'active' : ''}`}
                 to={localePath(language, '/')}
                 onClick={handleNavLinkClick}
               >
@@ -138,6 +141,15 @@ function Navbar({ theme, toggleTheme, language, changeLanguage }) {
                 onClick={handleNavLinkClick}
               >
                 {t(language, 'nav.doblajes')}
+              </Link>
+            </li>
+            <li className="nav-item">
+              <Link
+                className={`nav-link ${onAbout ? 'active' : ''}`}
+                to={`${localePath(language, '/')}#${ABOUT_ID}`}
+                onClick={handleNavLinkClick}
+              >
+                {t(language, 'nav.sobreMi')}
               </Link>
             </li>
             <li className="nav-item">

@@ -12,7 +12,7 @@ function Contacto({ language }) {
 
   return (
     <main id="contenido" tabIndex="-1">
-      <section id="contacto" className="py-5" style={{ marginTop: '56px' }}>
+      <section id="contacto" className="pb-5">
         <div className="container">
           <header>
             <h1 className="text-center mb-5">{t(language, 'contact.title')}</h1>

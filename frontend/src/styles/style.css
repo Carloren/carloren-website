@@ -5,11 +5,19 @@
     --card-bg: #ffffff;
     --navbar-bg: #f8f9fa;
     --border-color: #dee2e6;
-    /* The shaded bands (hero, Contacto): see-through, so the background
-       pattern shows on them; over the page's color they're #f8f9fa */
+    /* The home page's shaded band (the hero): see-through, so the background
+       pattern shows on it; over the page's color it's #f8f9fa */
     --hero-bg: rgba(33, 37, 41, 0.03);
     /* The background pattern's symbols (PagePattern.jsx) */
     --pattern-color: rgba(0, 0, 0, 0.05);
+    /* Glass: what's under it blurred and a thin border. The navbar: its
+       color at 45% and 10px; the brands' boxes, the cards and the FAQ: no
+       color (in both themes), only the blur, 5px */
+    --navbar-glass: rgba(248, 249, 250, 0.45); /* --navbar-bg, #f8f9fa */
+    --navbar-glass-open: rgba(248, 249, 250, 0.85);
+    --carousel-glass: transparent;
+    --card-glass: transparent;
+    --glass-border: rgba(0, 0, 0, 0.06);
     /* The site's cyan (Bootstrap's info) in everything cyan: links, buttons,
        tabs, badges, icons, glows and focus rings; darker in the light theme
        (below). --accent-contrast: the text on it. */
@@ -84,6 +92,9 @@
     --border-color: #495057;
     --hero-bg: rgba(0, 0, 0, 0.2); /* #1a1d20 over the page */
     --pattern-color: rgba(255, 255, 255, 0.05);
+    --navbar-glass: rgba(52, 58, 64, 0.45); /* #343a40 at 45% */
+    --navbar-glass-open: rgba(52, 58, 64, 0.85);
+    --glass-border: rgba(255, 255, 255, 0.08);
 }
 
 /* Global Styles */
@@ -125,9 +136,20 @@ body {
 }
 
 /* Navbar */
+/* Glass: what passes under the navbar shows through, blurred */
 .navbar {
-    background-color: var(--navbar-bg) !important;
-    box-shadow: 0 2px 4px rgba(0, 0, 0, .1);
+    background-color: var(--navbar-glass) !important;
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--glass-border);
+    box-shadow: 0 2px 12px rgba(0, 0, 0, .08);
+}
+
+/* With the mobile menu open, less see-through, so its links read over anything */
+@media (max-width: 991.98px) {
+    .navbar:has(.navbar-collapse.show, .navbar-collapse.collapsing) {
+        background-color: var(--navbar-glass-open) !important;
+    }
 }
 
 .navbar-logo {
@@ -154,9 +176,6 @@ body {
     transition: 0.3s;
 }
 
-[data-theme="dark"] .navbar {
-    background-color: var(--navbar-bg) !important;
-}
 
 [data-theme="dark"] .navbar-light .navbar-brand,
 [data-theme="dark"] .navbar-light .navbar-nav .nav-link {
@@ -244,8 +263,11 @@ body {
 }
 
 /* Hero Section */
+/* The shaded band: from the top of the page, so the navbar's glass shows
+   it, and its bottom edge fades out over 20px (Inicio.jsx gives it pb-4, so
+   the fade ends between it and the featured works) */
 .hero-section {
-    background-color: var(--hero-bg);
+    background: linear-gradient(to bottom, var(--hero-bg) calc(100% - 20px), transparent);
     padding-top: 70px;
 }
 
@@ -337,7 +359,8 @@ body {
     height: auto;
     user-select: none;
     pointer-events: auto;
-    background: var(--carousel-bg, #fff);
+    background: var(--carousel-glass);
+    border: 1px solid var(--glass-border);
     border-radius: var(--bs-border-radius-xl);
     box-shadow: 0 1px 8px rgba(0, 0, 0, 0.06);
     padding: 0.5rem 1rem;
@@ -422,7 +445,6 @@ body {
 }
 
 [data-theme="dark"] .brand-carousel-track {
-    --carousel-bg: #222;
     --carousel-text: #eee;
 }
 
@@ -500,6 +522,25 @@ body {
     color: var(--text-color);
 }
 
+/* The works' cards (the thumbnail or player on top stays solid) and
+   Contacto's: glass */
+.work-card .card,
+#contacto .card {
+    --bs-card-border-width: 1px;
+    --bs-card-border-color: var(--glass-border);
+    background-color: var(--card-glass);
+}
+
+/* Glass boxes (the brands', the cards and the FAQ): half the navbar's blur,
+   so they still look see-through */
+.brand-item,
+.work-card .card,
+#contacto .card,
+.faq-item {
+    -webkit-backdrop-filter: blur(5px);
+    backdrop-filter: blur(5px);
+}
+
 /* "About me" (AboutSection.jsx): the photo on the left of the first
    paragraph, in two columns at every size. Its box is stretched to the
    paragraph's height by the row, and the photo fills it (cropped, not
@@ -553,7 +594,8 @@ body {
 }
 
 .faq-item {
-    background-color: var(--card-bg);
+    background-color: var(--card-glass);
+    border: 1px solid var(--glass-border);
     color: var(--text-color);
     border-radius: var(--bs-border-radius-xl);
 }
@@ -1063,7 +1105,7 @@ body {
 
 /* Contacto Section */
 #contacto {
-    background-color: var(--hero-bg);
+    padding-top: calc(56px + 3rem); /* under the navbar, as the other pages' margin */
 }
 
 .contact-info a {

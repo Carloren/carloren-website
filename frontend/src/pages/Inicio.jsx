@@ -33,7 +33,7 @@ function Inicio({ language, theme }) {
 
   return (
     <main id="contenido" tabIndex="-1">
-      <section id="inicio" className="hero-section">
+      <section id="inicio" className="hero-section pb-4">
         <div className="container">
           <div className="row align-items-center">
             <div className="col-lg-6">
@@ -71,7 +71,7 @@ function Inicio({ language, theme }) {
 
       </section>
 
-      <section id="important-doblajes" className="py-5">
+      <section id="important-doblajes" className="pt-3 pb-5">
         <div className="container">
           <header>
             <h2 className="text-center mb-5">{t(language, 'home.featuredWorks')}</h2>

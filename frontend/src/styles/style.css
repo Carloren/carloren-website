@@ -531,12 +531,13 @@ body {
     background-color: var(--card-glass);
 }
 
-/* Glass boxes (the brands', the cards and the FAQ): half the navbar's blur,
-   so they still look see-through */
+/* Glass boxes (the brands', the cards, the FAQ and the works' search box):
+   half the navbar's blur, so they still look see-through */
 .brand-item,
 .work-card .card,
 #contacto .card,
-.faq-item {
+.faq-item,
+.work-search .input-group {
     -webkit-backdrop-filter: blur(5px);
     backdrop-filter: blur(5px);
 }
@@ -1190,17 +1191,20 @@ footer {
     max-width: 420px;
 }
 
-/* Pill-shaped, like the buttons: the input group rounds only its outer ends */
+/* Pill-shaped, like the buttons: the input group rounds only its outer ends.
+   Glass, like the cards: no color and the thin border, with the blur on the
+   whole pill (above, with the other glass boxes), so it has its round ends */
 .work-search .input-group {
     --bs-border-radius: var(--bs-border-radius-pill);
+    border-radius: var(--bs-border-radius-pill);
 }
 
 .work-search .input-group-text,
 .work-search .form-control {
     padding: 10px 16px;
-    background-color: var(--card-bg);
+    background-color: var(--card-glass);
     color: var(--text-color);
-    border-color: var(--border-color);
+    border-color: var(--glass-border);
 }
 
 .work-search .form-control::placeholder {

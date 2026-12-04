@@ -5,6 +5,7 @@ import { Link, useLocation } from 'react-router-dom';
 import DubCard from '../components/DubCard.jsx';
 import VideoEmbed from '../components/VideoEmbed.jsx';
 import { t } from '../utils/translations.js';
+import { PROFILE } from '../data/profile.js';
 import { localePath } from '../utils/locale.js';
 import { WORKS_PATH } from '../data/categories.js';
 import { updateMetaTags, getPageMeta } from '../utils/seo.js';
@@ -32,13 +33,13 @@ function Inicio({ language, theme }) {
 
   return (
     <main id="contenido" tabIndex="-1">
-      <section id="inicio" className="hero-section">
+      <section id="inicio" className="hero-section pb-4">
         <div className="container">
           <div className="row align-items-center">
             <div className="col-lg-6">
               <header>
-                <h1 className="visually-hidden">Carlos Lorenzo - Carloren - Actor de Voz Profesional</h1>
-                <img src={CarlorenLogo} alt="Carloren Logo" className="display-1 mt-4" style={{ width: '100%', display: 'inline', filter: theme === 'light' ? 'none' : 'invert(1)', marginBottom: '-0.2em' }} />
+                <h1 className="visually-hidden">{PROFILE.name} ({PROFILE.alias}) — {t(language, 'home.subtitle')}</h1>
+                <img src={CarlorenLogo} alt={PROFILE.alias} width="1866" height="462" className="display-1 mt-4" style={{ width: '100%', height: 'auto', display: 'inline', filter: theme === 'light' ? 'none' : 'invert(1)', marginBottom: '-0.2em' }} />
                 <h2 className="display-7 fw-bold fst-italic mt-0 pt-0 mb-4">-Carlos Lorenzo-</h2>
               </header>
               <p className="lead mb-4 text-justify">
@@ -52,10 +53,10 @@ function Inicio({ language, theme }) {
             </div>
             <div className="col-lg-6  mt-4">
               <div className="hero-image">
-                <div className="hero-video rounded shadow-lg w-100">
+                <div className="hero-video rounded-4 shadow-lg w-100">
                   <VideoEmbed
                     src="https://www.youtube.com/embed/yG1fxcG-2FM"
-                    title="Demo de doblaje - Carlos Lorenzo"
+                    title={t(language, 'home.demoTitle')}
                     language={language}
                     hd
                     eager
@@ -70,7 +71,7 @@ function Inicio({ language, theme }) {
 
       </section>
 
-      <section id="important-doblajes" className="py-5">
+      <section id="important-doblajes" className="pt-3 pb-5">
         <div className="container">
           <header>
             <h2 className="text-center mb-5">{t(language, 'home.featuredWorks')}</h2>

@@ -96,7 +96,7 @@ function Doblajes({ language, category, isLanding }) {
           </header>
 
           {/* Category Navigation */}
-          <nav className="mb-4" aria-label="Categorías de trabajos">
+          <nav className="mb-4" aria-label={t(language, 'doblajes.categoriesLabel')}>
             <ul className="nav nav-pills justify-content-center">
               {CATEGORIES.map(({ key, slug }) => {
                 const isActive = key === activeCategory;
@@ -141,7 +141,7 @@ function Doblajes({ language, category, isLanding }) {
           {/* Sort Controls */}
           <div className="d-flex justify-content-center mb-5">
             <p className="me-3 align-self-center mb-0">{t(language, 'doblajes.sortBy')}</p>
-            <div className="btn-group" role="group" aria-label="Opciones de ordenamiento">
+            <div className="btn-group" role="group" aria-label={t(language, 'doblajes.sortLabel')}>
               <button
                 type="button"
                 className={`btn ${sortByImportant ? 'btn-info' : 'btn-outline-info'}`}

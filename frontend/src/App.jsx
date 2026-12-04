@@ -8,6 +8,7 @@ import Contacto from './pages/Contacto.jsx';
 import LegalPage from './pages/LegalPage.jsx';
 import NotFound from './pages/NotFound.jsx';
 import ScrollToTop from './components/ScrollToTop.jsx';
+import PagePattern from './components/PagePattern.jsx';
 import { t } from './utils/translations.js';
 import { LANGUAGES, LANGUAGE_KEY, languageFromPath, localePath, stripLanguage } from './utils/locale.js';
 import { WORKS_PATH, OLD_WORKS_PATH } from './data/categories.js';
@@ -79,6 +80,7 @@ function Site() {
 
   return (
     <div className="App">
+      <PagePattern />
       <a className="skip-link" href="#contenido" onClick={skipToContent}>
         {t(language, 'nav.skipToContent')}
       </a>

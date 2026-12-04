@@ -1,18 +1,5 @@
-import { Fragment } from 'react';
-import { Link } from 'react-router-dom';
-import { localePath } from '../utils/locale.js';
-import { aboutContent, parseRichText } from '../utils/about.js';
-
-// Text with *Title* and [link](href) markup (utils/about.js)
-function RichText({ text, language }) {
-  return parseRichText(text).map((part, i) => {
-    if (part.em) return <em key={i}>{part.text}</em>;
-    if (part.href?.startsWith('/')) return <Link key={i} to={localePath(language, part.href)}>{part.text}</Link>;
-    if (part.href?.startsWith('http')) return <a key={i} href={part.href} target="_blank" rel="noopener">{part.text}</a>;
-    if (part.href) return <a key={i} href={part.href}>{part.text}</a>; // mailto:
-    return <Fragment key={i}>{part.text}</Fragment>;
-  });
-}
+import RichText from './RichText.jsx';
+import { aboutContent } from '../utils/about.js';
 
 // Home page: bio on one side and FAQ on the other (one column on mobile). The
 // questions are native <details>: they open with the keyboard and without

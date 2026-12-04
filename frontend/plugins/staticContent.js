@@ -6,7 +6,9 @@ import { localePath, LANGUAGES } from '../src/utils/locale.js';
 import { SITE_URL, getPageMeta } from '../src/utils/seo.js';
 import { sortWorks, featuredPriority, homePriority } from '../src/utils/sortWorks.js';
 import { workCharacter } from '../src/utils/works.js';
-import { aboutContent, parseRichText, plainText } from '../src/utils/about.js';
+import { aboutContent } from '../src/utils/about.js';
+import { parseRichText, plainText, PRIVACY_PATH, LEGAL_PATH } from '../src/utils/richText.js';
+import { LEGAL_PAGES, legalContent } from '../src/utils/legal.js';
 
 // What the build writes into each page besides its <head> tags
 // (prerenderPages.js), all from the site's own data:
@@ -116,6 +118,20 @@ function mainContent(language, path) {
       `<p>${[...PROFILE.social.map(({ name, url: href }) => link(href, name)), link(PROFILE.eldoblaje, 'ElDoblaje.com')].join(' · ')}</p>`,
     ].join('');
   }
+  const legalPage = LEGAL_PAGES.find((page) => page.path === path);
+  if (legalPage) {
+    const content = legalContent(language, legalPage.key);
+    return [
+      `<h1>${escapeHtml(content.title)}</h1>`,
+      `<p>${escapeHtml(content.updated)}</p>`,
+      ...content.sections.map(({ id, title, blocks }) => [
+        `<h2 id="${escapeHtml(id)}">${escapeHtml(title)}</h2>`,
+        ...blocks.map((block) => (Array.isArray(block)
+          ? `<ul>${block.map((item) => `<li>${richHtml(language, item)}</li>`).join('')}</ul>`
+          : `<p>${richHtml(language, block)}</p>`)),
+      ].join('')),
+    ].join('');
+  }
   const category = CATEGORIES.find(({ slug }) => path === categoryPath(slug));
   if (category) {
     return [
@@ -141,7 +157,7 @@ export function pageBody(language, path) {
     '<div class="prerendered container py-5">',
     navigation(language, pagePath),
     `<main>${mainContent(language, path ?? 'not-found')}</main>`,
-    `<footer><p>© ${new Date().getFullYear()} ${escapeHtml(PROFILE.name)} (${escapeHtml(PROFILE.alias)}) · ${link(`mailto:${PROFILE.email}`, PROFILE.email)}</p></footer>`,
+    `<footer><p>© ${new Date().getFullYear()} ${escapeHtml(PROFILE.name)} (${escapeHtml(PROFILE.alias)}) · ${link(`mailto:${PROFILE.email}`, PROFILE.email)} · ${link(localePath(language, LEGAL_PATH), t(language, 'footer.legalLink'))} · ${link(localePath(language, PRIVACY_PATH), t(language, 'footer.privacyLink'))}</p></footer>`,
     '</div>',
   ].join('');
 }
@@ -259,6 +275,8 @@ export function pageJsonLd(language, path) {
       });
     } else if (category) {
       graph.push({ '@type': 'CollectionPage', ...page, mainEntity: itemList(worksOf(category.key).map((item) => workNode(language, item))) });
+    } else if (LEGAL_PAGES.some((legal) => legal.path === path)) {
+      graph.push({ '@type': 'WebPage', ...page });
     }
   }
   return { '@context': 'https://schema.org', '@graph': graph };
@@ -285,6 +303,8 @@ export function llmsTxt() {
     `- [${t(es, 'nav.doblajes')}](${url(es, WORKS_PATH)}): ${t(es, 'meta.doblajes.description')}`,
     ...CATEGORIES.map(({ key, slug }) => `- [${categoryName(es, key)}](${url(es, categoryPath(slug))}): ${t(es, `meta.doblajesCategory.${key}`)}`),
     `- [${t(es, 'nav.contacto')}](${url(es, '/contacto')}): ${t(es, 'meta.contacto.description')}`,
+    `- [${t(es, 'footer.privacyLink')}](${url(es, PRIVACY_PATH)}): ${t(es, 'meta.privacidad.description')}`,
+    `- [${t(es, 'footer.legalLink')}](${url(es, LEGAL_PATH)}): ${t(es, 'meta.avisoLegal.description')}`,
   ];
   const english = [
     `- [Home](${url('en', '/')}): ${t('en', 'meta.home.description')}`,

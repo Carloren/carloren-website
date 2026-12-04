@@ -79,7 +79,8 @@ carloren-website/
         ├── 📁 pages/              # Componentes de páginas de ruta
         │   ├── 📄 Inicio.jsx      # Página de inicio (trabajos destacados)
         │   ├── 📄 Doblajes.jsx    # Portafolio completo con filtros
-        │   └── 📄 Contacto.jsx    # Página de información de contacto
+        │   ├── 📄 Contacto.jsx    # Página de información de contacto
+        │   └── 📄 LegalPage.jsx   # Privacidad y cookies, y aviso legal
         │
         ├── 📁 data/               # Contenido del portafolio
         │   ├── 📄 doblajes.json   # Todos los trabajos de doblaje/locución
@@ -129,6 +130,8 @@ carloren-website/
 | `/proyectos` | `Doblajes.jsx` | Portafolio completo, «Proyectos» (abre la pestaña Series) |
 | `/proyectos/:categoria` | `Doblajes.jsx` | Una pestaña por categoría: `series`, `peliculas`, `documentales`, `locuciones`, `audiolibros`, `videojuegos` |
 | `/contacto` | `Contacto.jsx` | Información de contacto y formulario |
+| `/privacidad` | `LegalPage.jsx` | Privacidad y cookies (enlazada desde el pie y desde los vídeos de YouTube) |
+| `/aviso-legal` | `LegalPage.jsx` | Aviso legal: titular, propiedad intelectual y condiciones de uso, enlazado desde el pie |
 
 Cada ruta existe también en inglés bajo `/en` (`/en`, `/en/proyectos/series`…): el idioma lo marca la URL ([`frontend/src/utils/locale.js`](frontend/src/utils/locale.js)), y el menú de idioma lleva a la misma página en el otro. Si se elige inglés, se recuerda: en una visita posterior a una URL en español se abre su versión en inglés. La página de trabajos antes era `/doblajes`: esas URL (y sus categorías) redirigen a `/proyectos` con un 301 (`WORKS_PATH` y `OLD_WORKS_PATH` en `categories.js`).
 
@@ -139,7 +142,11 @@ Los buscadores y asistentes de IA (ChatGPT, Claude, Perplexity…) no ejecutan J
 - **Datos estructurados** (JSON-LD de schema.org): Carlos Lorenzo como persona, con sus perfiles (`sameAs`, también ElDoblaje.com), las preguntas frecuentes de la portada, y en cada categoría cada trabajo con su personaje y año.
 - **[`/llms.txt`](https://carlorenvoice.com/llms.txt)**: resumen del sitio para asistentes de IA, con todos los trabajos y el contacto.
 
-Los textos de «Sobre mí» y de las preguntas frecuentes de la portada están en `translations.js` (`about`, en los dos idiomas). Admiten `*Título*` (cursiva, para obras) y `[texto](/ruta o URL)` (enlace), y `{works}`, `{email}`, `{worksPath}` y `{contactPath}` se rellenan solos ([`frontend/src/utils/about.js`](frontend/src/utils/about.js)): «más de {works} trabajos» se calcula de `doblajes.json`, redondeado a la decena inferior.
+Los textos de «Sobre mí» y de las preguntas frecuentes de la portada (`about`) y los de las páginas legales (`privacy` y `legal`) están en `translations.js`, en los dos idiomas. Admiten `*Título*` (cursiva, para obras) y `[texto](/ruta o URL)` (enlace), y `{email}`, `{legalName}`, `{nif}` y las rutas (`{worksPath}`, `{contactPath}`, `{privacyPath}`, `{legalPath}`) se rellenan solos ([`frontend/src/utils/richText.js`](frontend/src/utils/richText.js)). En «Sobre mí», «más de {works} trabajos» se calcula de `doblajes.json`, redondeado a la decena inferior ([`about.js`](frontend/src/utils/about.js)).
+
+**Privacidad y cookies:** la web no usa cookies, ni analítica, ni publicidad, así que no necesita banner. Solo guarda en el navegador las preferencias que elige el visitante (`theme` al cambiar el tema y `language` al elegir inglés). Los vídeos de YouTube se cargan al pulsar reproducir, en modo de privacidad mejorada, y llevan un aviso con enlace a `/privacidad#youtube`, porque YouTube guarda datos en el navegador al reproducir. Si se añade algo que guarde datos (analítica, otro reproductor, un formulario…), hay que reflejarlo en la página de privacidad y quizá pedir consentimiento.
+
+**Aviso legal:** nombre completo, email y web del titular (el nombre completo está en [`profile.js`](frontend/src/data/profile.js)), más propiedad intelectual y condiciones de uso. No lleva NIF ni dirección: la web es informativa y no vende nada. Las páginas con `noindex` en `seo.js` quedan fuera del sitemap.
 
 El email, WhatsApp, Telegram y las redes sociales están en [`frontend/src/data/profile.js`](frontend/src/data/profile.js): de ahí los toman la página de contacto y todo lo anterior.
 
@@ -200,7 +207,7 @@ El sitio es un build estático desplegado en **Netlify**:
 - Las rutas y la página 404 las sirve el archivo `_redirects` que genera el build
 
 ### Entorno
-- **Node.js**: Versión 18+ (especificado en `netlify.toml`)
+- **Node.js**: versión 22 (especificado en `netlify.toml`)
 
 ## 🤝 Contribuyendo
 

@@ -110,7 +110,7 @@ export default function prerenderPages() {
             write(fileFor(url), meta, language, pagePath);
             rules.push(`${url}  /${fileFor(url)}  200`);
           }
-          pages.push(withUrl(meta));
+          if (!meta.noindex) pages.push(withUrl(meta)); // the sitemap lists only indexable pages
         }
       }
       // Any other URL: the app's 404 page, with a real 404 status (the English

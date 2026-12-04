@@ -2,6 +2,7 @@ import { t } from './translations.js';
 import { CATEGORIES, WORKS_PATH } from '../data/categories.js';
 import { categoryShareImage } from './shareImage.js';
 import { localePath } from './locale.js';
+import { PRIVACY_PATH, LEGAL_PATH } from './richText.js';
 
 // Title, description and URL of every page, in one place. The pages set them
 // in the browser (updateMetaTags), and the build writes them into each page's
@@ -15,7 +16,7 @@ const DEFAULT_IMAGE = { url: `${SITE_URL}/page_logo.jpg`, width: 3000, height: 3
 
 // Every page that has its own URL (and its own pre-rendered HTML), as a path
 // without language: each one also exists in English under /en (utils/locale.js).
-export const PAGE_PATHS = ['/', WORKS_PATH, ...CATEGORIES.map(({ slug }) => `${WORKS_PATH}/${slug}`), '/contacto'];
+export const PAGE_PATHS = ['/', WORKS_PATH, ...CATEGORIES.map(({ slug }) => `${WORKS_PATH}/${slug}`), '/contacto', PRIVACY_PATH, LEGAL_PATH];
 
 export function getNotFoundMeta(language) {
   return {
@@ -36,6 +37,12 @@ export function getPageMeta(language, path) {
   }
   if (path === '/contacto') {
     return { title: t(language, 'pageTitle.contacto'), description: t(language, 'meta.contacto.description'), language, path };
+  }
+  if (path === PRIVACY_PATH) {
+    return { title: t(language, 'pageTitle.privacidad'), description: t(language, 'meta.privacidad.description'), language, path };
+  }
+  if (path === LEGAL_PATH) {
+    return { title: t(language, 'pageTitle.avisoLegal'), description: t(language, 'meta.avisoLegal.description'), language, path };
   }
   const category = CATEGORIES.find(({ slug }) => path === `${WORKS_PATH}/${slug}`);
   if (category) {

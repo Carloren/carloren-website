@@ -1,6 +1,9 @@
 // Bootstrap's modal plugin: makes data-bs-toggle="modal" open the PASAVE dialog
 import 'bootstrap/js/dist/modal';
+import { Link } from 'react-router-dom';
 import { t } from '../utils/translations.js';
+import { localePath } from '../utils/locale.js';
+import { PRIVACY_PATH, LEGAL_PATH } from '../utils/richText.js';
 
 function Footer({ language, theme }) {
   return (
@@ -17,6 +20,10 @@ function Footer({ language, theme }) {
             >
               {t(language, 'footer.PASAVELink')}
             </button>
+            {' · '}
+            <Link className="link-info" to={localePath(language, LEGAL_PATH)}>{t(language, 'footer.legalLink')}</Link>
+            {' · '}
+            <Link className="link-info" to={localePath(language, PRIVACY_PATH)}>{t(language, 'footer.privacyLink')}</Link>
           </p>
         </div>
       </footer>

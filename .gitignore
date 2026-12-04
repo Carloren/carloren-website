@@ -21,3 +21,7 @@ logs/
 
 # Notas locales de Claude (contienen claves)
 CLAUDE.md
+
+# Variables de entorno locales de Vite
+.env.local
+.env.*.local

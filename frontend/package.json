@@ -17,6 +17,7 @@
     "react-router-dom": "^7.9.3"
   },
   "devDependencies": {
+    "@fullhuman/postcss-purgecss": "^9.1.0",
     "@vitejs/plugin-react": "^6.3.1",
     "baseline-browser-mapping": "^2.9.17",
     "vite": "^8.4.1"

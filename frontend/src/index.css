@@ -2,8 +2,11 @@
    SVG (components/Icon.jsx) */
 @import 'bootstrap/dist/css/bootstrap.min.css';
 
-/* Import custom styles */
+/* Import custom styles (all of them stay: the build only trims Bootstrap's,
+   see vite.config.js) */
+/* purgecss start ignore */
 @import './styles/style.css';
+/* purgecss end ignore */
 
 body {
   margin: 0;

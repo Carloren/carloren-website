@@ -2,6 +2,7 @@ import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import purgeCSS from '@fullhuman/postcss-purgecss'
 import prerenderPages from './plugins/prerenderPages.js'
+import validateWorks from './plugins/validateWorks.js'
 
 // Only in the build: drops the Bootstrap rules whose classes appear nowhere in
 // the site's code (index.css keeps style.css out of it). It reads the classes
@@ -20,9 +21,10 @@ const purgeBootstrap = purgeCSS({
 })
 
 export default defineConfig(({ command }) => ({
+  // validateWorks: stops the build if doblajes.json has a mistake.
   // prerenderPages: each page's own <head> in its HTML (per language), Netlify's
   // _redirects and sitemap.xml
-  plugins: [react(), prerenderPages()],
+  plugins: [validateWorks(), react(), prerenderPages()],
   css: {
     postcss: { plugins: command === 'build' ? [purgeBootstrap] : [] },
   },

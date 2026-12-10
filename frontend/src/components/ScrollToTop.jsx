@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { t } from '../utils/translations.js';
+import Icon from './Icon.jsx';
 
 function ScrollToTop({ language }) {
   const [isVisible, setIsVisible] = useState(false);
@@ -40,7 +41,7 @@ function ScrollToTop({ language }) {
           style={footerShown ? { bottom: 30 + footerShown } : undefined}
           aria-label={t(language, 'scroll.toTop')}
         >
-          <i className="bi bi-arrow-up"></i>
+          <Icon name="arrow-up" />
         </button>
       )}
     </>

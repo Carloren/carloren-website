@@ -12,6 +12,7 @@ import { updateMetaTags, getPageMeta } from '../utils/seo.js';
 import { sortWorks, homePriority } from '../utils/sortWorks.js';
 import CarlorenLogo from '../assets/images/CarlorenLogo.svg';
 import doblajesData from '../data/doblajes.json';
+import Icon from '../components/Icon.jsx';
 
 // Featured works: media priority (video > image > none), then date (year > month > id)
 const importantDoblajesData = sortWorks(doblajesData.filter(item => item.important === 1), homePriority);
@@ -80,7 +81,7 @@ function Inicio({ language, theme }) {
             {importantDoblajes.length === 0 && (
               <div className="col-12">
                 <div className="empty-state">
-                  <i className="bi bi-inbox" aria-hidden="true"></i>
+                  <Icon name="inbox" />
                   <p>{t(language, 'common.noFeatured')}</p>
                 </div>
               </div>

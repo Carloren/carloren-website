@@ -1,9 +1,12 @@
-/* Bootstrap and its icons from npm (bundled with the site, no CDN) */
+/* Bootstrap from npm (bundled with the site, no CDN); its icons are inline
+   SVG (components/Icon.jsx) */
 @import 'bootstrap/dist/css/bootstrap.min.css';
-@import 'bootstrap-icons/font/bootstrap-icons.min.css';
 
-/* Import custom styles */
+/* Import custom styles (all of them stay: the build only trims Bootstrap's,
+   see vite.config.js) */
+/* purgecss start ignore */
 @import './styles/style.css';
+/* purgecss end ignore */
 
 body {
   margin: 0;

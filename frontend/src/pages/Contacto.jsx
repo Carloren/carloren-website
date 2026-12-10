@@ -3,6 +3,7 @@ import { t } from '../utils/translations.js';
 import { updateMetaTags, getPageMeta } from '../utils/seo.js';
 import { PROFILE } from '../data/profile.js';
 import { fillText } from '../utils/richText.js';
+import Icon from '../components/Icon.jsx';
 
 function Contacto({ language }) {
   // Set document title and per-page meta tags
@@ -29,24 +30,24 @@ function Contacto({ language }) {
                   </p>
                   <address className="contact-info">
                     <div className="mb-3">
-                      <i className="bi bi-envelope-fill me-2" aria-hidden="true"></i>
+                      <Icon name="envelope-fill" className="me-2" />
                       <a href={`mailto:${PROFILE.email}`} target="_blank" rel="noopener">{PROFILE.email}</a>
                     </div>
                     <div className="mb-3">
-                      <i className="bi bi-telephone-fill me-2" aria-hidden="true"></i>
-                      <a className='bi bi-whatsapp text-success' href={PROFILE.whatsapp} target="_blank" rel="noopener" aria-label={t(language, 'contact.whatsappLabel')}> WhatsApp</a>
+                      <Icon name="telephone-fill" className="me-2" />
+                      <a className='text-success' href={PROFILE.whatsapp} target="_blank" rel="noopener" aria-label={t(language, 'contact.whatsappLabel')}><Icon name="whatsapp" /> WhatsApp</a>
                       <span className='mx-2'>|</span>
-                      <a className='bi bi-telegram text-info' href={PROFILE.telegram} target="_blank" rel="noopener" aria-label={t(language, 'contact.telegramLabel')}> Telegram </a>
+                      <a className='text-info' href={PROFILE.telegram} target="_blank" rel="noopener" aria-label={t(language, 'contact.telegramLabel')}><Icon name="telegram" /> Telegram </a>
                     </div>
                     <div className="mb-3">
-                      <i className="bi bi-geo-alt-fill me-2" aria-hidden="true"></i>
+                      <Icon name="geo-alt-fill" className="me-2" />
                       <span>{t(language, 'contact.location')}</span>
                     </div>
                   </address>
                   <div className="social-links mt-4" role="group" aria-label={t(language, 'contact.socialLabel')}>
                     {PROFILE.social.map(({ name, icon, url }, i) => (
                       <a key={name} href={url} className={`btn btn-outline-info${i < PROFILE.social.length - 1 ? ' me-2' : ''}`} target="_blank" rel="noopener" aria-label={fillText(t(language, 'contact.socialProfile'), { name: PROFILE.name, network: name })}>
-                        <i className={`bi ${icon}`} aria-hidden="true"></i>
+                        <Icon name={icon} />
                       </a>
                     ))}
                   </div>

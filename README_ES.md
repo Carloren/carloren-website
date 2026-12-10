@@ -173,10 +173,11 @@ No hay base de datos ni API que actualizar. Edita [`frontend/src/data/doblajes.j
 - `id`: el siguiente número libre (el `id` más alto actual + 1).
 - `month` (opcional, 1–12): no se muestra; solo sirve para ordenar dentro del mismo año. El orden es año → mes → `id` (de más reciente a más antiguo), y los trabajos sin mes van detrás de los que lo tienen.
 - `category`: debe coincidir exactamente con una de `Series`, `Películas`, `Documentales`, `Locuciones`, `Audiolibros`, `Videojuegos`.
-- `image` / `video`: sube el archivo a Cloudinary (o enlaza un embed de YouTube) y pega aquí la URL resultante. `video` tiene prioridad visual sobre `image` cuando ambos están presentes.
+- `image` / `video`: sube el archivo a Cloudinary (o enlaza un embed de YouTube) y pega aquí la URL resultante. `video` tiene prioridad visual sobre `image` cuando ambos están presentes. Sube la imagen en su tamaño original: la web pide a Cloudinary copias del ancho de cada tarjeta (`frontend/src/utils/images.js`).
 - Audio o vídeo propio: si `video` es un archivo de Cloudinary (`https://res.cloudinary.com/.../video/upload/....mp4` o `.mp3`), se reproduce con el reproductor de la web (un clic, pausa real, ±10 s, vertical entero). Súbelo con `node scripts/cloudinary.mjs upload <archivo|url> --type video` (el audio también se sube como `video`). El audio se sirve con el volumen normalizado y en el mejor formato para cada navegador.
 - `poster` (opcional): imagen de portada del vídeo o audio; si no hay, se usa `image` (en los audiolibros, su banner). Para usar un fotograma del propio vídeo de Cloudinary: `https://res.cloudinary.com/<cloud>/video/upload/so_10,h_480,c_limit,q_auto,f_auto/<public_id>.jpg` (`so_10` = segundo 10).
 - `important`: `1` si quieres que aparezca en la home, `0` si no.
+- Comprobación: `npm run build` (y `npm run dev`, en la terminal y sobre la página) revisa el archivo y, si algo está mal (falta un campo o hay uno mal escrito, `id` repetido, categoría o mes no válidos, imagen local que no existe, vídeo de YouTube que no está en formato `https://www.youtube.com/embed/<id>`…), el build se para y dice qué ficha corregir (`frontend/plugins/validateWorks.js`).
 
 Haz commit y push — Netlify reconstruye automáticamente.
 

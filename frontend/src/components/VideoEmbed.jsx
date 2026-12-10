@@ -129,7 +129,7 @@ function EmbedFacade({ src, title, poster, language, hd = false, eager = false, 
         src={posterSrc}
         alt=""
         loading={eager ? 'eager' : 'lazy'}
-        fetchpriority={eager ? 'high' : undefined}
+        fetchPriority={eager ? 'high' : undefined}
         onLoad={handlePosterLoad}
         onError={() => posterSrc !== info.poster && setPosterSrc(info.poster)}
       />

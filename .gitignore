@@ -25,3 +25,6 @@ CLAUDE.md
 # Variables de entorno locales de Vite
 .env.local
 .env.*.local
+
+# Copias de los logos originales antes de retocarlos (no se suben)
+frontend/src/assets/logos/bak/

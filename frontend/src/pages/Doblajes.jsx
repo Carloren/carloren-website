@@ -10,6 +10,7 @@ import doblajesData from '../data/doblajes.json';
 import { CATEGORIES, WORKS_PATH } from '../data/categories.js';
 import { localePath } from '../utils/locale.js';
 import { PROFILE } from '../data/profile.js';
+import Icon from '../components/Icon.jsx';
 
 // Each category tab has its own URL (/proyectos/<slug>, data/categories.js);
 // /proyectos shows the first one.
@@ -119,7 +120,7 @@ function Doblajes({ language, category, isLanding }) {
           <div className="work-search mx-auto mb-3" role="search">
             <label htmlFor="work-search" className="visually-hidden">{t(language, 'doblajes.search.label')}</label>
             <div className="input-group">
-              <span className="input-group-text"><i className="bi bi-search" aria-hidden="true"></i></span>
+              <span className="input-group-text"><Icon name="search" /></span>
               <input
                 id="work-search"
                 type="search"
@@ -166,7 +167,7 @@ function Doblajes({ language, category, isLanding }) {
             {works.length === 0 && (
               <div className="col-12">
                 <div className="empty-state">
-                  <i className="bi bi-inbox" aria-hidden="true"></i>
+                  <Icon name="inbox" />
                   <p>{t(language, searching ? 'doblajes.search.none' : 'common.noResults')}</p>
                 </div>
               </div>

@@ -1,5 +1,16 @@
 [
   {
+    "id": 178,
+    "title": "Duskfade",
+    "year": 2026,
+    "month": 12,
+    "category": "Videojuegos",
+    "image": "https://res.cloudinary.com/db3hkkeai/image/upload/v1796916066/Duskfade.jpg",
+    "video": "https://www.youtube.com/embed/IvZFNyNpo5A",
+    "mainCharacter": "Zirian (Stefan Ashton Frank)",
+    "important": 1
+  },
+  {
     "id": 177,
     "title": "Viña Albali",
     "year": 2026,

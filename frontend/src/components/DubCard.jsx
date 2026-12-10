@@ -1,6 +1,7 @@
 import { t } from '../utils/translations.js';
 import VideoEmbed from './VideoEmbed.jsx';
 import { workCharacter } from '../utils/works.js';
+import { cardImage } from '../utils/images.js';
 
 function DubCard({ item, language }) {
   return (
@@ -20,7 +21,7 @@ function DubCard({ item, language }) {
           <div className={item.category === "Locuciones" ? "card-img-top card-img-top-brand" : "card-img-top"}>
             <img
               className="card-image"
-              src={item.image}
+              {...cardImage(item.image)}
               alt={`${item.title} - ${item.mainCharacter || t(language, 'card.defaultCharacter')}`}
               loading="lazy"
             />

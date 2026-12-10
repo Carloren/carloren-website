@@ -4,6 +4,7 @@ import PlayIcon from './PlayIcon.jsx';
 import { t } from '../utils/translations.js';
 import { registerPlayer, pauseOtherPlayers } from '../utils/videoPlayers.js';
 import { isAudioFile, audioDeliveryUrl, formatTime } from '../utils/media.js';
+import { cardImage } from '../utils/images.js';
 
 // Our own audio/video player for files hosted on Cloudinary, styled after
 // Cloudinary's dark player skin: translucent bottom bar with a thin progress
@@ -230,6 +231,7 @@ function MediaPlayer({ src, title, poster, language, eager = false, logoPoster =
   const silent = muted || volume === 0;
   const volumeIcon = silent ? 'bi-volume-mute-fill' : volume < 0.5 ? 'bi-volume-down-fill' : 'bi-volume-up-fill';
   const loading = eager ? 'eager' : 'lazy';
+  const posterImage = cardImage(poster);
 
   const classes = ['media-player'];
   if (logoPoster) classes.push('media-player-logo');
@@ -243,9 +245,9 @@ function MediaPlayer({ src, title, poster, language, eager = false, logoPoster =
       onPointerLeave={started ? onPointerLeave : undefined}
       onKeyDown={onKeyDown}
     >
-      {poster && !logoPoster && <img className="media-player-backdrop" src={poster} alt="" loading={loading} />}
+      {poster && !logoPoster && <img className="media-player-backdrop" {...posterImage} alt="" loading={loading} />}
       {poster && (isAudio || !hasFrames) && (
-        <img className="media-player-poster" src={poster} alt="" loading={loading} />
+        <img className="media-player-poster" {...posterImage} alt="" loading={loading} />
       )}
 
       {isAudio ? (

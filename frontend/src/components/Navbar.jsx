@@ -10,6 +10,7 @@ import { ABOUT_ID } from '../utils/about.js';
 import TitleLogo from '../assets/images/TitleLogo.svg';
 import flagEs from '../assets/flags/es.svg';
 import flagEn from '../assets/flags/en.svg';
+import Icon from './Icon.jsx';
 
 function Navbar({ theme, toggleTheme, language, changeLanguage }) {
   const location = useLocation();
@@ -215,7 +216,7 @@ function Navbar({ theme, toggleTheme, language, changeLanguage }) {
                 onClick={toggleTheme}
                 aria-label={t(language, theme === 'dark' ? 'nav.lightTheme' : 'nav.darkTheme')}
               >
-                <i className={`bi ${theme === 'dark' ? 'bi-moon-fill' : 'bi-sun-fill'}`} aria-hidden="true"></i>
+                <Icon name={theme === 'dark' ? 'moon-fill' : 'sun-fill'} />
               </button>
             </li>
           </ul>

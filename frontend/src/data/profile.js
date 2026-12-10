@@ -11,8 +11,8 @@ export const PROFILE = {
   telegram: 'https://t.me/carloren',
   eldoblaje: 'https://www.eldoblaje.com/datos/FichaActorDoblaje.asp?id=180068&Orden=A',
   social: [
-    { name: 'X', icon: 'bi-twitter', url: 'https://x.com/Carloren96' },
-    { name: 'Instagram', icon: 'bi-instagram', url: 'https://www.instagram.com/carloren96/' },
-    { name: 'LinkedIn', icon: 'bi-linkedin', url: 'https://www.linkedin.com/in/carloren/' },
+    { name: 'X', icon: 'twitter', url: 'https://x.com/Carloren96' },
+    { name: 'Instagram', icon: 'instagram', url: 'https://www.instagram.com/carloren96/' },
+    { name: 'LinkedIn', icon: 'linkedin', url: 'https://www.linkedin.com/in/carloren/' },
   ],
 };

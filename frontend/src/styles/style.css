@@ -631,6 +631,13 @@ body {
     display: none;
 }
 
+/* Icons (components/Icon.jsx): inline SVG of 1em, aligned like the
+   Bootstrap Icons font they replace */
+.bi {
+    display: inline-block;
+    vertical-align: -0.125em;
+}
+
 .faq-item summary .bi {
     flex-shrink: 0;
     transition: transform 0.2s ease;
@@ -1263,10 +1270,11 @@ footer {
     color: var(--text-color);
 }
 
-.empty-state i {
+.empty-state .bi {
+    display: block;
+    margin: 1rem auto;
     font-size: 4rem;
     color: var(--border-color);
-    margin-bottom: 1rem;
 }
 
 /* Smooth Scrolling */
@@ -1300,8 +1308,4 @@ section {
 .scroll-to-top:hover {
     transform: translateY(-5px);
     box-shadow: 0 6px 12px rgba(0, 0, 0, 0.4);
-}
-
-.scroll-to-top i {
-    line-height: 1;
 }

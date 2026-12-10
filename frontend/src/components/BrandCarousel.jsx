@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { t } from '../utils/translations.js';
+import Icon from './Icon.jsx';
 
 // Dynamically import all logo images
 const logoModules = import.meta.glob('../assets/logos/*', { eager: true });
@@ -225,7 +226,7 @@ function BrandCarousel({ language }) {
             onFocus={onFocus}
             onBlur={onBlur}
         >
-            <button type="button" className="carousel-btn" onClick={() => moveBy(STEP)} aria-label={t(language, 'carousel.previous')}><i className="bi bi-chevron-left" aria-hidden="true"></i></button>
+            <button type="button" className="carousel-btn" onClick={() => moveBy(STEP)} aria-label={t(language, 'carousel.previous')}><Icon name="chevron-left" /></button>
             <div
                 className="brand-carousel-track"
                 onPointerDown={onDragStart}
@@ -242,7 +243,7 @@ function BrandCarousel({ language }) {
                     )))}
                 </div>
             </div>
-            <button type="button" className="carousel-btn" onClick={() => moveBy(-STEP)} aria-label={t(language, 'carousel.next')}><i className="bi bi-chevron-right" aria-hidden="true"></i></button>
+            <button type="button" className="carousel-btn" onClick={() => moveBy(-STEP)} aria-label={t(language, 'carousel.next')}><Icon name="chevron-right" /></button>
         </div>
     );
 }

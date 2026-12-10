@@ -5,6 +5,7 @@ import { t } from '../utils/translations.js';
 import { registerPlayer, pauseOtherPlayers } from '../utils/videoPlayers.js';
 import { isAudioFile, audioDeliveryUrl, formatTime } from '../utils/media.js';
 import { cardImage } from '../utils/images.js';
+import Icon from './Icon.jsx';
 
 // Our own audio/video player for files hosted on Cloudinary, styled after
 // Cloudinary's dark player skin: translucent bottom bar with a thin progress
@@ -229,7 +230,7 @@ function MediaPlayer({ src, title, poster, language, eager = false, logoPoster =
   const percent = (value) => (duration ? Math.min((value / duration) * 100, 100) : 0);
   const barHidden = !paused && !controlsShown && !seeking;
   const silent = muted || volume === 0;
-  const volumeIcon = silent ? 'bi-volume-mute-fill' : volume < 0.5 ? 'bi-volume-down-fill' : 'bi-volume-up-fill';
+  const volumeIcon = silent ? 'volume-mute-fill' : volume < 0.5 ? 'volume-down-fill' : 'volume-up-fill';
   const loading = eager ? 'eager' : 'lazy';
   const posterImage = cardImage(poster);
 
@@ -300,19 +301,19 @@ function MediaPlayer({ src, title, poster, language, eager = false, logoPoster =
           </div>
 
           <button ref={playButtonRef} type="button" className="media-btn" onClick={togglePlay} aria-label={paused ? tr('play') : tr('pause')}>
-            <i className={`bi ${paused ? 'bi-play-fill' : 'bi-pause-fill'}`} aria-hidden="true"></i>
+            <Icon name={paused ? 'play-fill' : 'pause-fill'} />
           </button>
           <button type="button" className="media-btn media-skip" onClick={() => skip(-SKIP)} aria-label={tr('back10')}>
-            <i className="bi bi-arrow-counterclockwise" aria-hidden="true"></i>
+            <Icon name="arrow-counterclockwise" />
             <span aria-hidden="true">{SKIP}</span>
           </button>
           <button type="button" className="media-btn media-skip" onClick={() => skip(SKIP)} aria-label={tr('forward10')}>
-            <i className="bi bi-arrow-clockwise" aria-hidden="true"></i>
+            <Icon name="arrow-clockwise" />
             <span aria-hidden="true">{SKIP}</span>
           </button>
           <div className="media-volume">
             <button type="button" className="media-btn" onClick={toggleMute} aria-label={silent ? tr('unmute') : tr('mute')}>
-              <i className={`bi ${volumeIcon}`} aria-hidden="true"></i>
+              <Icon name={volumeIcon} />
             </button>
             <input
               type="range"
@@ -337,7 +338,7 @@ function MediaPlayer({ src, title, poster, language, eager = false, logoPoster =
               onClick={toggleFullscreen}
               aria-label={fullscreen ? tr('exitFullscreen') : tr('fullscreen')}
             >
-              <i className={`bi ${fullscreen ? 'bi-fullscreen-exit' : 'bi-fullscreen'}`} aria-hidden="true"></i>
+              <Icon name={fullscreen ? 'fullscreen-exit' : 'fullscreen'} />
             </button>
           )}
         </div>

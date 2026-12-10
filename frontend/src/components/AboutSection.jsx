@@ -1,5 +1,6 @@
 import RichText from './RichText.jsx';
 import { aboutContent, ABOUT_ID, ABOUT_PHOTO } from '../utils/about.js';
+import Icon from './Icon.jsx';
 
 // Home page: bio on one side and FAQ on the other (one column on mobile), with
 // the photo beside the bio's first paragraph. The questions are native
@@ -40,7 +41,7 @@ function AboutSection({ language }) {
                 <details key={question} className="faq-item">
                   <summary>
                     {question}
-                    <i className="bi bi-chevron-down" aria-hidden="true"></i>
+                    <Icon name="chevron-down" />
                   </summary>
                   <p className="faq-answer"><RichText text={answer} language={language} /></p>
                 </details>

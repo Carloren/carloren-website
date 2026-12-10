@@ -5,17 +5,14 @@
     --card-bg: #ffffff;
     --navbar-bg: #f8f9fa;
     --border-color: #dee2e6;
-    /* The home page's shaded band (the hero): see-through, so the background
-       pattern shows on it; over the page's color it's #f8f9fa */
-    --hero-bg: rgba(33, 37, 41, 0.03);
     /* The background pattern's symbols (PagePattern.jsx) */
     --pattern-color: rgba(0, 0, 0, 0.05);
-    /* Glass: what's under it blurred and a thin border. The navbar: its
-       color at 45% and 10px; the brands' boxes, the cards and the FAQ: no
-       color (in both themes), only the blur, 5px */
+    /* Glass: what's under it blurred and a thin border. The navbar and the
+       footer: a color at 45% (in the dark theme, the page's at 31%) and 10px;
+       the home page's banner, the cards and the FAQ: no color (in both
+       themes), only the blur, 5px */
     --navbar-glass: rgba(248, 249, 250, 0.45); /* --navbar-bg, #f8f9fa */
     --navbar-glass-open: rgba(248, 249, 250, 0.85);
-    --carousel-glass: transparent;
     --card-glass: transparent;
     --glass-border: rgba(0, 0, 0, 0.06);
     /* The site's cyan (Bootstrap's info) in everything cyan: links, buttons,
@@ -85,15 +82,14 @@
 }
 
 [data-theme="dark"] {
-    --bg-color: #212529;
+    --bg-color: #152529;
     --text-color: #f8f9fa;
     --card-bg: #343a40;
     --navbar-bg: #343a40;
     --border-color: #495057;
-    --hero-bg: rgba(0, 0, 0, 0.2); /* #1a1d20 over the page */
     --pattern-color: rgba(255, 255, 255, 0.05);
-    --navbar-glass: rgba(52, 58, 64, 0.45); /* #343a40 at 45% */
-    --navbar-glass-open: rgba(52, 58, 64, 0.85);
+    --navbar-glass: #15252950; /* the page's color at 31% */
+    --navbar-glass-open: #15252950;
     --glass-border: rgba(255, 255, 255, 0.08);
 }
 
@@ -136,7 +132,8 @@ body {
 }
 
 /* Navbar */
-/* Glass: what passes under the navbar shows through, blurred */
+/* Glass: what passes under the navbar shows through, blurred (the footer
+   too, below) */
 .navbar {
     background-color: var(--navbar-glass) !important;
     -webkit-backdrop-filter: blur(10px);
@@ -263,11 +260,13 @@ body {
 }
 
 /* Hero Section */
-/* The shaded band: from the top of the page, so the navbar's glass shows
-   it, and its bottom edge fades out over 20px (Inicio.jsx gives it pb-4, so
-   the fade ends between it and the featured works) */
+/* The home page's banner, down to the brands: glass like the cards (the blur
+   with the other glass boxes, below), from the top of the page, under the
+   navbar's glass. Its bottom border lies between the brands and the featured
+   works (Inicio.jsx: pb-4 here, pt-3 there). */
 .hero-section {
-    background: linear-gradient(to bottom, var(--hero-bg) calc(100% - 20px), transparent);
+    background-color: var(--card-glass);
+    border-bottom: 1px solid var(--glass-border);
     padding-top: 70px;
 }
 
@@ -359,10 +358,7 @@ body {
     height: auto;
     user-select: none;
     pointer-events: auto;
-    background: var(--carousel-glass);
-    border: 1px solid var(--glass-border);
-    border-radius: var(--bs-border-radius-xl);
-    box-shadow: 0 1px 8px rgba(0, 0, 0, 0.06);
+    /* No box: the logos lie on the banner's glass */
     padding: 0.5rem 1rem;
     box-sizing: border-box;
 }
@@ -531,9 +527,9 @@ body {
     background-color: var(--card-glass);
 }
 
-/* Glass boxes (the brands', the cards, the FAQ and the works' search box):
-   half the navbar's blur, so they still look see-through */
-.brand-item,
+/* Glass boxes (the home page's banner, the cards, the FAQ and the works'
+   search box): half the navbar's blur, so they still look see-through */
+.hero-section,
 .work-card .card,
 #contacto .card,
 .faq-item,
@@ -1118,10 +1114,12 @@ body {
     text-decoration: underline;
 }
 
-/* Footer */
+/* Footer: the navbar's glass */
 footer {
-    background-color: var(--navbar-bg);
-    border-top: 1px solid var(--border-color);
+    background-color: var(--navbar-glass);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    border-top: 1px solid var(--glass-border);
     margin-top: auto;
 }
 

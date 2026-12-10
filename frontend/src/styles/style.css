@@ -14,6 +14,8 @@
     --navbar-glass: rgba(248, 249, 250, 0.45); /* --navbar-bg, #f8f9fa */
     --navbar-glass-open: rgba(248, 249, 250, 0.85);
     --card-glass: transparent;
+    /* The PASAVE clause's window: like the navbar, a little less see-through */
+    --modal-glass: rgba(248, 249, 250, 0.46); /* #f8f9fa at 46% */
     --glass-border: rgba(0, 0, 0, 0.06);
     /* The site's cyan (Bootstrap's info) in everything cyan: links, buttons,
        tabs, badges, icons, glows and focus rings; darker in the light theme
@@ -90,6 +92,7 @@
     --pattern-color: rgba(255, 255, 255, 0.05);
     --navbar-glass: #15252950; /* the page's color at 31% */
     --navbar-glass-open: #15252950;
+    --modal-glass: #15252975; /* the page's color at 46% */
     --glass-border: rgba(255, 255, 255, 0.08);
 }
 
@@ -198,6 +201,13 @@ body {
 
 .modal {
     --bs-modal-border-radius: var(--bs-border-radius-xl);
+}
+
+/* The PASAVE clause's window (Footer.jsx): glass (the blur with the other
+   glass boxes). Over its bg-dark / bg-light, hence the !important. */
+#pasaveModal .modal-content {
+    background-color: var(--modal-glass) !important;
+    border: 1px solid var(--glass-border);
 }
 
 .dropdown-item {
@@ -456,8 +466,10 @@ body {
     --carousel-logo-filter: invert(1);
 }
 
-/* Coloured logo with a dark wordmark: invert the lightness but keep the hues */
-[data-theme="dark"] .invertible-hue {
+/* Coloured logo with a dark wordmark: invert the lightness but keep the hues
+   (BrandCarousel.jsx); with a white wordmark, the same in the light theme */
+[data-theme="dark"] .invertible-hue,
+[data-theme="light"] .invertible-hue-light {
     filter: invert(1) hue-rotate(180deg);
 }
 
@@ -527,13 +539,15 @@ body {
     background-color: var(--card-glass);
 }
 
-/* Glass boxes (the home page's banner, the cards, the FAQ and the works'
-   search box): half the navbar's blur, so they still look see-through */
+/* Glass boxes (the home page's banner, the cards, the FAQ, the works' search
+   box and the PASAVE window): half the navbar's blur, so they still look
+   see-through */
 .hero-section,
 .work-card .card,
 #contacto .card,
 .faq-item,
-.work-search .input-group {
+.work-search .input-group,
+#pasaveModal .modal-content {
     -webkit-backdrop-filter: blur(5px);
     backdrop-filter: blur(5px);
 }

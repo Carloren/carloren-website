@@ -27,12 +27,12 @@ const brands = [
     { name: 'Mercadona', img: getImagePath('Mercadona.svg'), invertible: false, wide: true },
     { name: 'Unión Europea', img: getImagePath('union-europea.svg'), invertible: false, wide: true },
     { name: 'Ministerio de Hacienda', img: getImagePath('ministerio-hacienda.svg'), invertible: false, wide: true },
-    { name: 'Junta de Andalucía', img: getImagePath('junta-andalucia.svg'), invertible: false, wide: false },
+    { name: 'Junta de Andalucía', img: getImagePath('junta-andalucia.svg'), invertible: 'hue', wide: false },
     { name: 'Movistar Plus', img: getImagePath('movistar-plus.svg'), invertible: true, wide: false },
     { name: 'SkyShowtime', img: getImagePath('sky.svg'), invertible: true, wide: false },
     { name: 'AMC+', img: getImagePath('amc.svg'), invertible: true, wide: false },
-    { name: 'ACORN TV', img: getImagePath('acorn-tv.png'), invertible: false, wide: true },
-    { name: 'Animebox', img: getImagePath('animebox.png'), invertible: false, wide: false },
+    { name: 'ACORN TV', img: getImagePath('acorn-tv.png'), invertible: 'hue-light', wide: true },
+    { name: 'Animebox', img: getImagePath('animebox.png'), invertible: 'hue-light', wide: false },
     { name: 'Antena 3', img: getImagePath('antena3.svg'), invertible: false, wide: false },
     { name: 'Nova', img: getImagePath('Nova.svg'), invertible: false, wide: false },
     { name: 'Nickelodeon', img: getImagePath('Nickelodeon.svg'), invertible: false, wide: true },
@@ -44,18 +44,17 @@ const brands = [
     { name: 'DMAX', img: getImagePath('dmax.svg'), invertible: true, wide: false },
     { name: 'Discovery+', img: getImagePath('discovery-plus.png'), invertible: false, wide: true },
     { name: 'Beon Entertainment', img: getImagePath('beon-entertainment.svg'), invertible: false, wide: false },
-    { name: 'SIMA', img: getImagePath('sima.svg'), invertible: false, wide: false },
+    { name: 'SIMA', img: getImagePath('sima.svg'), invertible: 'hue-light', wide: false },
     { name: 'Lodgerin', img: getImagePath('lodgerin.png'), invertible: false, wide: true },
     { name: 'Everak', img: getImagePath('everak.png'), invertible: false, wide: true },
-    { name: 'Bookavivo', img: getImagePath('bookavivo.png'), invertible: false, wide: true },
+    { name: 'Bookavivo', img: getImagePath('bookavivo.png'), invertible: 'hue-light', wide: true },
     { name: 'MTV', img: getImagePath('MTV.svg'), invertible: false, wide: false },
     { name: 'Bechtle', img: getImagePath('bechtle.svg'), invertible: false, wide: true },
     { name: 'Bliss', img: getImagePath('bliss.png'), invertible: true, wide: true },
-    { name: 'Desalia', img: getImagePath('desalia.png'), invertible: false, wide: true },
+    { name: 'Desalia', img: getImagePath('desalia.png'), invertible: 'hue-light', wide: true },
     { name: 'Farma Leaders Talento', img: getImagePath('farma-leaders-talento.png'), invertible: false, wide: true },
     { name: 'Cervezas Alhambra', img: getImagePath('alhambra.svg'), invertible: true, wide: true },
     { name: 'Viña Albali', img: getImagePath('vina-albali.svg'), invertible: true, wide: true },
-    // 'hue': invert in dark mode but keep the colors (Ring's blue dot)
     { name: 'Ring', img: getImagePath('ring.svg'), invertible: 'hue', wide: true },
     { name: 'ONCE', img: getImagePath('once.svg'), invertible: false, wide: true },
 ];
@@ -73,8 +72,14 @@ const FLING_MS = 325; // how long a swipe keeps gliding after letting go
 
 const easeOut = (progress) => 1 - (1 - progress) ** 3;
 const prefersReducedMotion = () => window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-const logoClass = (brand) =>
-    `brand-logo${brand.invertible === 'hue' ? ' invertible-hue' : brand.invertible ? ' invertible' : ''}`;
+// invertible: true, inverted in the dark theme (black logos); 'hue', the same
+// but keeping the colors (Ring's blue dot, the Junta's greens); 'hue-light',
+// logos in white with colors, inverted in the light theme keeping the colors.
+// Not with white that must stay white (Betis' stripes, Canal Cocina's egg).
+const logoClass = (brand) => `brand-logo${
+    brand.invertible === 'hue-light' ? ' invertible-hue-light'
+        : brand.invertible === 'hue' ? ' invertible-hue'
+            : brand.invertible ? ' invertible' : ''}`;
 
 function BrandCarousel({ language }) {
     const rootRef = useRef(null);

@@ -1,5 +1,5 @@
-import { Fragment, useState, useEffect } from 'react';
-import { BrowserRouter as Router, Routes, Route, Navigate, useLocation, useNavigate } from 'react-router-dom';
+import { Fragment, useState, useEffect, useLayoutEffect, useRef } from 'react';
+import { BrowserRouter as Router, Routes, Route, Navigate, useLocation, useNavigate, useNavigationType } from 'react-router-dom';
 import Navbar from './components/Navbar.jsx';
 import Footer from './components/Footer.jsx';
 import Inicio from './pages/Inicio.jsx';
@@ -30,6 +30,30 @@ function OldWorksRedirect() {
   return <Navigate to={path + search} replace />;
 }
 
+// The page a URL shows, whatever its language and works category
+const pageOf = (pathname) => {
+  const path = stripLanguage(pathname);
+  return path === WORKS_PATH || path.startsWith(`${WORKS_PATH}/`) ? WORKS_PATH : path;
+};
+
+// Going to another page opens it at the top (React keeps the scroll of the
+// page before), at once and before it's painted. Not for a #section (the page
+// goes there), nor Back and Forward (the browser puts back where it was), nor
+// for the same page in the other language or another works category (its
+// tabs are near the top).
+function useTopOnNewPage() {
+  const { pathname, hash } = useLocation();
+  const navigationType = useNavigationType();
+  const page = pageOf(pathname);
+  const lastPage = useRef(page);
+  useLayoutEffect(() => {
+    if (page !== lastPage.current && !hash && navigationType !== 'POP') {
+      window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+    }
+    lastPage.current = page;
+  }, [page, hash, navigationType]);
+}
+
 function App() {
   return (
     <Router>
@@ -43,6 +67,7 @@ function Site() {
   const navigate = useNavigate();
   // The language comes from the URL: /en/... is English, the rest Spanish
   const language = languageFromPath(location.pathname);
+  useTopOnNewPage();
 
   const [theme, setTheme] = useState(() => {
     return localStorage.getItem('theme') || 'dark';

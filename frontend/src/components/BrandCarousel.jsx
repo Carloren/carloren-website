@@ -18,11 +18,13 @@ const brands = [
     { name: 'Prime Video', img: getImagePath('prime-video.svg'), invertible: false, wide: true },
     { name: 'Ubisoft', img: getImagePath('Ubisoft.svg'), invertible: true, wide: false },
     { name: 'Bethesda', img: getImagePath('Bethesda.svg'), invertible: true, wide: true },
+    { name: 'Weird Beluga', img: getImagePath('weird-beluga.webp'), imgDark: getImagePath('weird-beluga-dark.webp'), invertible: false, wide: true },
     { name: 'BBVA', img: getImagePath('bbva.svg'), invertible: false, wide: true },
     { name: 'Samsung', img: getImagePath('Samsung.svg'), invertible: true, wide: true },
     { name: 'Repsol', img: getImagePath('repsol.svg'), invertible: false, wide: true },
     { name: 'Betis', img: getImagePath('betis.svg'), invertible: false, wide: true },
     { name: 'Schweppes', img: getImagePath('Schweppes.svg'), invertible: false, wide: true },
+    { name: 'RIBS', img: getImagePath('ribs.png'), invertible: false, wide: true },
     { name: 'Estrella Damm', img: getImagePath('estrella-damm.svg'), invertible: true, wide: false },
     { name: 'Barceló', img: getImagePath('barcelo.png'), invertible: true, wide: true },
     { name: 'Mercadona', img: getImagePath('Mercadona.svg'), invertible: false, wide: true },
@@ -77,10 +79,15 @@ const prefersReducedMotion = () => window.matchMedia?.('(prefers-reduced-motion:
 // but keeping the colors (Ring's blue dot, the Junta's greens); 'hue-light',
 // logos in white with colors, inverted in the light theme keeping the colors.
 // Not with white that must stay white (Betis' stripes, Canal Cocina's egg).
+// imgDark: the brand's own version for the dark theme, instead of inverting it
+// (Weird Beluga: its whale stays white); style.css shows the one of each theme.
 const logoClass = (brand) => `brand-logo${
     brand.invertible === 'hue-light' ? ' invertible-hue-light'
         : brand.invertible === 'hue' ? ' invertible-hue'
             : brand.invertible ? ' invertible' : ''}`;
+const logoVersions = (brand) => (brand.imgDark
+    ? [{ src: brand.img, className: 'brand-logo only-light' }, { src: brand.imgDark, className: 'brand-logo only-dark' }]
+    : [{ src: brand.img, className: logoClass(brand) }]);
 
 function BrandCarousel({ language }) {
     const rootRef = useRef(null);
@@ -238,7 +245,9 @@ function BrandCarousel({ language }) {
                     {[0, 1].map((copy) => brands.map((brand, i) => (
                         // The second copy is only there for the loop: hidden from screen readers
                         <div className="brand-item" key={`${copy}-${i}`} aria-hidden={copy ? 'true' : undefined}>
-                            <img style={{ width: brand.wide ? '100%' : '' }} src={brand.img} alt={copy ? '' : brand.name} loading="lazy" draggable={false} className={logoClass(brand)} />
+                            {logoVersions(brand).map(({ src, className }) => (
+                                <img key={src} style={{ width: brand.wide ? '100%' : '' }} src={src} alt={copy ? '' : brand.name} loading="lazy" draggable={false} className={className} />
+                            ))}
                         </div>
                     )))}
                 </div>

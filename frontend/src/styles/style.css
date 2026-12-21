@@ -473,6 +473,12 @@ body {
     filter: invert(1) hue-rotate(180deg);
 }
 
+/* Logo with its own version for each theme (imgDark in BrandCarousel.jsx) */
+[data-theme="dark"] .only-light,
+[data-theme="light"] .only-dark {
+    display: none;
+}
+
 
 /* Buttons, badges and the category tabs: pill-shaped */
 .btn,

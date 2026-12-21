@@ -1,5 +1,17 @@
 [
   {
+    "id": 179,
+    "title": "RIBS: Merry Golden Ribstmas",
+    "year": 2026,
+    "month": 12,
+    "category": "Locuciones",
+    "image": "/logos/ribs.png",
+    "video": "https://res.cloudinary.com/db3hkkeai/video/upload/v1797882614/Locucion_RIBS_Merry_Golden_Ribstmas.mp4",
+    "poster": "https://res.cloudinary.com/db3hkkeai/video/upload/so_39,h_480,c_limit,q_auto,f_auto/v1797882614/Locucion_RIBS_Merry_Golden_Ribstmas.jpg",
+    "mainCharacter": "Spot RRSS",
+    "important": 1
+  },
+  {
     "id": 178,
     "title": "Duskfade",
     "year": 2026,
